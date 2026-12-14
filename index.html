@@ -26,7 +26,7 @@ h1,h2,h3,.jua{font-family:Galmuri14,Galmuri11,sans-serif;font-weight:400;margin:
 #ctl{display:flex;gap:6px;margin-left:auto}
 #ctl button{padding:6px 12px;min-height:38px;font-size:14px}
 #ctl button.on{background:var(--acc);color:#1a0f08}
-#stage{position:relative;width:100%;max-width:min(100%,calc(100vh - 270px));aspect-ratio:1;margin:0 auto;min-width:300px}
+#stage{position:relative;width:100%;max-width:min(100%,calc(100vh - 295px));aspect-ratio:1;margin:0 auto;min-width:300px}
 #cv{width:100%;height:100%;display:block;border-radius:16px;background:#2d4a2a}
 #bossbar{position:absolute;left:26%;right:26%;top:22%;display:none;text-align:center;pointer-events:none}
 #bossbar b{font-family:Galmuri14;font-size:18px;font-weight:400;text-shadow:0 2px 3px #000}
@@ -193,6 +193,20 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
 @keyframes pop{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.9)}100%{transform:none;opacity:1}}
 @media(max-width:600px){.tray{flex-direction:column;align-items:center;gap:6px}.tray .slot,.tray .slot:not(.empty){width:46px;height:46px}.tray #slPa .slot{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* names under icons */
+.tray{gap:12px;padding:8px 8px 5px}
+.tray .slots{gap:2px;align-items:flex-end}
+.tray .cell{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px}
+.tray #slPa .cell{width:66px}
+.nm2{display:block;white-space:nowrap;font-size:11px;line-height:14px;letter-spacing:-.3px;color:var(--parch)}
+/* combos */
+#sets .on{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 6px 1px 3px}
+.ci{width:22px;height:22px;image-rendering:pixelated;flex:none}
+#sets .on.sp,.card .set.sp{background:#ff2fb3;color:#22031a;border:2px solid #ffd0ee;box-shadow:0 0 0 2px var(--line),0 0 10px 2px #ff2fb3}
+.card .set{display:flex;align-items:center;gap:5px;text-align:left}
+@media(max-width:600px){.tray .cell,.tray #slPa .cell{width:56px}.nm2{font-size:9px;letter-spacing:-.6px}}
+#ctl button{white-space:nowrap}
+@media(max-width:600px){#ctl{width:100%;gap:4px}#ctl button{flex:1;padding:4px 2px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -204,14 +218,14 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
     <div class="bar danger" id="hDanger" title="트랙 위 적 수"><i id="hEnI"></i><span id="hEn">위험도 0 / 100</span></div>
     <div id="ctl">
       <button id="bS1" class="on">1배</button><button id="bS2">2배</button><button id="bS3">3배</button>
-      <button id="bPause">일시정지</button><button id="bHide" title="ESC">숨기기</button>
+      <button id="bPause">일시정지</button><button id="bSnd" title="M">소리 켬</button><button id="bHide" title="ESC">숨기기</button>
     </div>
   </div>
   <div id="stage">
     <canvas id="cv" width="720" height="720"></canvas>
     <div id="bossbar"><b id="bbN"></b><div class="bar"><i id="bbI"></i><span id="bbT"></span></div></div>
     <div class="ov" id="ovCard"><div><div class="mt" id="cTitle">레벨 업!</div><div class="cards" id="cards"></div><div class="row" style="justify-content:center;margin-top:12px"><button id="bReroll">다시 뽑기</button></div></div></div>
-    <div class="ov" id="ovPause"><div style="text-align:center"><div class="mt">일시정지</div><div class="row" style="justify-content:center"><button class="big" id="bResume">계속하기</button><button id="bQuit">포기하고 나가기</button></div><div id="pbuild"></div><p class="note">스페이스: 일시정지 · 1/2/3: 속도 · ESC: 업무 화면으로 숨기기</p></div></div>
+    <div class="ov" id="ovPause"><div style="text-align:center"><div class="mt">일시정지</div><div class="row" style="justify-content:center"><button class="big" id="bResume">계속하기</button><button id="bQuit">포기하고 나가기</button></div><div id="pbuild"></div><p class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</p></div></div>
   </div>
   <div id="hot">
     <div id="sets"></div>
@@ -271,10 +285,10 @@ const PA={
  tome:{n:'지식의 서',d:'경험치 획득 +10%',v:'보스 처치 시 카드 선택 1번 추가'},
  luck:{n:'행운의 부적',d:'다시 뽑기 +1',v:'카드 선택지 +1장'},
  barrier:{n:'마력 결계',d:'트랙 최대 적 수 +10',v:'적이 한도의 90%에 차면 3초간 시간 정지 (판당 1회)'},
- sealfire:{n:'화염의 인장',el:'fire',d:'화염 피해 +12%',v:'화염 세트 개수 +1'},
- sealfrost:{n:'서리의 인장',el:'frost',d:'냉기 피해 +12%',v:'냉기 세트 개수 +1'},
- sealbolt:{n:'뇌전의 인장',el:'bolt',d:'번개 피해 +12%',v:'번개 세트 개수 +1'},
- sealdark:{n:'공허의 인장',el:'dark',d:'암흑 피해 +12%',v:'암흑 세트 개수 +1'},
+ sealfire:{n:'화염의 인장',el:'fire',d:'화염 피해 +12%',v:'화염 콤보 개수 +1'},
+ sealfrost:{n:'서리의 인장',el:'frost',d:'냉기 피해 +12%',v:'냉기 콤보 개수 +1'},
+ sealbolt:{n:'뇌전의 인장',el:'bolt',d:'번개 피해 +12%',v:'번개 콤보 개수 +1'},
+ sealdark:{n:'공허의 인장',el:'dark',d:'암흑 피해 +12%',v:'암흑 콤보 개수 +1'},
 };
 const SETS={fire:['모든 주문이 화상을 남김','화상 걸린 적이 죽으면 폭발','화상 중첩 한도 없음'],frost:['둔화된 적이 15% 확률로 빙결','빙결된 적이 받는 피해 +30%','빙결된 적이 죽으면 얼음 파편'],bolt:['치명타 확률 +15%','모든 연쇄 +2','12초마다 번개 주문 즉시 재시전'],dark:['디버프 지속시간 +50%','영혼 획득량 2배','체력 8% 이하 적 즉사, 그림자 손 기준 +10%']};
 const PAIRS=[['fire','frost','steam','증기 폭발','빙결된 적이 화염에 맞으면 큰 폭발'],['fire','bolt','plasma','플라즈마','번개가 화상 걸린 적을 맞히면 화상이 옮겨감'],['fire','dark','hellfire','지옥불','화상 걸린 적은 저주 효과도 받음'],['frost','bolt','supercond','초전도','둔화된 적에게 번개가 한 번 더 튕김'],['frost','dark','winter','영원한 겨울','빙결된 적은 체력 15% 이하에서 즉사'],['bolt','dark','storm','폭풍의 저주','낙뢰가 저주 걸린 적을 노리고, 번개 피해 +20%']];
@@ -384,7 +398,7 @@ const cost=m=>Math.round(m.c*1.6**(S.up[m.k]||0));
 
 // ---------- save ----------
 const KEY='ringmage.v1';
-let S={gold:0,up:{},best:[0,0,0,0,0],clear:[0,0,0,0,0],spd:1,di:0};
+let S={snd:1,gold:0,up:{},best:[0,0,0,0,0],clear:[0,0,0,0,0],spd:1,di:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -409,7 +423,7 @@ const ptA=(a,r=R)=>[C+Math.cos(a)*r,C+Math.sin(a)*r];
 // ---------- stats ----------
 function counts(spells,pas){const c={fire:0,frost:0,bolt:0,dark:0};for(const s of spells)c[SP[s.id].el]++;for(const e of ELS)if((pas['seal'+e]||0)>=5)c[e]++;return c}
 function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<3;i++)if(c[e]>=i+2)out.push(e+i);for(const p of PAIRS)if(c[p[0]]>=2&&c[p[1]]>=2)out.push(p[2]);if(ELS.every(e=>c[e]>=1))out.push('reson');return out}
-function setName(k){if(k==='reson')return'원소 공명: 모든 주문 쿨타임 -20%';const p=PAIRS.find(p=>p[2]===k);if(p)return p[3]+': '+p[4];const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+(i+2)+'세트: '+SETS[e][i]}
+function setName(k){if(k==='reson')return'원소 공명: 모든 주문 쿨타임 -20%';const p=PAIRS.find(p=>p[2]===k);if(p)return p[3]+': '+p[4];const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+(i+2)+'콤보: '+SETS[e][i]}
 function compute(){
  const p=G.pas,u=S.up,c=counts(G.spells,p),act=activeSets(c);
  const st={cnt:c,act,pair:{}};
@@ -506,6 +520,7 @@ function hit(e,a,el,o={}){
  }else e.hp-=d;
  if(!o.dot)e.fl=.08;
  dmgNum(e,d,crit,o.dot,el);
+ if(!o.dot)sfx(crit?'crit':el);
  if(e.aff.includes('absorb')&&!o.dot)e.lastEl=el;
  if(!o.dot&&!o.np){
   if(st.cnt.fire>=2||e.brT>0)addBurn(e,1);
@@ -606,6 +621,32 @@ function castSpell(s){
  for(let i=0;i<rep;i++){if(i)G.dl.push({t:i*.15,f:()=>CAST[s.id](s,L(s))});else CAST[s.id](s,L(s))}
  G.lastEl=SP[s.id].el;G.cast=.25;return true;
 }
+
+// ---------- sound: synthesized hit effects, no audio files ----------
+let ac=null,master=null,noiseBuf=null;const sndLast={};
+function audioInit(){
+ if(ac){if(ac.state==='suspended'&&!hidden)ac.resume();return}
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();master=ac.createGain();master.gain.value=.22;master.connect(ac.destination);
+ noiseBuf=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()*2-1;
+}
+function env(t,vol,dur){const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);g.connect(master);return g}
+function tone(type,f0,f1,dur,vol,delay=0){const t=ac.currentTime+delay,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);o.connect(env(t,vol,dur));o.start(t);o.stop(t+dur)}
+function noise(filter,f0,f1,dur,vol){const t=ac.currentTime,n=ac.createBufferSource(),q=ac.createBiquadFilter();n.buffer=noiseBuf;q.type=filter;q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+dur);n.connect(q);q.connect(env(t,vol,dur));n.start(t);n.stop(t+dur)}
+const SFX={
+ fire(){noise('lowpass',1800,180,.22,.9);tone('sine',150,50,.18,.7)},
+ frost(){tone('triangle',2100,1500,.09,.35);tone('triangle',2900,2300,.11,.25,.025);noise('highpass',5000,3500,.07,.3)},
+ bolt(){tone('square',1300,120,.09,.22);noise('bandpass',3200,900,.1,.6)},
+ dark(){tone('sine',420,90,.2,.55);tone('sawtooth',210,60,.16,.12)},
+ crit(){tone('square',880,1760,.07,.2);tone('triangle',1760,880,.12,.25,.05)},
+};
+// one of each kind at most every 70ms, so a full screen of hits stays quiet enough
+function sfx(k){
+ if(!S.snd||hidden||!ac||ac.state!=='running')return;
+ const now=ac.currentTime;if(now-(sndLast[k]||0)<.07)return;sndLast[k]=now;SFX[k]();
+}
+function setSnd(on){S.snd=on?1:0;save();const b=$('#bSnd');b.textContent=on?'소리 켬':'소리 끔';b.classList.toggle('on',!!on)}
+addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 
 // ---------- fx ----------
 function txt(x,y,s,c,z=14){G.fx.push({k:'txt',x,y,s,c,z,t:0,d:1.1})}
@@ -996,6 +1037,26 @@ function blit(){cx.imageSmoothingEnabled=false;cx.clearRect(0,0,720,720);
  cx.drawImage(buf,j(),j(),720,720)}
 
 // ---------- UI ----------
+// combo icons, 11x11 dots
+const CMB={
+ steam:['...........','...ww.w....','..wwwwwww..','.wwwwwwwww.','..wwwwwww..','...........','..s..s..s..','.s..s..s...','..s..s..s..','...........','...........'],
+ plasma:['....o......','...oo..yy..','..oro.yy...','..orroyy...','.orryyyyy..','.orryyyy...','.orr.yy....','.orrryrro..','..orrrrro..','...ooooo...','...........'],
+ hellfire:['.....p.....','....pp.....','...ppp.p...','..ppppppp..','.ppwwpwwpp.','.ppwkpwkpp.','.ppppppppp.','..pppkppp..','...wkwkw...','...........','...........'],
+ supercond:['......yy...','..c..yy....','..c.yy.....','cccyyyyy...','.cccccyyy..','..ccc.yy...','.ccycccc...','ccyyccccc..','..y.c......','.y..c......','...........'],
+ winter:['.....w.....','..c..w..c..','...c.w.c...','....cwc....','.wwwwpwwww.','....cwc....','...c.w.c...','..c..w..c..','.....w.....','...........','...........'],
+ storm:['...ppppp...','..ppppppp..','.ppppppppp.','.ppppppppp.','..ppppppp..','.....yy....','....yy.....','...yyyy....','.....yy....','....yy.....','....y......'],
+ reson:['.....r.....','....rrr....','.....r.....','.....w.....','.c..www..y.','cccwwwwwyyy','.c..www..y.','.....w.....','.....p.....','....ppp....','.....p.....'],
+};
+const CMB_P={w:'#ffffff',s:'#ffb36b',o:'#7a1f12',r:'#ff6b3d',y:'#ffd84a',c:'#5cc8ff',p:'#b07cff',k:'#1b1424'};
+const cmbCache={};
+function comboIcon(k){
+ if(cmbCache[k])return cmbCache[k];
+ const el=ELS.find(e=>k.startsWith(e));
+ const c=el?bakeGrid(ICONS[el].g,ICONS[el].p):bakeGrid(CMB[k],CMB_P);
+ return cmbCache[k]=c.toDataURL();
+}
+const isSpecial=k=>k==='reson'||PAIRS.some(p=>p[2]===k);
+const cmbImg=k=>`<img class="ci" alt="" src="${comboIcon(k)}">`;
 const elChip=el=>`<span class="chip" style="background:${EL[el].c}">${EL[el].n}</span>`;
 function spellCard(id,lv,evo){
  const s=SP[id],I=INFO[id],Lm=evo?3.2:1+.3*(lv-1);
@@ -1013,7 +1074,7 @@ function cardData(c){
 function cardHTML(d,i,ns){
  return`<button class="card" data-i="${i}" style="--fc:${d.fc};--i:${i}"><span class="lvb">${d.lvb}</span><div class="nm">${d.n}</div>
  <div class="art"><img alt="" src="art/${d.art}.png" onerror="this.onerror=null;this.className='ico';this.src='${iconURL(d.ico)}'"></div>
- <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.length?`<div class="set">발동: ${ns.map(setName).join('<br>발동: ')}</div>`:''}<div class="fl">${d.f}</div></div></button>`;
+ <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.map(k=>`<div class="set${isSpecial(k)?' sp':''}">${cmbImg(k)}<span>발동: ${setName(k)}</span></div>`).join('')}<div class="fl">${d.f}</div></div></button>`;
 }
 function newSetsFor(c){
  const sp=G.spells.map(s=>({id:s.id})),pa=Object.assign({},G.pas);
@@ -1062,21 +1123,21 @@ function renderSide(){
  const sig=G.spells.map(s=>s.id+s.lv+(s.evo?'e':'')).join()+'|'+Object.entries(G.pas).join()+'|'+G.st.cdm.toFixed(3);
  const icon=(id,fb)=>`<span class="si"><img src="art/${id}.png" alt="" onerror="this.onerror=null;this.src=iconURL('${fb}')"></span>`;
  if(sig!==sideSig){sideSig=sig;
-  let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="slot empty"></div>';continue}const d=SP[s.id];
-   h+=`<div class="slot" data-tip="${tipOf(d.n+(s.evo?' (진화)':' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s)),spellStats(s))}" style="--ec:${EL[d.el].c}">${icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.lv}</em></div>`}
+  let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const d=SP[s.id];
+   h+=`<div class="cell"><div class="slot" data-tip="${tipOf(d.n+(s.evo?' (진화)':' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s)),spellStats(s))}" style="--ec:${EL[d.el].c}">${icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.lv}</em></div><span class="nm2">${d.n}</span></div>`}
   $('#slSp').innerHTML=h;
-  h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="slot empty"></div>';continue}const p=PA[id];
-   h+=`<div class="slot" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div>`}
+  h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const p=PA[id];
+   h+=`<div class="cell"><div class="slot" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div><span class="nm2">${p.n}</span></div>`}
   $('#slPa').innerHTML=h;$('#tip').style.display='none';
  }
  const c=G.st.cnt;let h=`<span>${ELS.map(e=>elChip(e)+c[e]).join(' ')}</span>`;
- h+=G.st.act.map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on" data-tip="${tipOf(n,d||'')}">${n}</span>`}).join('');
+ h+=G.st.act.map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on${isSpecial(k)?' sp':''}" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
  if(G.souls)h+=`<span>영혼 ${G.souls} · 피해 +${Math.round((soulMul()-1)*100)}%</span>`;
  if(h!==setSig){setSig=h;$('#sets').innerHTML=h}
 }
 // cooldown sweep, every frame
 function renderCd(){
- const els=$('#slSp').children;
+ const els=$('#slSp').querySelectorAll('.slot');
  G.spells.forEach((s,i)=>{const el=els[i];if(!el||el.classList.contains('empty'))return;const cd=SP[s.id].cd?cdOf(s):0,p=cd?Math.max(0,Math.min(1,s.t/cd)):0;
   if(p-(el._p||0)>.3){el.classList.remove('fire');void el.offsetWidth;el.classList.add('fire')}
   el._p=p;el.querySelector('.cd').style.setProperty('--p',p)});
@@ -1107,10 +1168,10 @@ function title(){
  <p class="gold">마력석 ${S.gold}개</p></div><canvas id="heroCv" width="720" height="720"></canvas></div>
  <h2 style="margin-top:14px">난이도</h2>
  <div class="diffs">${DIF.map((d,i)=>`<button class="diff ${i===S.di?'sel':''}" data-d="${i}"><b>${d.n}${S.clear[i]?' · 클리어':''}</b><small>${d.d}</small><small>최고 웨이브 ${best[i]} · 보상 ×${d.rw}</small></button>`).join('')}</div>
- <div class="row"><button class="big" id="bStart">시작하기</button><span class="note">스페이스: 일시정지 · 1/2/3: 속도 · ESC: 업무 화면으로 숨기기</span></div>
+ <div class="row"><button class="big" id="bStart">시작하기</button><span class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</span></div>
  <h2 style="margin-top:26px">영구 강화</h2><p class="note">판이 끝날 때마다 도달한 웨이브와 잡은 보스만큼 마력석을 받아요.</p>
  <div class="shop">${META.map(m=>{const lv=S.up[m.k]||0,c=cost(m),mx=lv>=m.max;return`<div class="it"><b>${m.n}</b><span class="note">${m.d}</span><div class="pips">${Array.from({length:m.max},(_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div><button data-m="${m.k}" ${mx||S.gold<c?'disabled':''}>${mx?'최대':'강화 · 마력석 '+c}</button></div>`}).join('')}</div>
- <div class="how"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>세트 효과</b>같은 속성 2·3·4개, 또는 두 속성을 2개씩 모으면 강력한 효과가 붙어요.</div><div><b>진화</b>주문을 Lv.5까지 올리고 짝이 되는 패시브를 가지면 진화 카드가 나와요.</div></div>
+ <div class="how"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 또는 두 속성을 2개씩 모으면 강력한 효과가 붙어요.</div><div><b>진화</b>주문을 Lv.5까지 올리고 짝이 되는 패시브를 가지면 진화 카드가 나와요.</div></div>
  </div>`;
  scr.querySelectorAll('.diff').forEach(b=>b.onclick=()=>{S.di=+b.dataset.d;save();title()});
  scr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=META.find(x=>x.k===b.dataset.m),c=cost(m);if(S.gold>=c){S.gold-=c;S.up[m.k]=(S.up[m.k]||0)+1;save();title()}});
@@ -1155,12 +1216,15 @@ const sheet=$('#sheet');let realTitle=document.title;
  $('#shT').innerHTML=h})();
 let hidden=false,wasPaused=false;
 function toggleSheet(){hidden=!hidden;sheet.classList.toggle('show',hidden);
+ if(ac)hidden?ac.suspend():ac.resume();
  if(hidden){realTitle=document.title;document.title='상반기_실적_정리.xlsx';if(G&&!G.over){wasPaused=G.paused;G.paused=true}}
  else{document.title=realTitle;if(G&&!G.over){setPause(true)}}}
 $('#bHide').onclick=toggleSheet;
+$('#bSnd').onclick=()=>setSnd(!S.snd);setSnd(S.snd);
 addEventListener('keydown',e=>{
  if(e.key==='Escape'||e.key==='`'){e.preventDefault();toggleSheet();return}
  if(hidden)return;
+ if(e.code==='KeyM'){setSnd(!S.snd);return}
  if($('#ovCard').classList.contains('show')){const n=+e.key;if(n>=1&&n<=curCards.length)choose(n-1);if(e.key==='r'||e.key==='R')$('#bReroll').click();return}
  if(e.key===' '&&G&&!G.over){e.preventDefault();setPause(!G.paused)}
  if(['1','2','3'].includes(e.key))setSpd(+e.key);
