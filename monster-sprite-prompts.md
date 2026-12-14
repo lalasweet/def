@@ -9,7 +9,8 @@
 1. 시트마다 코드 블록 하나를 **통째로** 복사해서 Gemini에 붙여 넣으세요.
 2. 칸이 4×4로 고르게 나뉘고, 배경이 **납작한 자홍색(마젠타) 한 색**인 결과를 고르세요(배경을 지우기 쉬워요).
 3. 시트 M1이 마음에 들면 M2는 **같은 대화창에서 이어서** 요청하세요. 스타일이 맞춰져요.
-4. 원본 크기로 저장해서 `art/monsters1.png`, `art/monsters2.png`처럼 넣어 주세요. 자르기와 픽셀 정리(배경 지우기, 프레임 높이 맞추기, 팔레트 통일, 외곽선)는 제가 해요.
+4. Gemini는 진짜 저해상도로는 잘 못 그려서, 조금 매끈하게 나와도 괜찮아요. `tools\monster-sheet.ps1`이 게임 크기(약 16px)로 줄이면서 색을 몬스터마다 9색으로 줄이고 외곽선을 둘러 거친 16비트 느낌으로 바꿔요(눈·구슬처럼 빛나는 색은 살려 둠).
+5. 원본 크기로 저장해서 `art/monsters1.png`, `art/monsters2.png`처럼 넣어 주세요. 자르기와 픽셀 정리(배경 지우기, 프레임 높이 맞추기, 팔레트 통일, 외곽선)는 제가 해요.
 
 ### 칸 번호 (4×4)
 ```
@@ -33,7 +34,7 @@
 
 ```
 Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 4x4 grid of sixteen equal square cells. Every cell has the same perfectly flat solid magenta background (#FF00FF), with no gradient, no texture, no floor, no cast shadow and no gutters drawn between cells. Each cell holds exactly one small monster, centered, its feet on the same height near the bottom of the cell, filling about 70 percent of the cell.
-Style for every sprite: 16-bit dark fantasy pixel art game sprite, like a 32x32 pixel sprite scaled up, large crisp square pixels, no anti-aliasing, no blur, a clean dark 1-pixel outline around the whole character, rich hue-shifted shading (cool purple shadows, warm highlights), a strong readable silhouette, small glowing eyes. Side view in three-quarter angle, every monster faces RIGHT.
+Style for every sprite: rough low-resolution 16-bit era dark fantasy game sprite, like a tiny 24x24 pixel sprite scaled up with nearest neighbor, so every pixel is a big visible square block. Very low detail: simple chunky shapes, no fine lines, no texture noise, a limited palette of about 8 muted colors per monster with 3 flat shading steps (dark, mid, light) and a few hard dithering checkers, a thick dark outline, muted desaturated colors, small 1-pixel glowing eyes. A strong readable silhouette matters more than detail. Side view in three-quarter angle, every monster faces RIGHT.
 This is a walk cycle sheet. Each row holds two monsters, two frames each: cells 1 and 2 are frames A and B of the first monster, cells 3 and 4 are frames A and B of the second monster. The two frames of the same monster must be the exact same character with identical proportions, colors, size, equipment and position; only the legs (or wings, or body squash) change. Frame A: left leg forward, right leg back. Frame B: right leg forward, left leg back.
 Do not include any text, letters, numbers, labels, UI, borders or watermarks. Not painterly, not 3D, no smooth gradients.
 Row 1, cells 1-2: a small green goblin with big pointed ears, a yellow-eyed grin, a ragged brown leather tunic and a short rusty dagger held forward.
@@ -58,7 +59,7 @@ Row 4, cells 15-16: a goblin shaman in a red tribal robe with a feathered headdr
 
 ```
 Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 4x4 grid of sixteen equal square cells. Every cell has the same perfectly flat solid magenta background (#FF00FF), with no gradient, no texture, no floor, no cast shadow and no gutters drawn between cells. Each cell holds exactly one sprite, centered, filling about 75 percent of the cell.
-Style for every sprite: 16-bit dark fantasy pixel art game sprite, like a 32x32 pixel sprite scaled up (the bosses like 48x48), large crisp square pixels, no anti-aliasing, no blur, a clean dark 1-pixel outline around the whole sprite, rich hue-shifted shading (cool purple shadows, warm highlights), a strong readable silhouette, glowing eyes. Side view in three-quarter angle, every creature faces RIGHT, except the dragon and the clock guardian which face the viewer.
+Style for every sprite: rough low-resolution 16-bit era dark fantasy game sprite, like a tiny 24x24 pixel sprite (the bosses 40x40) scaled up with nearest neighbor, so every pixel is a big visible square block. Very low detail: simple chunky shapes, no fine lines, no texture noise, a limited palette of about 8 muted colors per creature with 3 flat shading steps (dark, mid, light) and a few hard dithering checkers, a thick dark outline, muted desaturated colors, small glowing eyes. A strong readable silhouette matters more than detail. Side view in three-quarter angle, every creature faces RIGHT, except the dragon and the clock guardian which face the viewer.
 When two cells show frames A and B of the same creature, they must be the exact same character with identical proportions, colors, size and position; only the stated part moves.
 Do not include any text, letters, numbers, labels, UI, borders or watermarks. Not painterly, not 3D, no smooth gradients.
 Cells 1-2: a small floating elemental wisp spirit made of pure white and very light grey flame (no other colors, it will be recolored later), with a brighter core and two small dark eyes; frame A flame tips lean left, frame B flame tips lean right.
@@ -81,6 +82,6 @@ Cell 16: the same clock guardian boss as cell 12, with a slightly different rim 
 - **칸이 16개가 아니거나 섞이면**: `Redo it as a strict 4x4 grid with sixteen equal square cells, one sprite per cell.`
 - **배경이 마젠타 한 색이 아니면**: `Make every cell background perfectly flat solid magenta #FF00FF, with no shadows or gradients.`
 - **A·B 프레임이 서로 다른 캐릭터처럼 보이면**: `Make frame B an exact copy of frame A, changing only the legs.`
-- **도트가 너무 잘거나 매끈하면**: `Make the pixels much larger and chunkier, like a true 32x32 sprite scaled up.`
+- **도트가 너무 잘거나 매끈하면**: `Make it much rougher and blockier, like a true 24x24 sprite scaled up, with fewer colors and less detail.`
 - **몇 칸만 마음에 안 들면**: `Keep everything else the same and redraw only cells 7 and 8.`
 - **왼쪽을 보고 있으면**: 괜찮아요. 제가 코드로 뒤집을 수 있어요.

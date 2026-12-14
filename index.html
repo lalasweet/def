@@ -177,6 +177,7 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
 .tray #slPa .slot{width:46px;height:46px}
 .tray .slot .si{position:absolute;inset:0;width:auto;height:auto;border:0;box-shadow:none}
 .tray .slot em{position:absolute;right:0;bottom:0;top:auto;margin:0;font-size:11px;line-height:15px;z-index:2}
+.tray .slot.stone img,.tray .slot.stone canvas{filter:grayscale(1) brightness(.7) sepia(.4)}
 .tray .slot .cd{position:absolute;inset:0;width:auto;height:auto;opacity:1;background:conic-gradient(transparent calc((1 - var(--p,0))*360deg),rgba(8,4,2,.72) 0)}
 .tray .slot.fire{animation:ready .25s}
 @keyframes ready{0%{filter:brightness(2.4);transform:scale(1.14)}100%{filter:none;transform:none}}
@@ -447,7 +448,7 @@ const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
-const UNDEAD=new Set(['skeleton','wraith']);
+const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
 
 const SP={
  fireball:{n:'파이어볼',el:'fire',cd:1.1,d:'가장 앞선 적에게 불덩이를 날려 작은 폭발을 일으켜요.',v:'2발 발사'},
@@ -687,20 +688,47 @@ const ICONS={
 };
 const icoCache={};
 function iconURL(k){if(icoCache[k])return icoCache[k];const ic=ICONS[k],h=ic.g.length,w=Math.max(...ic.g.map(r=>r.length));const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');ic.g.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ic.p[ch]){g.fillStyle=ic.p[ch];g.fillRect(x,y,1,1)}}));return icoCache[k]=c.toDataURL()}
+// monsters: w..u = waves they appear in (the mix keeps changing as the run goes on), f = weight
+// traits: pack (comes in a group), und (undead: light hurts more), imm (immune element), weak {el: damage x}, heavy (half root/knockback,
+// no execute), proj (shield: projectiles half), armor (damage taken -x), regen (max hp per second), split [type, n] on death,
+// blink (turns invisible now and then), heal (heals nearby), cleanse (clears statuses nearby), summon (raises skeletons),
+// rally (nearby move 30% faster), enrage (faster under half health), drain (heals when others die nearby), revive (chance to stand up again)
 const EN={
- goblin:{hp:10,sp:55,xp:1,r:11,w:1,f:4},
- wolf:{hp:8,sp:100,xp:1,r:12,w:3,f:2},
- orc:{hp:36,sp:34,xp:3,r:16,w:6,f:1.5},
- bat:{hp:9,sp:72,xp:1,r:10,w:8,f:2,fly:1},
- slime:{hp:18,sp:44,xp:2,r:13,w:12,f:1.5},
- mini:{hp:6,sp:52,xp:.5,r:8,w:999,f:0},
- skeleton:{hp:24,sp:44,xp:2,r:13,w:15,f:1.5},
- wraith:{hp:16,sp:60,xp:2,r:12,w:18,f:1.2},
- shaman:{hp:20,sp:44,xp:3,r:12,w:22,f:.8},
- spirit:{hp:24,sp:54,xp:2,r:12,w:26,f:1.2},
- troll:{hp:64,sp:33,xp:5,r:18,w:30,f:.7},
+ rat:{n:'쥐인간',hp:7,sp:62,xp:.6,r:10,w:1,u:22,f:4,pack:3},
+ werewolf:{n:'늑대인간',hp:10,sp:92,xp:1,r:12,w:2,u:26,f:2.4,enrage:1},
+ imp:{n:'임프',hp:9,sp:74,xp:1,r:10,w:4,u:28,f:2,fly:1},
+ orc:{n:'오크 전사',hp:36,sp:34,xp:3,r:15,w:6,u:34,f:1.6},
+ mushroom:{n:'버섯 인간',hp:18,sp:42,xp:2,r:12,w:8,u:30,f:1.5,imm:'nature',split:['shroom',2]},
+ shroom:{n:'꼬마 버섯',hp:6,sp:52,xp:.5,r:8,w:999,f:0,imm:'nature'},
+ skeleton:{n:'해골 병사',hp:22,sp:44,xp:2,r:12,w:9,u:40,f:1.5,und:1,revive:.35},
+ frog:{n:'개구리 전사',hp:26,sp:46,xp:2,r:12,w:11,u:32,f:1.3,proj:1},
+ shaman:{n:'고블린 주술사',hp:20,sp:44,xp:3,r:12,w:12,u:36,f:.8,heal:1},
+ spider:{n:'거대 거미',hp:14,sp:70,xp:1.5,r:11,w:13,u:38,f:1.3,split:['spiderling',3]},
+ spiderling:{n:'새끼 거미',hp:4,sp:82,xp:.3,r:7,w:999,f:0},
+ wraith:{n:'망령',hp:16,sp:58,xp:2,r:12,w:14,u:42,f:1.2,und:1,blink:1},
+ harpy:{n:'하피',hp:14,sp:80,xp:2,r:11,w:15,u:40,f:1.4,fly:1},
+ lizard:{n:'리자드맨',hp:34,sp:44,xp:3,r:13,w:16,u:44,f:1.2,proj:1},
+ firedemon:{n:'불꽃 악마',hp:26,sp:54,xp:2,r:12,w:17,u:45,f:1,imm:'fire'},
+ mummy:{n:'미라',hp:48,sp:32,xp:4,r:13,w:18,u:46,f:1,und:1,weak:{fire:1.5}},
+ plague:{n:'역병 의사',hp:24,sp:44,xp:3,r:12,w:19,u:47,f:.7,cleanse:1},
+ frostgolem:{n:'서리 골렘',hp:60,sp:30,xp:5,r:16,w:21,u:50,f:.8,imm:'frost',heavy:1},
+ gargoyle:{n:'가고일',hp:30,sp:52,xp:3,r:12,w:22,u:50,f:1,fly:1,armor:.3},
+ satyr:{n:'사티로스',hp:28,sp:50,xp:3,r:12,w:23,u:50,f:.8,rally:1},
+ assassin:{n:'다크엘프 암살자',hp:22,sp:78,xp:3,r:12,w:24,u:50,f:1,blink:1},
+ centaur:{n:'켄타우로스',hp:30,sp:96,xp:3,r:14,w:26,u:50,f:1},
+ ogre:{n:'오우거',hp:80,sp:32,xp:6,r:17,w:27,u:50,f:.8,heavy:1,regen:.02},
+ cultist:{n:'어둠의 사제',hp:30,sp:42,xp:4,r:12,w:28,u:50,f:.6,imm:'dark',summon:1},
+ fishman:{n:'심해 어인',hp:40,sp:50,xp:3,r:13,w:31,u:50,f:1,weak:{bolt:1.5},regen:.015},
+ crystal:{n:'수정 골렘',hp:70,sp:30,xp:5,r:16,w:32,u:50,f:.7,imm:'light',heavy:1},
+ stonegolem:{n:'바위 골렘',hp:80,sp:30,xp:6,r:16,w:33,u:50,f:.7,imm:'earth',heavy:1,nostun:1},
+ vampire:{n:'흡혈귀',hp:40,sp:52,xp:4,r:12,w:35,u:50,f:.8,und:1,drain:1},
+ dknight:{n:'죽음의 기사',hp:70,sp:40,xp:6,r:14,w:37,u:50,f:.8,und:1,armor:.25,heavy:1},
+ drake_fire:{n:'화염 드레이크',hp:55,sp:58,xp:6,r:14,w:38,u:50,f:.5,fly:1,imm:'fire'},
+ drake_frost:{n:'서리 드레이크',hp:55,sp:58,xp:6,r:14,w:39,u:50,f:.5,fly:1,imm:'frost'},
+ drake_venom:{n:'독 드레이크',hp:55,sp:58,xp:6,r:14,w:40,u:50,f:.5,fly:1,imm:'nature'},
+ bknight:{n:'혈기사',hp:60,sp:56,xp:6,r:13,w:41,u:50,f:.7,und:1,drain:1,armor:.2},
 };
-const BOSS={10:{k:'grom',n:'고블린 왕 그롬',hp:240,sp:40,r:28},20:{k:'hydra',n:'늪의 히드라',hp:150,sp:30,r:30},30:{k:'chrono',n:'시간의 파수꾼',hp:800,sp:38,r:28},40:{k:'chimera',n:'원소 키메라',hp:1000,sp:40,r:32},50:{k:'dragon',n:'종말의 드래곤',hp:1700,sp:36,r:38}};
+const BOSS={10:{k:'minotaur',n:'미궁의 미노타우로스',hp:240,sp:40,r:28},20:{k:'medusa',n:'늪의 메두사',hp:450,sp:30,r:30},30:{k:'anubis',n:'사자의 심판관 아누비스',hp:800,sp:38,r:28},40:{k:'manticore',n:'원소 만티코어',hp:1000,sp:40,r:32},50:{k:'dragon',n:'종말의 드래곤',hp:1700,sp:36,r:38}};
 const DIF=[
  {n:'쉬움',hp:.7,lim:120,bt:120,el:.04,rw:.5,cnt:.9,d:'처음이라면 여기부터'},
  {n:'보통',hp:1,lim:100,bt:90,el:.08,rw:1,cnt:1,d:'기본 밸런스'},
@@ -904,18 +932,20 @@ function nextWave(){
  if(G.flags.edge)award('t_edge');
  txt(C,C-80,'웨이브 '+w,'#fff',26);sfx(w%10===0?'boss':'wave');
 }
-function pickType(w){const l=Object.entries(EN).filter(([k,v])=>v.w<=w);let t=l.reduce((a,[k,v])=>a+v.f,0)*rnd();for(const[k,v]of l){t-=v.f;if(t<=0)return k}return'goblin'}
+function pickType(w){const l=Object.entries(EN).filter(([k,v])=>v.f&&v.w<=w&&w<=(v.u||99));let t=l.reduce((a,[k,v])=>a+v.f,0)*rnd();for(const[k,v]of l){t-=v.f;if(t<=0)return k}return'rat'}
 function mk(type,a,m){
  const t=EN[type];
  const e={id:++uid,type,a,ro:(rnd()-.5)*26,hp:t.hp*m,max:t.hp*m,sp:t.sp*(.9+rnd()*.2),xp:t.xp,r:t.r,fly:!!t.fly,dist:0,m,
   burn:0,burnT:0,slowF:0,slowT:0,frzT:0,stnT:0,curT:0,plT:0,plD:0,plR:60,brT:0,vn:0,vnT:0,rtT:0,aff:[],sh:0,fl:0,inv:0,x:0,y:0,buf:0};
  e.sp*=G.D.sp||1;
- if(type==='spirit')e.imm=ELS[rnd()*ELS.length|0];
- if(type==='wraith')e.wt=rnd()*4;
- if(type==='shaman')e.ht=2;
+ if(t.imm)e.imm=t.imm;
+ if(t.blink)e.wt=rnd()*4;
+ if(t.heal||t.cleanse||t.summon)e.ht=2+rnd()*2;
  setPos(e);G.en.push(e);return e;
 }
 function spawn(type){
+ // packs (rats) come in as a little group, one step apart
+ for(let i=1;i<(EN[type].pack||1);i++){mk(type,-Math.PI/2-G.dir*(.02+.03*i),hpm())}
  const e=mk(type,-Math.PI/2-G.dir*.05*rnd(),hpm());
  if(G.wave>=20&&rnd()<G.D.el){
   e.elite=1;e.hp*=4;e.max*=4;e.xp*=5;e.r*=1.35;
@@ -925,10 +955,9 @@ function spawn(type){
  }
 }
 function spawnBoss(b,m){
- const e=mk('goblin',-Math.PI/2,m);
- Object.assign(e,{boss:1,bk:b.k,name:b.n,hp:b.hp*m,max:b.hp*m,sp:b.sp,r:b.r,xp:25,gt:5,dash:0,ft:8,it:15,bt:6,st:8,nt:12,lap:0,ph:1});
- if(b.k==='hydra'){e.heads=[0,1,2].map(()=>({hp:b.hp*m,max:b.hp*m,dead:0,t:0}));e.hmax=b.hp*m;e.hp=e.max=b.hp*m*3;e.hi=0}
- if(b.k==='chimera'){e.imm=ELS[0]}
+ const e=mk('rat',-Math.PI/2,m);
+ Object.assign(e,{boss:1,bk:b.k,name:b.n,hp:b.hp*m,max:b.hp*m,sp:b.sp,r:b.r,xp:25,gt:5,dash:0,ft:8,it:15,bt:6,st:8,nt:12,gz:6,lap:0,ph:1});
+ if(b.k==='manticore'){e.imm=ELS[0]}
  if((G.pas.hunter||0)>=5){e.hp*=.9;if(e.heads)for(const h of e.heads)h.hp*=.9}
  G.boss=e;G.bossT=G.D.bt+((G.pas.frail||0)>=5?15:0)+(G.rl.r_hourglass?20:0);G.bossT0=G.bossT;
  txt(C,C-110,b.n+' 등장!','#ff8a8a',30);shake(3,.4);
@@ -941,7 +970,8 @@ function hit(e,a,el,o={}){
  if(e.imm===el){if(!o.dot&&rnd()<.15)txt(e.x,e.y-18,'면역','#ccc',13);return}
  if(e.aff.includes('absorb')&&e.lastEl===el&&!o.dot)return;
  let m=o.raw?1:st.dmg*st.elD[el]*soulMul();
- if(e.bk==='chimera')m*=1.5;
+ if(e.bk==='manticore')m*=1.5;
+ {const T=EN[e.type];if(!e.boss&&T){if(T.armor)m*=1-T.armor;if(T.weak&&T.weak[el])m*=T.weak[el]}}
  const cursed=e.curT>0||(st.pair.hellfire&&e.burn>0);
  if(cursed)m*=e.curX&&e.curT>0?1.5:1.25;
  if(st.cnt.frost>=3&&e.frzT>0)m*=1.3;
@@ -949,7 +979,7 @@ function hit(e,a,el,o={}){
  if(el==='bolt'&&cursed&&st.pair.storm)m*=1.2;
  if(e.stnT>0&&st.cnt.earth>=2)m*=1.25;
  if(el==='earth'&&e.frzT>0&&st.pair.permafrost)m*=2;
- if(o.proj&&e.type==='skeleton'&&!e.boss)m*=.5;
+ if(o.proj&&!e.boss&&EN[e.type].proj)m*=.5;
  if(e.boss&&(G.pas.power||0)>=5)m*=1.2;
  if(G.pas.exec&&e.hp<e.max*.3)m*=1+.08*G.pas.exec;
  if(el==='light'){if(UNDEAD.has(e.type))m*=st.cnt.light>=2?2:1.5;if(st.pair.diamond&&e.frzT>0)m*=2;if(st.pair.geode&&e.stnT>0)m*=1.5}
@@ -997,7 +1027,7 @@ function hit(e,a,el,o={}){
   if(G.rl.r_fang&&rnd()<.05)addVenom(e,2);
  }
  if(e.hp<=0)return kill(e,o.depth||0);
- if(!e.boss&&e.type!=='troll'){
+ if(!e.boss&&!EN[e.type].heavy){
   const thr=(st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
   if(e.hp/e.max<thr)kill(e,o.depth||0);
  }
@@ -1006,12 +1036,12 @@ function aoe(x,y,r,a,el,ex,o){for(const e of G.en)if(!e.dead&&e!==ex&&(e.x-x)**2
 function addBurn(e,n){e.burn=Math.min(G.st.burnCap,e.burn+n);e.burnT=4*G.st.dd}
 // venom: stacks like burn, ticks as nature damage; root: holds a walking enemy in place
 function addVenom(e,n){if(e.dead)return;e.vn=Math.min(G.st.vnCap,e.vn+n);e.vnT=5*G.st.dd}
-function rootE(e,t){if(e.dead||e.fly)return;t*=G.st.rootM;if(e.boss)t*=.3;else if(e.type==='troll')t*=.5;e.rtT=Math.max(e.rtT,t)}
+function rootE(e,t){if(e.dead||e.fly)return;t*=G.st.rootM;if(e.boss)t*=.3;else if(EN[e.type].heavy)t*=.5;e.rtT=Math.max(e.rtT,t)}
 function slow(e,f,t){if(e.slowT<=0||f>e.slowF)e.slowF=f;e.slowT=Math.max(e.slowT,t*G.st.dd)}
 function freeze(e,t){if(e.boss){slow(e,.5,t);return}e.frzT=Math.max(e.frzT,t*G.st.dd)}
 // push back along the track (never behind the portal); bosses and trolls barely move
-function knock(e,px){if(e.dead)return;px*=e.boss?.15:e.type==='troll'?.5:1;const d=Math.min(px,e.dist);if(d<=0)return;e.a-=G.dir*d/R;e.dist-=d;setPos(e)}
-function stun(e,t){t*=G.st.stunM;if(e.boss)t*=.3;e.stnT=Math.max(e.stnT,t)}
+function knock(e,px){if(e.dead)return;px*=e.boss?.15:EN[e.type].heavy?.5:1;const d=Math.min(px,e.dist);if(d<=0)return;e.a-=G.dir*d/R;e.dist-=d;setPos(e)}
+function stun(e,t){if(!e.boss&&EN[e.type].nostun)return;t*=G.st.stunM;if(e.boss)t*=.3;e.stnT=Math.max(e.stnT,t)}
 function gainXp(v){G.xp+=v*G.st.xp;while(G.xp>=G.need){G.xp-=G.need;G.lvl++;G.need=need(G.lvl);G.pending++}}
 function kill(e,depth){
  if(e.dead)return;e.dead=true;G.kills++;
@@ -1029,10 +1059,15 @@ function kill(e,depth){
  }
  if(G.rl.r_skull&&rnd()<.01){G.gem++;compute();txt(e.x,e.y-20,'마력 결정!','#ffd166',14)}
  // abyss: some of the fallen rise again as shades with half health
- if(G.D.abyss&&!e.boss&&!e.shade&&e.type!=='mini'&&rnd()<.1){const n=mk(e.type,e.a,e.m*.5);n.dist=e.dist;n.shade=1;n.imm=e.imm}
+ if(G.D.abyss&&!e.boss&&!e.shade&&EN[e.type].w<999&&rnd()<.1){const n=mk(e.type,e.a,e.m*.5);n.dist=e.dist;n.shade=1;n.imm=e.imm}
  puff(e.x,e.y,e.boss?'#fff':'#e9e3ff',e.boss?40:12);
- if(e.type==='slime'&&!e.boss)for(const s of[-1,1]){const n=mk('mini',e.a+s*.02,e.m);n.dist=e.dist}
- if(e.aff.includes('split'))for(const s of[-1,0,1]){const n=mk(e.type==='slime'?'mini':e.type,e.a+s*.03,e.m*1.2);n.dist=e.dist;n.imm=e.imm}
+ {const T=EN[e.type];
+  if(T.split&&!e.boss)for(let i=0;i<T.split[1];i++){const n=mk(T.split[0],e.a+(i-(T.split[1]-1)/2)*.02,e.m);n.dist=e.dist}
+  // skeletons sometimes pull themselves back together once
+  if(T.revive&&!e.boss&&!e.rev&&rnd()<T.revive){const n=mk(e.type,e.a,e.m);n.dist=e.dist;n.rev=1;n.hp=n.max*.5;txt(e.x,e.y-16,'다시 일어남','#d9d2bf',12)}
+  // vampires nearby drink the life of the fallen
+  if(!e.boss)for(const o of G.en)if(!o.dead&&EN[o.type]&&EN[o.type].drain&&(o.x-e.x)**2+(o.y-e.y)**2<8100){o.hp=Math.min(o.max,o.hp+o.max*.25);txt(o.x,o.y-16,'흡혈','#ff5a6a',11)}}
+ if(e.aff.includes('split'))for(const s of[-1,0,1]){const n=mk(EN[e.type].split?EN[e.type].split[0]:e.type,e.a+s*.03,e.m*1.2);n.dist=e.dist;n.imm=e.imm}
  if(e.boss){
   shake(4,.5);anim('blast',e.x,e.y,{d:.7});sfx('bosskill');
   if(G.bossT0-G.bossT<=30)award('t_swift');
@@ -1097,7 +1132,7 @@ const CAST={
  lich(s,L){const tg=targets();for(let i=0;i<5&&tg.length;i++)shoot(tg[rnd()*tg.length|0],'dark',(x,y,t)=>{anim('lichHit',x,y,{d:.45});sfx('lich');if(t)hit(t,12*L,'dark',{proj:1});aoe(x,y,35*G.st.area,6*L,'dark',t)},5,'lich')},
  shadow(s,L){
   const st=G.st,thr=.12+.02*s.lv+(st.cnt.dark>=4?.1:0)+(awB(s)?.1:0),n=2+st.extra+(awA(s)?3:0);sfx('shadow');
-  const c=targets().filter(e=>!e.boss&&e.type!=='troll'&&e.hp/e.max<thr).sort((a,b)=>a.hp/a.max-b.hp/b.max).slice(0,n);
+  const c=targets().filter(e=>!e.boss&&!EN[e.type].heavy&&e.hp/e.max<thr).sort((a,b)=>a.hp/a.max-b.hp/b.max).slice(0,n);
   if(c.length)for(const e of c){anim('hand',e.x,e.y-6,{d:.5});kill(e,0)}
   else for(const t of targets().filter(e=>!e.boss).sort((a,b)=>a.hp/a.max-b.hp/b.max).slice(0,n)){hit(t,16*L,'dark');anim('hand',t.x,t.y-6,{d:.5})}
   if(s.lv>=5&&G.boss&&!G.boss.dead){const b=G.boss;hit(b,(b.hmax||b.max)*.025,'dark',{raw:1});anim('hand',b.x,b.y-6,{d:.5})}
@@ -1308,9 +1343,20 @@ function step(dt){
   if(e.dead)continue;
   if(e.rtT>0)e.rtT-=dt;
   if(e.slowT>0)e.slowT-=dt;if(e.frzT>0)e.frzT-=dt;if(e.stnT>0)e.stnT-=dt;if(e.curT>0)e.curT-=dt;if(e.brT>0)e.brT-=dt;if(e.buf>0)e.buf-=dt;if(e.vuln>0)e.vuln-=dt;
-  if(e.type==='troll')e.hp=Math.min(e.max,e.hp+e.max*.02*dt);
-  if(e.type==='wraith'&&!e.boss){e.wt-=dt;if(e.wt<=0){e.inv=e.inv>0?0:1.5;e.wt=e.inv>0?1.5:4}else if(e.inv>0)e.inv-=dt}
-  if(e.type==='shaman'&&!e.boss){e.ht-=dt;if(e.ht<=0){e.ht=2;for(const o of G.en)if(!o.dead&&!o.boss&&(o.x-e.x)**2+(o.y-e.y)**2<6400)o.hp=Math.min(o.max,o.hp+o.max*.05);G.fx.push({k:'boom',x:e.x,y:e.y,r:80,c:'#7dff9a',t:0,d:.4,thin:1})}}
+  const T=e.boss?null:EN[e.type];
+  if(T){
+   if(T.regen)e.hp=Math.min(e.max,e.hp+e.max*T.regen*dt);
+   if(T.blink){e.wt-=dt;if(e.wt<=0){e.inv=e.inv>0?0:1.5;e.wt=e.inv>0?1.5:4}else if(e.inv>0)e.inv-=dt}
+   if(T.enrage&&!e.rage&&e.hp<e.max*.5){e.rage=1;e.sp*=1.5;txt(e.x,e.y-16,'광폭!','#ff9a6a',12)}
+   if(T.rally)for(const o of G.en)if(o!==e&&!o.dead&&(o.x-e.x)**2+(o.y-e.y)**2<8100)o.buf=Math.max(o.buf,.3);
+   if(T.heal||T.cleanse||T.summon){e.ht-=dt;if(e.ht<=0){
+    if(T.heal){e.ht=2;for(const o of G.en)if(!o.dead&&!o.boss&&(o.x-e.x)**2+(o.y-e.y)**2<6400)o.hp=Math.min(o.max,o.hp+o.max*.05);G.fx.push({k:'boom',x:e.x,y:e.y,r:80,c:'#7dff9a',t:0,d:.4,thin:1})}
+    // plague doctor: washes burns, venom, plague, curses and slows off everyone close by
+    if(T.cleanse){e.ht=3.5;for(const o of G.en)if(!o.dead&&(o.x-e.x)**2+(o.y-e.y)**2<8100){o.burn=o.burnT=o.vn=o.vnT=o.plT=o.curT=o.slowT=0}G.fx.push({k:'boom',x:e.x,y:e.y,r:90,c:'#c8e6a0',t:0,d:.45,thin:1})}
+    // dark priest: raises a skeleton beside itself while the track is not too full
+    if(T.summon){e.ht=6;if(G.en.length<G.st.lim*.8){const n=mk('skeleton',e.a-G.dir*.03,e.m);n.dist=e.dist;n.rev=1;G.fx.push({k:'boom',x:e.x,y:e.y,r:40,c:'#b07cff',t:0,d:.4,thin:1})}}
+   }}
+  }
   let spd=e.sp;
   if(e.boss)spd*=bossTick(e,dt);
   if(e.dead)continue;
@@ -1328,6 +1374,7 @@ function step(dt){
  const tick=dt*(G.tailT>0?1+G.tailF:1);
  for(const s of G.spells){
   if(s.id==='orb')continue;
+  if(s.seal>0){s.seal-=dt;continue}
   s.t-=tick;if(s.t<=0){if(castSpell(s))s.t=cdOf(s);else s.t=0}
  }
  // tornadoes and boulders run against the flow of the track
@@ -1359,17 +1406,18 @@ function step(dt){
 function bossTick(e,dt){
  let m=1;
  if(G.D.nm){e.nt-=dt;if(e.nt<=0){e.nt=12;for(let i=0;i<6;i++){const n=mk(pickType(G.wave),e.a-G.dir*(.05+i*.03),hpm());n.dist=e.dist}}}
- if(e.bk==='grom'){e.gt-=dt;if(e.gt<=0){e.gt=5;e.dash=1;txt(e.x,e.y-40,'돌진!','#ffb3b3',16)}if(e.dash>0){e.dash-=dt;m=4}
-  if(!e.sum&&e.hp<e.max/2){e.sum=1;for(let i=0;i<10;i++){const n=mk('goblin',e.a-G.dir*(.04+i*.025),e.m);n.dist=e.dist}txt(e.x,e.y-40,'부하 소환!','#ffb3b3',16)}}
- if(e.bk==='hydra'){for(const h of e.heads)if(h.dead){h.t-=dt;if(h.t<=0&&e.heads.some(x=>!x.dead)){h.dead=0;h.hp=h.max;if(e.heads.length<5)e.heads.push({hp:h.max,max:h.max,dead:0,t:0});e.max=e.heads.length*e.hmax;e.hp=e.heads.reduce((s,h)=>s+h.hp,0);txt(e.x,e.y-44,'머리 재생!','#9fffd8',16)}}}
- if(e.bk==='chrono'){e.ft-=dt;if(e.ft<=0){e.ft=8;G.dir*=-1;txt(C,C-90,'역회전!','#d9ccff',26)}}
- if(e.bk==='chimera'){e.it-=dt;if(e.it<=0){e.it=15;e.imm=ELS[(ELS.indexOf(e.imm)+1)%ELS.length];txt(e.x,e.y-44,EL[e.imm].n+' 면역',EL[e.imm].c,16)}}
+ if(e.bk==='minotaur'){e.gt-=dt;if(e.gt<=0){e.gt=5;e.dash=1;txt(e.x,e.y-40,'돌진!','#ffb3b3',16)}if(e.dash>0){e.dash-=dt;m=4}
+  if(!e.sum&&e.hp<e.max/2){e.sum=1;for(let i=0;i<10;i++){const n=mk('rat',e.a-G.dir*(.04+i*.025),e.m);n.dist=e.dist}txt(e.x,e.y-40,'쥐 떼 소환!','#ffb3b3',16)}}
+ // medusa: her gaze turns one of your spells to stone for 4 seconds; under half health she looks twice as often
+ if(e.bk==='medusa'){e.gz-=dt;if(e.gz<=0){e.gz=e.hp<e.max/2?4.5:9;const c=G.spells.filter(s=>s.id!=='orb'&&!(s.seal>0));if(c.length){const s=c[rnd()*c.length|0];s.seal=4;txt(C,C-90,SP[s.id].n+' 석화!','#b8d89a',22);sfx('curse')}}}
+ if(e.bk==='anubis'){e.ft-=dt;if(e.ft<=0){e.ft=8;G.dir*=-1;txt(C,C-90,'역회전!','#d9ccff',26)}}
+ if(e.bk==='manticore'){e.it-=dt;if(e.it<=0){e.it=15;e.imm=ELS[(ELS.indexOf(e.imm)+1)%ELS.length];txt(e.x,e.y-44,EL[e.imm].n+' 면역',EL[e.imm].c,16)}}
  if(e.bk==='dragon'){
   const p=e.hp/e.max;const ph=p<.25?3:p<.6?2:1;
   if(ph!==e.ph){e.ph=ph;txt(C,C-110,ph===2?'드래곤이 날아올랐다!':'드래곤 광폭화!','#ff8a8a',24)}
   e.fly=ph===2;
   if(ph===1){e.bt-=dt;if(e.bt<=0){e.bt=6;G.zones=[];G.walls=[];G.fx.push({k:'wave',t:0,d:.7,c:'#ff5533'});txt(C,C-90,'화염 브레스! 장판이 사라졌어요','#ffb199',16)}}
-  if(ph===2){e.st-=dt;if(e.st<=0){e.st=8;for(let i=0;i<6;i++){const n=mk('bat',e.a-G.dir*(.04+i*.03),e.m);n.dist=e.dist}}}
+  if(ph===2){e.st-=dt;if(e.st<=0){e.st=8;for(let i=0;i<6;i++){const n=mk('imp',e.a-G.dir*(.04+i*.03),e.m);n.dist=e.dist}}}
   if(ph===3){m=2;const lap=Math.floor(e.dist/(TAU*R));if(lap>e.lap){e.lap=lap;G.limPen+=3;compute();txt(C,C-90,'최대 적 수 -3','#ff8a8a',18)}}
  }
  return m;
@@ -1442,98 +1490,74 @@ const SPR={};let MAGE_G=null;
   drg:ramp('#a82a30'),drgR:ramp('#e8402a'),drgW:ramp('#6a1a30'),belly:ramp('#d89a50'),cape:ramp('#7a1e2e'),chim:ramp('#4a3a6a')};
  const F={K:'#1b1424',k:'#3a1e2a',Y:'#ffe14a',y:'#c89a2a',R:'#ff4848',r:'#a01c2a',W:'#ffffff',w:'#efe6c8',C:'#8ff8ff',
   M:'#e4ebf4',m:'#7c879c',L:'#8a5a2b',l:'#4e2c16',G:'#a8ff6a',g:'#3aa040',P:'#ff7ab0',B:'#d8fff0'};
- SPR.goblin=sculpt(15,15,[
-  {b:[4.5,11,6.8,15],r:RP.grn,k:-.6},{b:[8.5,11,10.8,15],r:RP.grn,k:-.2},
-  {e:[7.5,10,3.8,3],r:RP.lth},
-  {t:[5.5,4.5,0.3,1.2,5.8,7],r:RP.grn,n:[-.3,-.6]},{t:[10.5,4.5,14.8,1.6,10,7],r:RP.grn,n:[.4,-.4]},
-  {e:[8,5.6,4,3.4],r:RP.grn},{e:[12.2,6.4,1.5,1.1],r:RP.grn,k:.2},{e:[11.8,10.2,1.4,1.5],r:RP.grn}],
-  [[8,4,'k.k'],[8,5,'Y.Y'],[8,7,'kwk'],[4,11,'lllyll'],[13,9,'m'],[14,8,'M'],[12,11,'l']],F);
- SPR.wolf=sculpt(21,13,[
-  {e:[2.2,4.2,2.2,1.4],r:RP.fur,k:.2},{e:[4,5.8,2.2,1.6],r:RP.fur},
-  {b:[5,8,6.6,13],r:RP.fur,k:-1},{b:[13,8,14.6,13],r:RP.fur,k:-1},
-  {e:[9.5,7,6,3.2],r:RP.fur},{e:[10,9.2,4.5,1.4],r:RP.furL},
-  {b:[6.6,8.5,8.2,13],r:RP.fur},{b:[14.6,8.5,16.2,13],r:RP.fur},
-  {t:[14,4,15,0.3,16.6,3.4],r:RP.fur,n:[-.2,-.6]},{t:[16.4,3.8,17.6,0.4,18.6,3.8],r:RP.fur,n:[.2,-.6]},
-  {e:[16.3,5,3,2.7],r:RP.fur},{e:[18.8,6.4,2.2,1.3],r:RP.furL}],
-  [[16,3,'k'],[17,4,'Y'],[20,6,'K'],[17,7,'kWk'],[7,12,'w'],[15,12,'w']],F);
- SPR.orc=sculpt(19,19,[
-  {b:[5,13.5,7.8,19],r:RP.lth,k:-.4},{b:[10.2,13.5,13,19],r:RP.lth},
-  {e:[3.2,12,1.8,2.8],r:RP.orc,k:-.3},
-  {e:[9,11.5,5.6,4],r:RP.iron},
-  {e:[3.8,8.6,2.6,2],r:RP.iron,k:.3},{e:[14.2,8.6,2.6,2],r:RP.iron,k:.3},
-  {e:[14.8,12,1.8,2.8],r:RP.orc},
-  {e:[9.5,5,3.9,3.5],r:RP.orc},{e:[10,7.3,3.2,1.6],r:RP.orc,k:-.2}],
-  [[8,3,'kkkkk'],[9,4,'R..R'],[8,6,'w...w'],[4,13,'lllllyllll'],...oCol(16,8,17,'L'),[16,6,'mM'],[17,7,'MM'],[17,8,'M'],[17,9,'m']],F);
- const batParts=up=>[
-  ...(up?[{t:[7,4.5,0,0.5,2.5,7.5],r:RP.batW,n:[-.3,-.3]},{t:[10,4.5,17,0.5,14.5,7.5],r:RP.batW,n:[.3,-.3]}]
-        :[{t:[7,4.5,0,10,3,2.5],r:RP.batW,n:[-.3,.2]},{t:[10,4.5,17,10,14,2.5],r:RP.batW,n:[.3,.2]}]),
-  {e:[8.5,5.5,2.8,3.2],r:RP.bat},{t:[6.2,3.5,6.5,0,8,2.6],r:RP.bat,n:[-.2,-.5]},{t:[9,2.6,10.5,0,10.8,3.5],r:RP.bat,n:[.2,-.5]}];
- const batO=up=>[[7,4,'R.R'],[7,6,'W.W'],...(up?oLine(7,4,1,1,'k').concat(oLine(10,4,16,1,'k')):oLine(7,5,1,9,'k').concat(oLine(10,5,16,9,'k')))];
- SPR.bat1=sculpt(17,11,batParts(1),batO(1),F);SPR.bat2=sculpt(17,11,batParts(0),batO(0),F);
- SPR.slime=sculpt(15,12,[{e:[7.5,8,7,4],r:RP.slm},{e:[7.5,6,4.8,4.5],r:RP.slm}],
-  [[5,3,'B'],[4,4,'BB'],[3,5,'B'],[7,7,'K..K'],[7,8,'K..K'],[8,9,'kk'],[12,9,'B'],[2,9,'B']],F);
- SPR.mini=sculpt(8,7,[{e:[4,4.2,3.9,2.8],r:RP.slm}],[[2,2,'B'],[3,4,'K.K']],F);
- SPR.skeleton=sculpt(15,17,[
-  {b:[5.2,12,6.4,17],r:RP.bone,k:-.4},{b:[8,12,9.2,17],r:RP.bone},
-  {e:[7.2,11.8,2.6,1.2],r:RP.bone},{b:[6.6,7.5,7.8,11.5],r:RP.bone,k:-.5},
-  {b:[3.5,8,4.6,11.5],r:RP.bone,k:-.6},{e:[7.2,8.8,3,2.2],r:RP.bone},{b:[10,8,11.2,11],r:RP.bone},
-  {e:[7.8,4.2,3.6,3.3],r:RP.bone},{e:[8.4,7,2.4,1.1],r:RP.bone,k:-.5}],
-  [[6,4,'KC.KC'],[8,5,'K'],[7,7,'kwkw'],[5,8,'kk.kk'],[5,10,'k...k'],...oCol(12,1,9,'M'),[12,1,'m'],[12,5,'m'],[11,10,'yyy'],[12,11,'L']],F);
- SPR.wraith=sculpt(15,17,[
-  {e:[7.5,10.5,5,5.5],r:RP.ghost},
-  {t:[2.5,13,5.5,13,3,16.8],r:RP.ghost,n:[-.2,.3]},{t:[5.5,14,9,14,7,17],r:RP.ghost,n:[0,.3]},{t:[9,13,12.5,13,11.5,16.8],r:RP.ghost,n:[.2,.3]},
-  {e:[2.4,9.5,1.6,3],r:RP.ghost,k:-.3},{e:[12.6,9.5,1.6,3],r:RP.ghost},{e:[7.8,5.2,4.2,4.2],r:RP.ghost,k:-.4}],
-  [[7,3,'KKK'],[6,4,'KKKKK'],[6,5,'KCKKC'],[6,6,'KKKKK'],[7,7,'KKK'],[1,12,'W'],[13,12,'W'],[6,10,'k'],[9,11,'k']],F);
- SPR.shaman=sculpt(16,19,[
-  {b:[5.8,15,7.5,19],r:RP.grn,k:-.4},{b:[8.8,15,10.5,19],r:RP.grn},
-  {t:[8,6.5,2.5,16.5,13.5,16.5],r:RP.robe,n:[0,-.1]},{e:[8,10,3.8,4],r:RP.robe},
-  {e:[12,10,1.4,2.2],r:RP.grn},{e:[8.2,5.4,3.2,3],r:RP.grn}],
-  [[5,0,'P..P'],[6,1,'P.P..'],[5,2,'yyRyyy'],[8,5,'Y.Y'],[9,6,'r'],[6,8,'w.w.w'],[5,13,'yyyyyy'],
-   ...oCol(13,3,18,'L'),[12,0,'GGG'],[12,1,'GWG'],[12,2,'GGG']],F);
- for(const el of ELS){const R=ramp(EL[el].c),Rc=ramp(mix(EL[el].c,'#ffffff',.55));
-  SPR['spirit_'+el]=sculpt(12,14,[
-   {t:[6,13.8,3,9,9,9],r:R,n:[0,.4]},{e:[6,8,4.4,4],r:R},
-   {t:[2.2,7,3.6,0.5,6,5],r:R,n:[-.3,-.5]},{t:[4.8,5,6.6,-0.5,8,5],r:R,n:[0,-.6]},{t:[7,5.5,9.8,1,10.2,7],r:R,n:[.3,-.5]},
-   {e:[6,8.6,2.6,2.4],r:Rc,k:.6}],[[4,8,'K..K']],F);
-  // chimera: three element heads on a dark body
-  const hd=[-1,0,1].map(k=>{const a=-Math.PI/2+k*1.1;return[11.5+Math.cos(a)*8,13.5+Math.sin(a)*(k?6.5:8)]});
-  SPR['chim_'+el]=sculpt(23,21,[{e:[11.5,14.5,7,5.5],r:RP.chim},...hd.map(([x,y])=>({e:[x,y,3.4,3],r:R}))],
-   [...hd.flatMap(([x,y])=>[[Math.round(x)-1,Math.round(y)-1,'K.K'],[Math.round(x)-1,Math.round(y)+1,'kWk']]),[7,19,'w...w...w']],F);
+ // ---- monsters from the user's Gemini sheets (art/monsters/sheet_*.jpg), cut by tools/monster-extract.ps1 ----
+ // p = palette (hex, one per letter a,b,c...), a = rows ('.' empty). Regenerate with the tool rather than editing by hand.
+ const MONS={
+ imp:{p:'46392d,bb362b,cb4732,76393f,271814,512422,ecaa4c,3c1817,2d1b18,db6c32,a04447',a:['...........a','....b.b.acc','.bbdbeebbccc','.bfdfeeecgcg.c','..ehffbbhbceec','.e.eebbbbheeci','....bbhbbbeejjc','....jedbbhfjggc','.....ekbfbejgj','..ebfefehheeee','...eeeeeee','...e..e.e','','']},
+ plague:{p:'272625,312d27,3e392f,333036,44403b,1a1a18,635546,c8c1b5,857971,202020,514a3f,1d1e1f,ebc24b,f5d23e,f4d154,bd8947',a:['...abc','...ade','','...fg','...hihhf','.f.jiiih','.jaaffff','..bcfabff','.bffkffcjc','.afljgffjjja','.bfaabffmmba','.fjbfcfanobba','.fbbfcjbcpcaa','.fffflf.jjja','.fffff...f','..f.ff','']},
+ skeleton:{p:'ddd7bf,938373,2d231c,26433b,69e7d6,a69989,bcb2a0,1e130e,75594a,1e1916,141311,181715',a:['......a','....baaaa','....bcdac','....bbeaa.....f','...gbhfag....fb','..aijf......gi','.gkkhgl....fik','.gkkfafki.fi','.fkkj...biii','.gkkfg...iih','.kkfkki.i.k','..ll..lb','..b....b','..b....b','','']},
+ orc:{p:'60634b,787d68,959e6c,393a2b,1b1a18,e3b03e,c78527,29251d,22201e,614b3b,523f33,312822,3b2e28,cac7c2',a:['.......abc','.....bdacae','....eeaffag','..hbaeeabbi','..ajjeiacbc','..ecaekiaae','.hbjekbhiee','.jdeeddbhid','.kaeeibabelm...n','.eabemllhleebjkd','.ebeelkmleeedeeaa','.eeeaheliaeeeeeja','..emmieehkjeeebcce','...lleeeelee.eeeee','...eee..eej...eee','...ee','']},
+ gargoyle:{p:'373839,262523,93948d,adaba0,1d1a17,5a5c5c,2b2b2b,494b4c,82837f,6c6e6c,221e1a,73f1e9,89f4ed,26211d',a:['...........aab','....cc..d..aef','...cg....dhgi','..iggf.jjjijjea','..jagh.kahjcif','.jahggkfhflime','.jaaaecigfeefe','.jaeeeiigbjje','.jeeeegjkhnee','.he.ffkjekehh','.e..gjejjegfa','....bhebjeaje','....hajecikfi','....eeeeeeee','.....ee.eeee','']},
+ werewolf:{p:'9c8d7f,483b37,1c1815,3c2c28,594b47,635751,71665e,ecce55,ecc944,efc952,85796f,2d241f,c1b1a2,211d18,26201c',a:['.........a...b','.........cadeb','.......bdbfgfgf','.....ffebgghigj','.....ekglggkkkd','...defffklegcmn','..befe.fkenncoc','..egcc.dbkkbccc','..ekcccbebbcndb','..ggdcdbebnccodg','..baccbebdbcccdod','..mccodgcdbfcccdcm','.gcoldbgccdbc.ccc','..bdcblcccdc...c','.ccccffc..cbeb','..ccccc....ccc','....ccc....cc','']},
+ wraith:{p:'3c4856,819da6,94b7bb,a4c8ca,2a303c,101618,17120f,61f1e1,5dede0,4e5e6b,1d2128,627584,171d20',a:['......aa','....bccdde','....fcdggc','....fcfhif','....jjfff','....ajfggb','...acjjfb','..jccbcka','.lcceddkba','..felckbab','..jlckkaff','jffbmejlgg','..jffemg','....ggg','......g','']},
+ shaman:{p:'995342,18120d,d3c0a7,8c9156,3f4029,5b302a,733d34,2d1915,daa257,b9623b,37271c,d1ee6c,211811,5d5c3a,e5bc43,1b1510',a:['...abcda...a','.aaecdfc...b','..gchgijkahll','..dmfnddebged','..nnfoodmbbab','..bbfdddbbbf','..akkkdbbmbb','.agfkhbmpmd','.ggggfbhfed','.fdhkkhbkbb','.dbfkgabbbb','.bfffgfbbb','..dmbbedbb','...b..bb','']},
+ cultist:{p:'412f48,39293c,61455f,2f1d34,4f3c57,221423,6d4d79,9b40c5,c866e4,7f5d66,aa56ca,271f27,a26eb3,1c1b1c',a:['.....aa','....baaab...c','....daefc...gh','....deiffb.eiic','....dffffd..j','....fffffb..a','...ggbdfa','..ahhddffd..b','.ekiihclflam','.adkihdlflfb','.afmkdfffffe','..eflelfdffe','...deflfdne','..lbeflbfff','..dfflffbf','']},
+ mummy:{p:'706051,b0a085,83715d,2e231d,c4b596,46352b,e8ba5a,e7ba56,5d4d42,352b22,998871,1c1812,151410,231e16',a:['....abcd','....cbedd','....fgdh','....ibee','...ijak','...bffiajb','...cekdlcia','.icjabalimm','.clafdn.a','..licbf','.inimnib','imifmmmc','..am..la','..k....m','']},
+ minotaur:{p:'cabba2,201a17,29211d,46322d,9a7764,382823,876859,624a41,75584d,d49048,543e38,2f1e19,c16451,bc6d53',a:['........a.......aa','.......a..........a','.......ab..cdd...aa','.......eaafdddffaeg','.......beedhiiihbbb','.......bbffjiiihbb','......fhibkjlkdfbb','....ddkfblhhkggeb','...ihhhdfbffibgb','...khiihklbbdmmnn','..dkhkdhhklbbfil.......a','..khihbfihkflbbbb......hhi','.hkkbbbllhkfdfbbb....ahhiih','.dklbbblddkdfbbll....khihkk','.ddlbbbldkdflbbffb...kkffd','.fdbbbbllfblbbbbflbbkhdflb','.fiibbbblbibfbbbblhlkfbhb','.iihbblfbdldlklbbbbhlbbb','.dihbbfkldddbhibbffbb','.bbbbbhibdhbbfhhbbbb','...bbfdhbbhbbllbb','....blbbb.bbblbb','....dfb.....bfkb','....db.......ffb','....dbf......bcb','....b','']},
+ dknight:{p:'908073,41393a,1c1612,685c56,362c2a,554947,211d1b,292220,85aeaf,3a6065,b9efee,2e4448',a:['......a.b.ca','......deffd','......gbcdc','.....bgeccc','...hdaccdccb','...bbbdgccge','....cccbddhc','...gcchbcfcg','...bfcgchccged','..egecggccccgijhh','.e.bbchcecgcfjjklhh','he....ccechcd.jiiklh','.....hcccce....hkiklh','.....ec..ch......hkkh','.....c....c.......hh','']},
+ fishman:{p:'232829,678076,8d9981,1f2121,334145,455557,546a63,221a16,eccf72,e0c66d,dbbd61,2a3438,836f65,362a28',a:['........abc','........deef','.......fafgfb','......hbeeigj','.....ehdefkgf','......gldebhh','.....ggflddd','...efhdlcbfh','...fhhdfgmhda','...ghhllmfhhde','..hbhdeefaenheh.fm','.hfdadbd.dlh.hnffh','..hadal...a....fhhc','...hla....aa....hmh','....lgh..hhf','']},
+ ogre:{p:'604c44,6f594e,372521,4a3530,584036,7c6556,877364,917c6c,201613,9f8876,1a130f,2a1b17',a:['.abb.c','.adeabb','.cdaebaddfgh','.iccddciafhjb','.kikiidebhgdgc','...klaacafhhbikegf','...aggbcabllikhlei','...fggfgcaffaacdccf','...bfeggfadbbeeeakk','..fga.efgfbbcceak','..ba..ddfggaikkk','..ae..dfggggi','..fgf.ccffbcd','..ffbacdccced','..kkkaflddddeg','...keeckklkda','....ddc...keed','....kk.....kkk','']},
+ bknight:{p:'413943,d5d0d1,211815,93939d,923c45,2d1a1e,5f2930,5b4a51,3e2229,28242b,322b34,221d1e,c89350,df7379,e15f60',a:['.......abcd','......bdbbb','.....cddebf','.....gchbbbi','.....cccdbcc','.....jkcjcc','.....cclcbc','....clcliiccg','...jgecligccdmm','..kffbccccccam','.jiiifcclcfcc.d','.jfggfccjccc...n','.c..ccccccc....go','......ccckc','.........c','']},
+ spider:{p:'e0d2ba,1d1714,a4937f,413335,2c2427,5c4a49,7a635c,32292d,272021,211b18,c7443b,c3352f,dd705d,241e1a',a:['..........aa','..........bca','.....d.....ea','....dfgfh...gc','...hhdddhe...i','...jehbhdfk.bbg','...fbbbhlmfbbbd','..dbbhbbhhbbbb','..bbfbnbbbbbbf','.h.bb.bfb.bb.d','...d...b','...b....b','']},
+ firedemon:{p:'dd7636,291d1a,eaa545,d4542c,c33a2a,8d3442,6a2528,432221,3a211f',a:['.......a...a','......aabbbca','......dccedcd','....f.eddede','....ddgedaec','....daehfaae','....eeeehde','..edeigedegg','..dadbeeeegeahcc','.bacadgeehbeddbaa','..acaheggebbaiida','...bbfe..gdbbidceb','....bg...ghbbidcdb','....da...eddbicca','.............biab','']},
+ crystal:{p:'374b5f,41576c,6f96a3,d6e9e7,232f40,1a232e,2c3e50,bbd6d6,8fb7bc,4f687d,5d8092,61bccd,58afc4,3ea4b8,0b0d10',a:['.........ab','.........cde','.......aacddf','..aaggeghhidj','..adjkiakddhj','...ldakbbdkiaea','...mkdcgjhbhghj','..gchiikkahaci','ggkjjbhdejbjhbaa','gdkafebhdihi.jbda','gnchgejcbbie.gdha','.ldhgebackg..kcia','.kiceakkkbkg.gacd','.dhekjcjgbcbb.gbh','.egeeiha.ekda.e.e','...fbba...bke','...ekb...ekig','...god....ood','']},
+ frog:{p:'7e6c49,c0ac84,4a3b2b,352d21,978b60,d2a542,504734,59593c,291d15,17110e,6d4d39,201911,181612',a:['........abab','........ccdee','........cafaa','.......gdeaaaa....b','......ghhdebdd...be','.....ijcekgj....bea','...cckbjbbad....ce','...gekkjkeaic..c','...ghcaldddjcc','...cccliccdgjcd','....mjcagkdgij','..hccidjmjddj','.....ddj..dg','.....e','']},
+ assassin:{p:'362f36,262125,3f3740,4a424d,1a191a,5e5360,7e757c,201c21,28262b,e7edd9,c0de6b,abd263,ae9c94,212020',a:['.......aa','......bacd','......badee','.....fbcgde','......aehhea','....fbheeee','....eeeiee....ij','...aeeihee...jk','...ceebibec.fl','...iehbfbehbge','.a.egbieeeeee','.i.bimj.ebe','...eii...n','...ei....i','....a','']},
+ mushroom:{p:'cf6445,d47652,51362d,8b7657,ba483a,89383c,c5523d,594535,5b553b,6f6248,38261e,1a130f,c7b38a,a48d67,1f1711,272015',a:['......abc','....debaab','...cfegabga','..cffeeeeggff','..cccchijjjk','...kccjjkcl','....kdmmmh','..ihdhmmmk','.ikh.cnmmkcik','..d.chnndo.ji','.jnj.djkj..ijj','j.d.jj..cj..h','....ck..kc','...kkk..cph','']},
+ rat:{p:'b58a7e,3f2e28,624c45,745a4d,554039,8b6655,231913,37231d,f0d26b,e8bd5e,cea698,2e1c17,cc824f,271e19,be794a',a:['........abcde','.......fcedg','.......hbegijj','.b....bhegcdfh...k','..a..ecehbbecc..dk','..f..gbdclggg...dm','.a..ecgncggb...do','.f...cgbgbggeacc','.a..ggabbhhgggg','.gbgcglebhccgg','..gdccebegbg','....gbg.g.b','....ae.....f','']},
+ harpy:{p:'665556,4c4148,352d32,57494e,40373f,201714,231e1e,2b2427,3e261c,c18852,daa768,85706b,746261,c98c57,9e816d,cb9458',a:['..........a','.........bc','....aaa..deed..a','...dfgd..cbaa.ega','..dghfc.fcefeecff','.bhcbgfebhdijkfhgb','.beeechgbehgfkghhc','.hbdhehghlmegghccg','.bdd..ffcelm..fccc','.aa....gceb....fhc','.a...cgceggc.....a','.e..hhgge.fh.....b','.....ff....fmn','......fo.....fd','.......mp','']},
+ stonegolem:{p:'5a4c4a,6b5d57,807a71,4d3b38,6a4437,3d2e2e,89624e,17100d,c34e1d,1b1413,d48337,e4a143,e0984c,231817,2c1f1f,a09687',a:['.......abcb','.......debc','...fg.hfigee','...bfcjdklmmg','..dbcajnfcbobc','.dbbdbnff.a.ee..aba','.hjbgjodbcpdj...ffbp','..dohndbbbpho....ecde','.fjnjodeeoojne..fobd','.eaajojodfjnfapghodcp','.hachjffhnefjdah..dff','..focfneeejhhhh...df','..fbcjf..ofhh','.fo..af...ne','...fff....fd','...ooa....ddc','...hhhh...fac','']},
+ vampire:{p:'2f2225,483b43,dcddd7,98949c,655f63,261c1d,8c3e49,1d1c1b,422b33,5e2d38,33292e',a:['........ab','......acccd','.....cefcca','....ghecfchi','.....jfccca','......hfcfh','.....ahhhh','....hhffd','..afjafifa.jcc','..aacchjjafhbeb','..fafdhahhfhhe','.aaaffffahaah','.kahffhhahha','.hh.hhhh.hhh','','','']},
+ medusa:{p:'5c7551,28372c,4e5d48,7b8f5d,394b3d,8e6e54,22221b,191916,131412,bc5f3d,d5c19a,362721,d9ae6d,b96d3f,c67e52,ab9e71',a:['...........aa.b.cddd','......da...da.b.ebdfc','......da..gbbdgdbhijc','......ciedaabeagcii','.......aebccagcgcbbi','......iigabbekkkbggca','.....aaiabbehhklggcija','....fficegbemfknebhiic','......ihhgbhkkkobehii','......iiiehhkkkkgggh','......cfehhhekklig.f','......biiifffclfi......f','.......iipkkpkpkfi...de','.......ifkggeakaaihhaif','........khiheclbbpeehif','.e......fkihefkbgfpeiif','.ec......kkglfkkhhcpihc','..ec.....ikklkkkghiepe','..eb.....iiicdkkpiiipe','.ee...ecbghicpddpiheiic','.cc..becaebgecpppbbii.bk','.ccebebccaeecapddbii','.icceehieccccapppii','.iiieiiiheeccapphi','..iiiiiiibbecaaai','...iii..iiiiiiiii','.........iiiiiii','']},
+ anubis:{p:'3d3636,342b29,1b1a18,5e504f,292524,d7aa58,a48464,686c71,494347,d0d1cb,201f1d,e1b859,bb8641,241913,ca984c,291f1b',a:['.......a','.......a','.......bc','......decccc','......debffg','.....hcbabaia.........jj','....eiikellea.........j','....mhfcellbbi.......dj','....ailcbbbbea.......djc','...faiickeeeke.......hjc','..lfmnfdncckcc.......gjj','..cccgeadaagb.......hj','..ooecmcfoma......bdjk','.eeeccecee.k....iigjcc','.ffacckebb..pd.ofi','.ooccnnfob.cpdcofl','.mmccagfooaccaceff','.bbbcdobehnnccec','.bccbdogigcmcdcc','.ccnmmcgdnnncccc','..cccccoomkecc','...ccc.oonbmc','...ae.....bac','..aaa......ba','','','...c','']},
+ lizard:{p:'323126,637853,3c4839,475f45,7a9255,181613,dcae46,c7bc96,705b4c,8e805c,13120f,201b14,25251a',a:['.........abc','........adcded','.......fbbbgbe.....h','.......dbababbb....i','......bebcajjh...cik','....iklbcbilkk...cb','....ijikbhhjmk..ikk','....chahjjbfadfck','....iajfjbikallk','....iiilajadkkc','.dcakkkdmicdekk','.kdcikcclkcckk','..kkkccfkkack','.....kkk..kkk','......k....k','']},
+ frostgolem:{p:'1f273b,bce0e3,223350,2c4566,95cad3,3d688b,528aa4,75b1c1,121215,62c4d3,161b28,0f0c0a,80e8ea,3ec6d4,5096b4,1b2132',a:['..........aa','....a..a.abca','...abb.adefbfa','....gbedcggeba.a','....febfcfheecge','...abgehcgdfffgea','....geeegceebeff','.a.fhdcgegchchdfa','.hbfaicghedjegccaa','.geeklkdffmjgikcfe','feghiiifdjncclifge','afgbekkcfocdkilcggb','ahhegkffcfffhkikoab','.gchkphhaiafgba.pgf','..kkkkhci..pfha..il','..llpoga...cfga..l','....dgea....fee','.....ii.....iii','']},
+ satyr:{p:'5d473e,6e5452,4e342f,231b17,90736b,322421,ca4d2f,2c201c,7e6461,a48577,edb04b,3c2c29,e16936,e3833f',a:['...ab..cc','..cddb..a','...dddcef...ghh','....ebaija..hhgg','.....akle...mnnn','..headbie..mnnkf','..eeefdaj..adngmh','.iideedid...adkk','.iddcaadca...dd','.eddachddcl..d','.edllllddcc','.ddillcidld','..didl.cdd','..cddd.ad','..ed...d','........d','']},
+ centaur:{p:'402b24,a47f6a,35251f,2b201b,211914,c98b63,d3986d,af9e90,7d6355,544543,463836,ce8f67,be825a,634f48,71594d',a:['.........aa..b','........cda..aa','........efge.e','........bggh..ei','.........ebd...ji','.....iiklfkmnnjmki','.......deibdbacff','.......ibkieeee','..a....kibjbe..e','.acdjjakkmi.i..o','.c.jjjjjjaa..in','...kkkkkjkac','..ekk.ckj..da','..aae...k...a','..k..d..j..cd','..n...c.j','.........d','']},
+ manticore:{p:'402721,5b3632,4f2e2a,66413d,b87e46,744741,825248,bea488,c48a4f,231b15,2f201b,906458,9b5642,d4a063,b37240,a77157',a:['..abcccccde','....bdffbbebdg..h.....ccccc','....dfffbccffii.h....aaccaa','...jjfffddffffgi...cacccak','.....dfgfcaaagga..acaaaak','.....cgccbbcagf...cckjjjk','.....lbddfbgaaf....kbfbffd','.....jjdfdgbcaf...kfccfbfff','....jjjjgmcdcaf...akiibffbii','...gljjjgcdffbad.afagciniiic','..akfjjjjjjjddcadkafcoboiicc','.fjjjkjjjjjjjbbaacbmcpiiioacb','.jjjjjjjjjeeifeemabcfbinnacbb','.agjjjjjaeeeeeeemaafbkmjjjabb','.aaajjgageeeeeeeegkcdkmjcjkc','..kbgbajeeeeeeeeeekadcainnk','..jbmbjjeeeefeemeeekabaenk','.......jeeeejfcaeeeakccakjj','......adeeejjkkeeiekkkcaaj','......cggljccc..iiejjjjkbme','......gfjjjbbc..geejjjjafmee','......mfdjjjbb...eejj..jjliec','......nbi....fgk.geia......db','.................jpkp','','']},
+ shroom:{p:'ab4d44,d47852,80343b,ba4a3d,cb5c42,cf6345,5f3530,574f39,1b140f,716046,3a3626,c7b38a,897556,1e1911',a:['...abb','..cdefe','.gggghgc','..ijjj','..khllk','.hkklmnh','.jij.jihj','..kk.kk','']},
+ spiderling:{p:'735b55,c8baa3,544345,3d2f31,2e2627,201714',a:['......ab','...c...b','..dcde','..feeccf','.dfffedff','..f.ffff','.....fff','']},
+ dragon:{p:'8d7c6f,71635f,b0a38e,151410,2c2627,605455,43393f,51464a,362f34,22201f,1d1c1a,1a1816,f0d165,e8c94d,edcd5c',a:['.................a...b','.................bc.dda','...........eaa...dbccddb','........fghfid....dgbfhih','.....ghgjkihd....cajiehgg','....gjjeggli.....ddigmnkid','...gjgggijkh....hlabggiiiehd','..gegfggjikgd....jldgglleegd','..jgffhegjiigd..eijglighdggd','.iddffihheheeg.egiegiddddhd','....dihbfhhiediggebhe....d','.....eddfdddeeigeiffh','......dddddjedgidbbhh','......ddddeiligdghbbe','..i....idkggligdgfggdk','.gdd..gdjkgfjdggdhgdddii','.ieddidikkihgddhaddd.dgd','.lieeeejjdiijdadalk...dd','..dejjjeeljeddddddd','...dhhhddjlddddlldd','...ddddddljdddddlld','........ddddd..ddddd','.........ddd....ddd','.........ddd....d..d',''],b:['................a...b','................bd.dda','...........eca.ddccddb','........fghfedlddgbfgeh','.....ghikjihddlaajejehif','....ikkegilgdklddeieokegd','...gjgggijkhdkddabggggiifh','..gjgfgieijgdlddldgfklkedh','..egffhegjiigddjiileggbdgi','.iddbfihheijegligiiddddghd','.d..dihfhhhijegggefgd..dd','.....eddfddliiggiibf','.....ddddddeelgedbfh','.....dddddeejigdhfbij','..i...didegejigdhggddk','.gd...idjjghjlggdgddddi','.ied.idikjihgddhaddd.dg','.djeeeeejdigddd..kl...d','.dljjjegdljddd....d...d','..ddhhhddjdddd','...ddddddllddd....d','....ddd.ddddd....ddd','.........ddd....ddd','.........dd','']},
+ drake:{p:'87766a,141310,40363d,574c4e,695c5b,302b2f,292524,4c4145,eaca53,22211f,1f1c1a,1b1916',a:['...........a.b','.......ca...deb','...cdfgh...agfhhe','..cffcfc...bccigf','..fdcfjcb.bklcfkfh','.bbechffcjffcfbbhc','...fddhfjccgdb','....bbbbgcgadd','...bbblggchee','.bbbcbghkcbhbb','.ffffkfhbbabb.h','.lgjgflfbbbl','..bbbbjbbblb','.....bbbb.bbb','......bb...b','']},
+ };
+ // walk cycle from one drawing: lift the back half of the legs, then the front half (base, back, base, front)
+ function legLift(g,side){
+  const h=g.length,w=Math.max(...g.map(r=>r.length)),rows=g.map(r=>[...r.padEnd(w,'.')]),z=Math.max(2,Math.round(h*.28)),y0=h-z;
+  let sx=0,n=0;for(let y=y0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]!=='.'){sx+=x;n++}
+  const cx=n?sx/n:w/2,out=rows.map(r=>r.slice());
+  for(let y=y0;y<h;y++)for(let x=0;x<w;x++){if((x<cx)!==(side<0))continue;out[y-1][x]=rows[y][x]!=='.'?rows[y][x]:(y-1>=y0?'.':rows[y-1][x]);if(y===h-1)out[y][x]='.'}
+  return out.map(r=>r.join(''));
  }
- SPR.troll=sculpt(23,23,[
-  {b:[6,16.5,9.4,23],r:RP.troll,k:-.4},{b:[12.6,16.5,16,23],r:RP.troll},
-  {e:[3.6,13.5,2.6,4.6],r:RP.troll,k:-.4},
-  {e:[11,12,8,6],r:RP.troll},{e:[12,14.5,5,3.2],r:RP.troll,k:.8},
-  {e:[7.5,7.5,4.5,2.4],r:RP.moss},
-  {e:[15,7,3.8,3.3],r:RP.troll},{e:[19,13.5,2.6,4.6],r:RP.troll},{b:[8.5,16,15,18.5],r:RP.lth}],
-  [[14,5,'kkkkk'],[15,6,'Y.Y'],[15,9,'w..w'],...oCol(21,10,15,'L'),[20,16,'LLL'],[20,17,'LLL'],[20,18,'LLL'],[20,19,'LLL'],[19,17,'M'],[19,19,'M'],[22,15,'M']],F);
- SPR.grom=sculpt(25,25,[
-  {e:[11.5,15,8.5,7.5],r:RP.cape,k:-.3},
-  {b:[8,19,10.8,25],r:RP.grn,k:-.3},{b:[13.6,19,16.4,25],r:RP.grn},
-  {e:[5.5,15,2.2,3.6],r:RP.grn,k:-.3},{e:[12,15,5.6,5],r:RP.lth},{e:[12.5,13.5,4,3],r:RP.gold,k:-.3},
-  {t:[7.5,7,0.4,2.2,7.8,10],r:RP.grn,n:[-.4,-.4]},{t:[16.5,7,24.6,2.2,16.2,10],r:RP.grn,n:[.4,-.4]},
-  {e:[12,7.8,5.6,4.6],r:RP.grn},{e:[16.4,9,1.8,1.3],r:RP.grn,k:.3},{e:[19,15,2.2,3.6],r:RP.grn}],
-  [[8,0,'Y.Y.Y.Y'],[8,1,'YYYYYYY'],[8,2,'yyyRyyy'],[10,7,'kk..kk'],[11,8,'R...R'],[11,11,'kwkwk'],
-   ...oCol(21,5,15,'M'),...oCol(22,5,14,'M'),...oCol(23,6,13,'W'),...oCol(20,15,18,'L'),[19,16,'y']],F);
- SPR.hydra=sculpt(21,14,[
-  {b:[3,10,5.4,14],r:RP.hyd,k:-.4},{b:[15.6,10,18,14],r:RP.hyd},
-  {e:[10.5,8.5,9.5,5],r:RP.hyd},{e:[10.5,11,6,2.4],r:RP.hydB}],
-  [[4,4,'y'],[7,3,'y'],[10,3,'y'],[13,3,'y'],[16,4,'y'],[3,13,'w'],[16,13,'w']],F);
- SPR.hhead=sculpt(11,8,[{e:[4.5,4,4.2,3.2],r:RP.hyd},{e:[7.6,5,3,1.6],r:RP.hyd,k:.2}],[[2,0,'y'],[6,1,'k'],[5,2,'Y'],[7,6,'WkW']],F);
- SPR.chrono=sculpt(21,21,[{e:[10.5,10.5,10.3,10.3],r:RP.gold},{e:[10.5,10.5,7.6,7.6],r:RP.void,k:-.4}],
-  [...Array.from({length:12},(_,i)=>{const a=i/12*TAU;return[Math.round(10+Math.cos(a)*6.2),Math.round(10+Math.sin(a)*6.2),i%3?'y':'Y']}),[10,0,'R'],[10,20,'R'],[0,10,'R'],[20,10,'R'],[10,10,'C']],F);
- const dragonS=(up,R,eye)=>sculpt(34,27,[
-  ...(up?[{t:[13,12,0.5,1,9,19],r:RP.drgW,n:[-.4,-.3]},{t:[21,12,33.5,1,25,19],r:RP.drgW,n:[.4,-.3]}]
-        :[{t:[13,12,0.5,23,7,8],r:RP.drgW,n:[-.4,.2]},{t:[21,12,33.5,23,27,8],r:RP.drgW,n:[.4,.2]}]),
-  {t:[14.5,19,19.5,19,23,26.5],r:R,n:[.2,.3]},
-  {e:[11.5,20.5,2.4,2.4],r:R},{e:[22.5,20.5,2.4,2.4],r:R},
-  {e:[17,14.5,6.6,6.2],r:R},{e:[17,16.5,3.8,4.2],r:RP.belly},
-  {t:[14,5,11,0,15.6,3.6],r:RP.bone,n:[-.3,-.5]},{t:[20,5,23,0,18.4,3.6],r:RP.bone,n:[.3,-.5]},
-  {e:[17,6.6,4.2,3.6],r:R},{e:[17,9.4,2.8,1.9],r:R,k:.3}],
-  [...(up?oLine(13,12,1,2,'k').concat(oLine(13,12,5,16,'k'),oLine(21,12,33,2,'k'),oLine(21,12,29,16,'k'))
-         :oLine(13,12,1,22,'k').concat(oLine(13,12,4,10,'k'),oLine(21,12,33,22,'k'),oLine(21,12,30,10,'k'))),
-   [14,5,'kk...kk'],[15,6,eye+'...'+eye],[16,9,'K.K'],[15,11,'w.w.w'],[10,22,'w...'],[21,22,'w']],F);
- SPR.dragon1=dragonS(1,RP.drg,'Y');SPR.dragon2=dragonS(0,RP.drg,'Y');SPR.dragonR=dragonS(1,RP.drgR,'R');
+ const MON_FLY=new Set(['imp','gargoyle','harpy','wraith','dragon','drake']);
+ const monPal=m=>{const CH='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',p={};m.p.split(',').forEach((c,i)=>p[CH[i]]='#'+c);return p};
+ const monRows=r=>{const g=r.slice();while(g.length&&!g[g.length-1])g.pop();return g};
+ // palette swap: every colour takes the new hue (greys get saturation added so they take the colour), glowing eyes stay
+ function recolor(p,hue,sat,lm){const o={};
+  for(const k in p){const[r,g,b]=hx2(p[k]).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=mx===mn?0:(mx-mn)/(1-Math.abs(2*l-1));
+   if(s>.55&&l>.4){o[k]=p[k];continue}
+   const L=Math.min(.92,l*lm),S=Math.min(1,s*.4+sat),c=(1-Math.abs(2*L-1))*S,hp=hue/60,x=c*(1-Math.abs(hp%2-1)),m=L-c/2;
+   const[R,G,B]=hp<1?[c,x,0]:hp<2?[x,c,0]:hp<3?[0,c,x]:hp<4?[0,x,c]:hp<5?[x,0,c]:[c,0,x];
+   o[k]='#'+[R,G,B].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')}
+  return o}
+ for(const k in MONS){const m=MONS[k],p=monPal(m),g=monRows(m.a);
+  SPR[k]=sprite(g,p);
+  if(!MON_FLY.has(k))SPR[k].walk=[SPR[k],sprite(legLift(g,-1),p),SPR[k],sprite(legLift(g,1),p)];
+ }
+ // final boss: the obsidian dragon (two wing frames), burning red once it goes berserk
+ SPR.dragon1=SPR.dragon;SPR.dragon2=sprite(monRows(MONS.dragon.b||MONS.dragon.a),monPal(MONS.dragon));
+ SPR.dragonR=sprite(monRows(MONS.dragon.a),recolor(monPal(MONS.dragon),4,.62,1.25));
+ // drakes: the same dragon, smaller and palette swapped per element
+ for(const[k,h,s,l]of[['drake_fire',20,.78,1.4],['drake_frost',200,.5,1.45],['drake_venom',95,.45,1.25]])SPR[k]=sprite(monRows(MONS.drake.a),recolor(monPal(MONS.drake),h,s,l));
  SPR.tree=sprite(['...lll...','..lllll..','.lllTlll.','.lTllllT.','lllllTlll','llTllllll','.lllllTl.','..lllll..','....b....','....b....','...bbb...'],{l:'#3f8a4a',T:'#2f6b3a',b:'#6b4a2b'});
 }
 // the robe, hat and trim take the chosen colour
@@ -1881,10 +1905,11 @@ function drawMage(t){
  bx.fillStyle=ec;for(let i=0;i<4;i++){const a=t*4+i*TAU/4;P(ox+Math.cos(a)*4,oy+Math.sin(a)*4)}
 }
 function spriteOf(e,t){
- if(e.boss){if(e.bk==='dragon')return e.ph===3?SPR.dragonR:(t*6|0)%2?SPR.dragon1:SPR.dragon2;if(e.bk==='chimera')return SPR['chim_'+e.imm];return SPR[e.bk]}
- if(e.type==='bat')return(t*8+e.id)%2<1?SPR.bat1:SPR.bat2;
- if(e.type==='spirit')return SPR['spirit_'+e.imm];
- return SPR[e.type];
+ if(e.boss){if(e.bk==='dragon')return e.ph===3?SPR.dragonR:(t*6|0)%2?SPR.dragon1:SPR.dragon2;return SPR[e.bk]}
+ const S=SPR[e.type];
+ // four-beat walk (base, back foot up, base, front foot up); held enemies stand still
+ if(S.walk&&!(e.stnT>0||e.frzT>0||e.rtT>0))return S.walk[((t*3.5*e.sp/50+e.id*.37)%1)*4|0];
+ return S;
 }
 function drawEnemy(e,t){
  const S=spriteOf(e,t),s=S.n,w=s.width,h=s.height;
@@ -1898,16 +1923,14 @@ function drawEnemy(e,t){
  bx.save();if(e.inv>0)bx.globalAlpha=.3;
  if(flip){bx.translate(dx+w,dy);bx.scale(-1,1)}else bx.translate(dx,dy);
  if(e.elite)for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])bx.drawImage(S.o,ox,oy);
+ // the manticore glows in the colour of the element it is immune to right now
+ if(e.bk==='manticore'){S.el=S.el||{};const g=S.el[e.imm]||(S.el[e.imm]=tinted(s,EL[e.imm].c,.9));bx.globalAlpha=.6+.3*Math.sin(t*5);for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])bx.drawImage(g,ox,oy);bx.globalAlpha=e.inv>0?.3:1}
  if(e.shade)for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])bx.drawImage(S.v,ox,oy);
  bx.drawImage(e.fl>0?S.w:s,0,0);
  if(e.shade)bx.drawImage(S.d,0,0);
  if(e.frzT>0)bx.drawImage(S.i,0,0);
  bx.restore();
- if(e.bk==='hydra'){const n=e.heads.length;e.heads.forEach((hd,i)=>{const a=-Math.PI/2+(i-(n-1)/2)*.62,L2=hd.dead?5:12,hx=x+Math.cos(a)*L2,hy=y-2+Math.sin(a)*L2;
-  bx.fillStyle=hd.dead?'#3f5a4c':'#2f8f7a';seg(x,y-2,hx,hy);seg(x+1,y-2,hx+1,hy);
-  if(!hd.dead){const H=SPR.hhead;const hw=H.n.width,hh=H.n.height;bx.drawImage(e.fl>0?H.w:H.n,Math.round(hx-hw/2),Math.round(hy-hh/2));bx.fillStyle=OL;bx.fillRect(Math.round(hx-4),Math.round(hy-hh/2-3),9,2);bx.fillStyle='#e0344a';bx.fillRect(Math.round(hx-4),Math.round(hy-hh/2-3),Math.round(9*hd.hp/hd.max),1)}})}
- if(e.bk==='chrono'){bx.fillStyle='#ffd166';seg(x,y,x+Math.cos(t*3)*5,y+Math.sin(t*3)*5);bx.fillStyle='#ffffff';seg(x,y,x+Math.cos(t*.5)*3,y+Math.sin(t*.5)*3)}
- if(e.bk==='grom'&&e.dash>0){bx.fillStyle='#ff8a8a';for(let i=0;i<3;i++)bx.fillRect(dx-3-i*3,y-2+i*2,2,1)}
+ if(e.bk==='minotaur'&&e.dash>0){bx.fillStyle='#ff8a8a';for(let i=0;i<3;i++)bx.fillRect(dx-3-i*3,y-2+i*2,2,1)}
  // status marks
  if(e.slowT>0&&e.frzT<=0){bx.fillStyle='#5cc8ff';bx.fillRect(dx+1,dy+h,w-2,1)}
  if(e.burn>0){bx.fillStyle=EL.fire.c;const n=Math.min(4,e.burn);for(let i=0;i<n;i++)bx.fillRect(dx+2+i*3,top-1-((t*10+i)%2|0),1,1+((t*7+i)%2|0))}
@@ -2152,7 +2175,8 @@ function renderSide(){
 // cooldown sweep, every frame
 function renderCd(){
  const els=$('#slSp').querySelectorAll('.slot');
- G.spells.forEach((s,i)=>{const el=els[i];if(!el||el.classList.contains('empty'))return;const cd=SP[s.id].cd?cdOf(s):0,p=cd?Math.max(0,Math.min(1,s.t/cd)):0;
+ G.spells.forEach((s,i)=>{const el=els[i];if(!el||el.classList.contains('empty'))return;const cd=SP[s.id].cd?cdOf(s):0,p=s.seal>0?1:cd?Math.max(0,Math.min(1,s.t/cd)):0;
+  el.classList.toggle('stone',s.seal>0);
   if(p-(el._p||0)>.3){el.classList.remove('fire');void el.offsetWidth;el.classList.add('fire')}
   el._p=p;el.querySelector('.cd').style.setProperty('--p',p)});
 }
