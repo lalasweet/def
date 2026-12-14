@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#171226;--pan:#241c3a;--pan2:#2f2550;--ink:#f3eeff;--mut:#a99cc8;--acc:#ff7a59;--gold:#ffd166;--fire:#ff6b3d;--frost:#5cc8ff;--bolt:#ffd84a;--dark:#b07cff}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Galmuri11,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--pan2);padding:10px 14px;min-height:44px}
 button:hover{filter:brightness(1.15)}
@@ -209,9 +209,25 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
 .ci{width:22px;height:22px;image-rendering:pixelated;flex:none}
 #sets .on.sp,.card .set.sp{background:#ff2fb3;color:#22031a;border:2px solid #ffd0ee;box-shadow:0 0 0 2px var(--line),0 0 10px 2px #ff2fb3}
 .card .set{display:flex;align-items:center;gap:5px;text-align:left}
-@media(max-width:600px){.tray .cell,.tray #slPa .cell{width:56px}.nm2{font-size:9px;letter-spacing:-.6px}}
+@media(max-width:600px){.tray .cell,.tray #slPa .cell{width:56px}.nm2{font-size:10px;letter-spacing:-.8px}}
 #ctl button{white-space:nowrap}
 @media(max-width:600px){#ctl{width:100%;gap:4px}#ctl button{flex:1;padding:4px 2px;font-size:12px}}
+/* Lv.5: a light sweeps round the border and two pixel stars twinkle in the corners */
+.tray .slot.max::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:3px solid transparent;
+ background:linear-gradient(115deg,#ffd16600 35%,#fff6c8 47%,#ffffff 50%,#fff6c8 53%,#ffd16600 65%) border-box,linear-gradient(#ffd166,#c9a046) border-box;background-size:300% 100%,100% 100%;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);animation:glint 1.8s linear infinite}
+.tray .slot.max::before{content:"";position:absolute;z-index:4;pointer-events:none;left:4px;top:4px;width:3px;height:3px;background:#fff;
+ box-shadow:3px 0 #fff6,-3px 0 #fff6,0 3px #fff6,0 -3px #fff6,calc(var(--sz,64px) - 17px) calc(var(--sz,64px) - 22px) #fff;animation:twinkle 1.1s steps(3) infinite}
+.tray #slPa .slot.max,.tray #slSe .slot.max{--sz:46px}
+/* seal slots: their own group of two, after the passives */
+.tray #slSe .slot{width:46px;height:46px}
+.tray #slSe .cell{width:66px}
+.tray #slSe{padding-left:10px;border-left:2px dashed #8a5a35}
+.tray #slSe .slot.empty::after{content:"인장";position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#6b4a2e}
+@media(max-width:600px){.tray #slSe .slot{width:36px;height:36px}.tray #slSe .cell{width:56px}.tray #slSe{padding-left:0;border-left:0}}
+@keyframes glint{0%{background-position:150% 0,0 0}100%{background-position:-150% 0,0 0}}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+@media(max-width:600px){.tray .slot.max{--sz:46px}.tray #slPa .slot.max,.tray #slSe .slot.max{--sz:36px}}
 #prof{margin-top:14px}
 #prof input,#prof textarea{font:inherit;background:#f7ecd0;color:#3b2716;border:2px solid var(--line);border-radius:0;padding:8px 10px;min-height:44px}
 #prof textarea{width:100%;margin-top:8px;font-size:11px;resize:none;word-break:break-all}
@@ -335,10 +351,10 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 3px 0 
  .cards:has(.card:nth-child(4)) .card{flex:0 0 104px}
  .card .lvb{width:28px;height:28px;font-size:10px;top:-7px;left:-7px;border-width:2px}
  .card .nm{font-size:12px;padding:3px 3px 2px 16px;line-height:1.15;min-height:2.5em;display:flex;align-items:center;justify-content:center}
- .card .ty{font-size:9px;padding:2px 3px}
- .card .bd{font-size:10.5px;line-height:1.35;padding:5px 5px 6px;gap:3px}
+ .card .ty{font-size:10px;padding:2px 3px}
+ .card .bd{font-size:11px;line-height:1.35;padding:5px 5px 6px;gap:3px}
  .card .tr,.card .v,.card .set{font-size:10px}
- .card .cdl{font-size:9.5px}
+ .card .cdl{font-size:10px}
  .card .set{padding:3px 4px;gap:3px}
  .card .set img,.card .set canvas{width:14px;height:14px}
  .card .fl{display:none}
@@ -367,7 +383,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 3px 0 
   </div>
   <div id="hot">
     <div id="sets"></div>
-    <div class="tray"><div class="slots" id="slSp"></div><div class="slots" id="slPa"></div></div>
+    <div class="tray"><div class="slots" id="slSp"></div><div class="slots" id="slPa"></div><div class="slots" id="slSe" title="인장 칸 (최대 2개)"></div></div>
   </div>
 </div>
 <div id="tip"></div>
@@ -423,6 +439,7 @@ const SP={
 };
 const EVO=[{from:'fireball',to:'meteor',p:'sealfire'},{from:'chain',to:'judgement',p:'split'},{from:'frostwave',to:'iceage',p:'duration'},{from:'harvest',to:'lich',p:'power'},{from:'gust',to:'tempest',p:'haste'},{from:'quake',to:'cataclysm',p:'area'}];
 const BASE=Object.keys(SP).filter(k=>!SP[k].evo);
+const isSeal=id=>id.startsWith('seal');
 const PA={
  power:{n:'마력 증폭',d:'모든 피해 +8%',v:'보스에게 피해 +20%'},
  haste:{n:'신속 영창',d:'쿨타임 -6%',v:'웨이브 시작 시 모든 주문 즉시 시전'},
@@ -433,6 +450,9 @@ const PA={
  tome:{n:'지식의 서',d:'경험치 획득 +10%',v:'보스 처치 시 카드 선택 1번 추가'},
  luck:{n:'행운의 부적',d:'다시 뽑기 +1',v:'카드 선택지 +1장'},
  barrier:{n:'마력 결계',d:'트랙 최대 적 수 +10',v:'적이 한도의 90%에 차면 3초간 시간 정지 (판당 1회)'},
+ exec:{n:'처형의 낫',d:'체력 30% 이하 적에게 피해 +8%',v:'정예를 처치할 때마다 이번 판 모든 피해 +2%'},
+ echo:{n:'메아리 영창',d:'주문이 4% 확률로 한 번 더 나감',v:'진화 주문은 메아리 확률 2배'},
+ frail:{n:'무거운 족쇄',d:'모든 적 이동 속도 -3%',v:'보스 제한 시간 +15초'},
  sealfire:{n:'화염의 인장',el:'fire',d:'화염 피해 +12%',v:'화염 콤보 개수 +1'},
  sealfrost:{n:'서리의 인장',el:'frost',d:'냉기 피해 +12%',v:'냉기 콤보 개수 +1'},
  sealbolt:{n:'뇌전의 인장',el:'bolt',d:'번개 피해 +12%',v:'번개 콤보 개수 +1'},
@@ -522,6 +542,9 @@ const PINFO={
  tome:{tr:'패시브. 지식.',f:'"모든 전투는 수업이다."',t:lv=>`경험치 획득 +${10*lv}%`},
  luck:{tr:'패시브. 행운.',f:'"운도 실력이다."',t:lv=>`다시 뽑기 +1 (지금까지 +${lv})`},
  barrier:{tr:'패시브. 결계.',f:'"선을 넘지 마라."',t:lv=>`트랙 최대 적 수 +${10*lv}`},
+ exec:{tr:'패시브. 처형.',f:'"쓰러지는 자를 놓치지 마라."',t:lv=>`체력 30% 이하 적에게 피해 +${8*lv}%`},
+ echo:{tr:'패시브. 영창.',f:'"한 번 외친 주문은 두 번 울린다."',t:lv=>`주문이 ${4*lv}% 확률로 0.3초 뒤 한 번 더 나감`},
+ frail:{tr:'패시브. 속박.',f:'"발이 무거우면 길이 길어진다."',t:lv=>`모든 적 이동 속도 -${3*lv}%`},
  sealfire:{tr:'패시브. 인장. 화염.',f:'"불꽃의 이름으로."',t:lv=>`화염 피해 +${12*lv}%`},
  sealfrost:{tr:'패시브. 인장. 냉기.',f:'"서리의 이름으로."',t:lv=>`냉기 피해 +${12*lv}%`},
  sealbolt:{tr:'패시브. 인장. 번개.',f:'"천둥의 이름으로."',t:lv=>`번개 피해 +${12*lv}%`},
@@ -564,12 +587,12 @@ const DIF=[
  {n:'지옥',hp:4,lim:70,bt:60,el:.24,rw:5,cnt:1.3,aff:2,nm:1,hell:1,d:'다시 뽑기 불가, 카드 2장'},
 ];
 const META=[
- {k:'dmg',n:'기본 마력',d:'모든 피해 +5%',max:10,c:20},
- {k:'cd',n:'영창 숙련',d:'쿨타임 -2%',max:10,c:25},
- {k:'lim',n:'견고한 결계',d:'트랙 최대 적 수 +5',max:6,c:30},
- {k:'xp',n:'마법 지혜',d:'경험치 +5%',max:6,c:25},
- {k:'reroll',n:'예지',d:'판 시작 시 다시 뽑기 +1',max:3,c:60},
- {k:'card',n:'넓은 시야',d:'카드 선택지 +1장',max:1,c:400},
+ {k:'dmg',n:'기본 마력',d:'모든 피해 +5%',max:10,c:20,t:l=>`피해 +${5*l}%`},
+ {k:'cd',n:'영창 숙련',d:'쿨타임 -2%',max:10,c:25,t:l=>`쿨타임 -${2*l}%`},
+ {k:'lim',n:'견고한 결계',d:'트랙 최대 적 수 +5',max:6,c:30,t:l=>`적 한도 +${5*l}`},
+ {k:'xp',n:'마법 지혜',d:'경험치 +5%',max:6,c:25,t:l=>`경험치 +${5*l}%`},
+ {k:'reroll',n:'예지',d:'판 시작 시 다시 뽑기 +1',max:3,c:60,t:l=>`다시 뽑기 +${l}`},
+ {k:'card',n:'넓은 시야',d:'카드 선택지 +1장',max:1,c:400,t:l=>`카드 +${l}장`},
 ];
 const cost=m=>Math.round(m.c*1.6**(S.up[m.k]||0));
 
@@ -615,7 +638,7 @@ function compute(){
  for(const k of act)st.pair[k]=1;
  st.dmg=(1+.08*(p.power||0))*(1+.05*(u.dmg||0))*(1+.04*G.gem);
  st.cdm=(1-.06*(p.haste||0))*(1-.02*(u.cd||0))*(st.pair.reson?.8:1)*(c.wind>=2?.92:1);
- st.espd=(c.wind>=3?.9:1)*(st.pair.sandstorm?.88:1);
+ st.espd=(c.wind>=3?.9:1)*(st.pair.sandstorm?.88:1)*(1-.03*(p.frail||0));
  st.stunM=c.earth>=4?2:1;
  st.area=1+.1*(p.area||0);st.zone=st.area*((p.area||0)>=5?1.3:1);
  st.dur=1+.1*(p.duration||0);st.dd=st.dur*(c.dark>=2?1.5:1);
@@ -675,7 +698,7 @@ function spawnBoss(b,m){
  Object.assign(e,{boss:1,bk:b.k,name:b.n,hp:b.hp*m,max:b.hp*m,sp:b.sp,r:b.r,xp:25,gt:5,dash:0,ft:8,it:15,bt:6,st:8,nt:12,lap:0,ph:1});
  if(b.k==='hydra'){e.heads=[0,1,2].map(()=>({hp:b.hp*m,max:b.hp*m,dead:0,t:0}));e.hmax=b.hp*m;e.hp=e.max=b.hp*m*3;e.hi=0}
  if(b.k==='chimera'){e.imm=ELS[0]}
- G.boss=e;G.bossT=G.D.bt;
+ G.boss=e;G.bossT=G.D.bt+((G.pas.frail||0)>=5?15:0);
  txt(C,C-110,b.n+' 등장!','#ff8a8a',30);shake(3,.4);
 }
 
@@ -696,6 +719,7 @@ function hit(e,a,el,o={}){
  if(el==='earth'&&e.frzT>0&&st.pair.permafrost)m*=2;
  if(o.proj&&e.type==='skeleton'&&!e.boss)m*=.5;
  if(e.boss&&(G.pas.power||0)>=5)m*=1.2;
+ if(G.pas.exec&&e.hp<e.max*.3)m*=1+.08*G.pas.exec;
  let crit=false;
  if(!o.dot&&!o.raw&&(rnd()<st.crit||(el==='bolt'&&e.stnT>0&&st.pair.magnet))){m*=st.critD;crit=true}
  let d=a*m;
@@ -743,6 +767,7 @@ function stun(e,t){t*=G.st.stunM;if(e.boss)t*=.3;e.stnT=Math.max(e.stnT,t)}
 function gainXp(v){G.xp+=v*G.st.xp;while(G.xp>=G.need){G.xp-=G.need;G.lvl++;G.need=need(G.lvl);G.pending++}}
 function kill(e,depth){
  if(e.dead)return;e.dead=true;G.kills++;
+ if(e.elite&&(G.pas.exec||0)>=5){G.gem+=.5;compute()}
  const st=G.st;gainXp(e.xp);
  if(has('harvest')||has('lich')){const h=spl('harvest');G.souls+=((h&&h.lv>=5)||has('lich')?2:1)*(st.cnt.dark>=3?2:1)*(has('lich')?2:1)}
  if(depth<3){
@@ -832,6 +857,8 @@ function castSpell(s){
  if(!targets().length)return false;
  const rep=s.id!=='overcharge'?1+G.oc:1;if(s.id!=='overcharge')G.oc=0;
  for(let i=0;i<rep;i++){if(i)G.dl.push({t:i*.15,f:()=>CAST[s.id](s,L(s))});else CAST[s.id](s,L(s))}
+ // echo: a chance to cast the same spell again a moment later
+ const ec=G.pas.echo||0;if(ec&&s.id!=='overcharge'&&rnd()<.04*ec*(s.evo&&ec>=5?2:1))G.dl.push({t:.3,f:()=>{if(targets().length)CAST[s.id](s,L(s))}});
  G.lastEl=SP[s.id].el;G.cast=.25;return true;
 }
 
@@ -1321,14 +1348,23 @@ FXS.hand=[4,8,13,18,18,13,7].map((h,i)=>{const c=document.createElement('canvas'
  for(let y=19;y<24;y++)for(let x=0;x<19;x++){const d=Math.hypot((x-9)/(i<1?5:8.5),(y-21)/2.4);if(d<=1){q.fillStyle=d>.72?'#6a3ca8':'#1c0c30';q.fillRect(x,y,1,1)}}
  q.drawImage(HANDC,0,0,15,h,2,21-h,15,h);return c});
 // approved fireball art (flight 27x15 x4, impact 51x51 x8)
-function loadStrip(src,w,h,n,done){const out=Array.from({length:n},()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c});const im=new Image();im.onload=()=>{out.forEach((c,i)=>c.getContext('2d').drawImage(im,i*w,0,w,h,0,0,w,h));done&&done(out)};im.src='data:image/png;base64,'+src;return out}
+// black pixel outline around the solid part of a frame; see-through soft pixels (smoke, glow) stay bare
+function olFrame(c){if(!c||!c.getContext||!c.width)return;const q=c.getContext('2d'),w=c.width,h=c.height,d=q.getImageData(0,0,w,h),a=d.data,sol=new Uint8Array(w*h);
+ for(let i=0;i<w*h;i++)sol[i]=a[i*4+3]>=170?1:0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(a[i*4+3]>=60)continue;
+  if((x>0&&sol[i-1])||(x<w-1&&sol[i+1])||(y>0&&sol[i-w])||(y<h-1&&sol[i+w])){a[i*4]=0x1b;a[i*4+1]=0x14;a[i*4+2]=0x24;a[i*4+3]=255}}
+ q.putImageData(d,0,0)}
+const olAll=v=>Array.isArray(v)?v.forEach(olAll):olFrame(v);
+function loadStrip(src,w,h,n,done){const out=Array.from({length:n},()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c});const im=new Image();im.onload=()=>{out.forEach((c,i)=>c.getContext('2d').drawImage(im,i*w,0,w,h,0,0,w,h));done&&done(out);olAll(out)};im.src='data:image/png;base64,'+src;return out}
 function recolor(dst,src,pal){const from=PALS.fire.map(h=>parseInt(h.slice(1),16));src.forEach((c,i)=>{const q=dst[i].getContext('2d');q.drawImage(c,0,0);const d=q.getImageData(0,0,c.width,c.height),a=d.data;
  for(let p=0;p<a.length;p+=4){if(!a[p+3])continue;let best=0,bd=1e9;from.forEach((v,j)=>{const x=(a[p]-(v>>16))**2+(a[p+1]-(v>>8&255))**2+(a[p+2]-(v&255))**2;if(x<bd){bd=x;best=j}});const n=parseInt(pal[best].slice(1),16);a[p]=n>>16;a[p+1]=n>>8&255;a[p+2]=n&255}
  q.putImageData(d,0,0)})}
 const blank=(w,h,n)=>Array.from({length:n},()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c});
 FXS.soul=blank(27,15,4);FXS.lichSoul=blank(27,15,4);
-FXS.fireball=loadStrip('iVBORw0KGgoAAAANSUhEUgAAAGwAAAAPCAYAAAABBio5AAACM0lEQVR42u2YsW6DMBCGzxJDRp4gMFV5hCjZUKeOHaM8SB+hb9AXqPIInVC2Ih4hygQ8ASMbHRLD4ZzN+SBVVcVSFOKAP/7z3dlngEf7n20Txu3Y//pzj/HnYEnezZcl1c9lKe5A38cn2CZnyOpCUS94WPd9u/zybd4rGZ8yhIS1CeP2sL7cz2FIWByGa1I5LCs4qwvF8RYNiZ4XXV+ZNh3UJQ7/Z/52OYQvy8WwOYKUZdOFOfsQ4GUlYymXl+xDWrgJ60DJEuBYjYrDDK5DSFmcyP54PbsNKGThzKFtSXF8WAH1MJ4sG2AASpZ9x/U6gqoDmi2rC7XL49bmEKZjRM8LKNNGxBpLS3iytNHmYmV1obYJtFRESVmBKYKaKByqOGQH/au3/vr03j13gAZ2+W2a8HGIKSzbmmHybwwoZJlMPFmmHSWsgDIiAMDXqRd0MzBu2DPM/mtoU54HcDXiaSTNTmSZuqjonUuXOVGmLqsdPVgBaUTctEGhoQUeKxroEDXc/fQTN2pEAUvr4maOKSxO5tApbsD2YClurqdCm8y/CFamDXsjoMV65XoPlsvzWWszk2WLaK+12cEK+NvguNVRgBfCMm0ggsq6w+FMVFYXqotwI0XOwTJ17MM+5dt2v1KWNVOh9plfdr96LB+WsgmjilmqJppSG1GF5lz1Cpcxd33pqsewPaX1pRoT5ipmpScCXGGc2ozDGnNEVwqd81TFp3Bnse59DvY4t/w9Gz7aH2k/9DJ4ciKtJQMAAAAASUVORK5CYII=',27,15,4,f=>{recolor(FXS.soul,f,PALS.dark);recolor(FXS.lichSoul,f,PALS.lich)});
+FXS.fireball=loadStrip('iVBORw0KGgoAAAANSUhEUgAAAGwAAAAPCAYAAAABBio5AAACM0lEQVR42u2YsW6DMBCGzxJDRp4gMFV5hCjZUKeOHaM8SB+hb9AXqPIInVC2Ih4hygQ8ASMbHRLD4ZzN+SBVVcVSFOKAP/7z3dlngEf7n20Txu3Y//pzj/HnYEnezZcl1c9lKe5A38cn2CZnyOpCUS94WPd9u/zybd4rGZ8yhIS1CeP2sL7cz2FIWByGa1I5LCs4qwvF8RYNiZ4XXV+ZNh3UJQ7/Z/52OYQvy8WwOYKUZdOFOfsQ4GUlYymXl+xDWrgJ60DJEuBYjYrDDK5DSFmcyP54PbsNKGThzKFtSXF8WAH1MJ4sG2AASpZ9x/U6gqoDmi2rC7XL49bmEKZjRM8LKNNGxBpLS3iytNHmYmV1obYJtFRESVmBKYKaKByqOGQH/au3/vr03j13gAZ2+W2a8HGIKSzbmmHybwwoZJlMPFmmHSWsgDIiAMDXqRd0MzBu2DPM/mtoU54HcDXiaSTNTmSZuqjonUuXOVGmLqsdPVgBaUTctEGhoQUeKxroEDXc/fQTN2pEAUvr4maOKSxO5tApbsD2YClurqdCm8y/CFamDXsjoMV65XoPlsvzWWszk2WLaK+12cEK+NvguNVRgBfCMm0ggsq6w+FMVFYXqotwI0XOwTJ17MM+5dt2v1KWNVOh9plfdr96LB+WsgmjilmqJppSG1GF5lz1Cpcxd33pqsewPaX1pRoT5ipmpScCXGGc2ozDGnNEVwqd81TFp3Bnse59DvY4t/w9Gz7aH2k/9DJ4ciKtJQMAAAAASUVORK5CYII=',27,15,4,f=>{recolor(FXS.soul,f,PALS.dark);recolor(FXS.lichSoul,f,PALS.lich);olAll(FXS.soul);olAll(FXS.lichSoul)});
 FXS.fireHit=loadStrip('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',51,51,8);
+for(const k in FXS)if(!['fireball','fireHit','soul','lichSoul'].includes(k))olAll(FXS[k]);
+olAll([SPIKE,SPIKE_S,ROCK,STAKE,STAKE_S,BOULDERF]);
 
 // blit a frame centred on buffer pixel (x,y)
 function stamp(img,x,y,s=1,rot=0,al=1){
@@ -1468,7 +1504,9 @@ function draw(t){
  // text stays sharp on the full-size canvas, in a pixel font
  for(const f of G.fx){if(f.k!=='txt')continue;const k=f.t/f.d;cx.globalAlpha=Math.min(1,(1-k)*2);cx.font=(f.z>=22?36:24)+'px Galmuri11, sans-serif';cx.textAlign='center';const y=Math.round(f.y-k*20);cx.fillStyle=OL;for(const[ox,oy]of[[3,0],[-3,0],[0,3],[0,-3],[3,3]])cx.fillText(f.s,f.x+ox,y+oy);cx.fillStyle=f.c;cx.fillText(f.s,f.x,y);cx.globalAlpha=1}
 }
-function blit(){cx.imageSmoothingEnabled=false;cx.clearRect(0,0,720,720);
+// the canvas keeps one backing pixel per screen pixel (phones have dpr 2-3), and everything is drawn in 720 units through a scale
+function fitCanvas(){const w=Math.round((cv.clientWidth||720)*(window.devicePixelRatio||1));if(w>0&&cv.width!==w){cv.width=cv.height=w}cx.setTransform(cv.width/720,0,0,cv.width/720,0,0)}
+function blit(){fitCanvas();cx.imageSmoothingEnabled=false;cx.clearRect(0,0,720,720);
  const on=G&&!G.paused&&performance.now()<shakeUntil,j=()=>on?Math.round((rnd()*2-1)*shakeAmp)*PS:0;
  cx.drawImage(buf,j(),j(),720,720)}
 
@@ -1532,8 +1570,9 @@ function genCards(){
  for(const ev of EVO){const s=spl(ev.from);if(s&&s.lv>=5&&G.pas[ev.p])res.push({t:'evo',id:ev.from,to:ev.to})}
  if(G.spells.length<6)for(const id of BASE){const ev=EVO.find(e=>e.from===id);if(has(id)||(ev&&has(ev.to)))continue;opts.push({t:'new',id,w:1+(st.cnt[SP[id].el]>0?1.5:0)})}
  for(const s of G.spells)if(!SP[s.id].evo&&s.lv<5)opts.push({t:'up',id:s.id,w:1.5});
- const pk=Object.keys(G.pas);
- if(pk.length<4)for(const id in PA)if(!G.pas[id])opts.push({t:'pnew',id,w:PA[id].el?(st.cnt[PA[id].el]>0?1.1:.25):.7});
+ const pk=Object.keys(G.pas),nSeal=pk.filter(isSeal).length,nPas=pk.length-nSeal;
+ // 4 passive slots, plus 2 separate slots for seals
+ for(const id in PA)if(!G.pas[id]&&(isSeal(id)?nSeal<2:nPas<4))opts.push({t:'pnew',id,w:PA[id].el?(st.cnt[PA[id].el]>0?1.1:.25):.7});
  for(const id of pk)if(G.pas[id]<5)opts.push({t:'pup',id,w:1});
  while(res.length<st.cards&&opts.length){let tw=opts.reduce((a,o)=>a+o.w,0)*rnd(),i=0;for(;i<opts.length-1;i++){tw-=opts[i].w;if(tw<=0)break}res.push(opts.splice(i,1)[0])}
  if(!res.length)res.push({t:'gem'});
@@ -1569,15 +1608,16 @@ function renderSide(){
  const icon=(id,fb)=>`<span class="si"><img src="art/${id}.png" alt="" onerror="this.onerror=null;this.src=iconURL('${fb}')"></span>`;
  if(sig!==sideSig){sideSig=sig;
   let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const d=SP[s.id];
-   h+=`<div class="cell"><div class="slot" data-tip="${tipOf(d.n+(s.evo?' (진화)':' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s)),spellStats(s))}" style="--ec:${EL[d.el].c}">${icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.lv}</em></div><span class="nm2">${d.n}</span></div>`}
+   h+=`<div class="cell"><div class="slot${s.lv>=5||s.evo?' max':''}" data-tip="${tipOf(d.n+(s.evo?' (진화)':' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s)),spellStats(s))}" style="--ec:${EL[d.el].c}">${icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.lv}</em></div><span class="nm2">${d.n}</span></div>`}
   $('#slSp').innerHTML=h;
-  h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const p=PA[id];
-   h+=`<div class="cell"><div class="slot" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div><span class="nm2">${p.n}</span></div>`}
-  $('#slPa').innerHTML=h;$('#tip').style.display='none';
+  const pasCells=(ids,n)=>{let h='';for(let i=0;i<n;i++){const id=ids[i];if(!id){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const p=PA[id];
+   h+=`<div class="cell"><div class="slot${G.pas[id]>=5?' max':''}" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div><span class="nm2">${p.n}</span></div>`}return h};
+  const pk=Object.keys(G.pas);
+  $('#slPa').innerHTML=pasCells(pk.filter(k=>!isSeal(k)),4);$('#slSe').innerHTML=pasCells(pk.filter(isSeal),2);$('#tip').style.display='none';
  }
  const c=G.st.cnt;
  // one box per element; hovering lists every tier and which ones are on
- let h=ELS.map(e=>{const n=c[e],list=SETS[e].map((d,i)=>`<i class="${n>=i+2?'got':''}">${n>=i+2?'✔':'·'} ${i+2}개: ${d}</i>`).join('');
+ let h=ELS.filter(e=>c[e]>=2).map(e=>{const n=c[e],list=SETS[e].filter((d,i)=>n>=i+2).map((d,i)=>`<i class="got">✔ ${i+2}개: ${d}</i>`).join('');
   return`<span class="cm${n>=2?' on':n?'':' none'}" style="--ec:${EL[e].c}" data-tip="${tipOf(EL[e].n+' 콤보 ('+n+'개)',list)}">${cmbImg(e+0)}${EL[e].n} ${n}</span>`}).join('');
  h+=G.st.act.filter(isSpecial).map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on sp" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
  if(G.souls)h+=`<span>영혼 ${G.souls} · 피해 +${Math.round((soulMul()-1)*100)}%</span>`;
@@ -1594,7 +1634,9 @@ function renderCd(){
  const show=e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
   tip.innerHTML=t.dataset.tip;tip.style.display='block';const r=t.getBoundingClientRect();
   tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(6,r.top-tip.offsetHeight-10)+'px'};
- addEventListener('mouseover',show);addEventListener('click',show);}
+ addEventListener('mouseover',show);addEventListener('click',show);
+ // a tap anywhere outside the open tooltip's target closes it (phones have no mouse-out)
+ addEventListener('pointerdown',e=>{if(!(e.target.closest&&e.target.closest('[data-tip]')))tip.style.display='none'},true);}
 function renderHud(){
  if(!G)return;const st=G.st,n=G.en.length;
  $('#hWave').textContent='웨이브 '+Math.min(50,G.wave)+' / 50';
@@ -1698,8 +1740,8 @@ function title(view){
  const d=DIF[S.di],run=getRun();
  const panel=(name,body)=>`<div class="panel" id="pnl"><div class="box"><h2>${name}<button id="bClose">← 돌아가기</button></h2>${body}</div></div>`;
  let pv='';
- if(view==='shop')pv=panel('영구 강화',`<p class="note" style="margin-bottom:10px">판이 끝날 때마다 도달한 웨이브와 잡은 보스만큼 마력석을 받아요. 지금 <b class="gold">마력석 ${S.gold}개</b></p>
-  <div class="shop">${META.map(m=>{const lv=S.up[m.k]||0,c=cost(m),mx=lv>=m.max;return`<div class="it"><b>${m.n}</b><span class="note">${m.d}</span><div class="pips">${Array.from({length:m.max},(_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div><button data-m="${m.k}" ${mx||S.gold<c?'disabled':''}>${mx?'최대':'강화 · 마력석 '+c}</button></div>`}).join('')}</div>`);
+ if(view==='shop')pv=panel('마도 훈련',`<p class="note" style="margin-bottom:10px">판이 끝날 때마다 도달한 웨이브와 잡은 보스만큼 마력석을 받아요. 지금 <b class="gold">마력석 ${S.gold}개</b></p>
+  <div class="shop">${META.map(m=>{const lv=S.up[m.k]||0,c=cost(m),mx=lv>=m.max;return`<div class="it"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${m.n}</b><span class="gold" style="font-size:13px">${lv?'현재 '+m.t(lv):'미강화'}</span></div><span class="note">${m.d}</span><div class="pips">${Array.from({length:m.max},(_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div><button data-m="${m.k}" ${mx||S.gold<c?'disabled':''}>${mx?'최대':'강화 · 마력석 '+c}</button></div>`}).join('')}</div>`);
  if(view==='prof')pv=panel('모험가',profileHTML());
  if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 두 속성을 2개씩, 또는 서로 다른 속성 4개를 모으면 강력한 효과가 붙어요.</div><div><b>진화</b>주문을 Lv.5까지 올리고 짝이 되는 패시브를 가지면 진화 카드가 나와요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div></div>
   <p class="note" style="margin-top:12px">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · R: 다시 뽑기 · ESC: 업무 화면으로 숨기기</p>`);
@@ -1710,7 +1752,7 @@ function title(view){
   ${run?`<button class="mbtn big" id="bCont">이어하기 <small>${DIF[run.di].n} · 웨이브 ${run.wave}</small></button>`:''}
   <button class="mbtn ${run?'':'big'}" id="bStart">${run?'새로 시작':'시작하기'}</button>
   <div class="dsel"><button id="dPrev" aria-label="이전 난이도">◀</button><div class="dv"><b>${d.n}${S.clear[S.di]?' ★':''}</b><small>${d.d}</small><small>최고 웨이브 ${S.best[S.di]} · 보상 ×${d.rw}</small></div><button id="dNext" aria-label="다음 난이도">▶</button></div>
-  <div class="mrow"><button class="mbtn" id="mShop">영구 강화</button><button class="mbtn" id="mProf">모험가</button><button class="mbtn" id="mHow">도움말</button></div>
+  <div class="mrow"><button class="mbtn" id="mShop">마도 훈련</button><button class="mbtn" id="mProf">모험가</button><button class="mbtn" id="mHow">도움말</button></div>
  </div>
  <div class="keys">스페이스 일시정지 · 1/2/3 속도 · ESC 숨기기</div></div></div>${pv}`;
  const diff=k=>{S.di=(S.di+k+DIF.length)%DIF.length;save();title()};
@@ -1726,7 +1768,7 @@ function start(){scr.classList.remove('show');sideSig=setSig='';$('#stage').clas
 function end(win,why){
  if(G.over)return;G.over=true;setRun(null);sfx(win?'win':'lose');
  const w=win?50:Math.max(0,G.wave-1);
- const earn=Math.round(((w*2)+G.bossKills*15)*G.D.rw*(win?1.5:1));
+ const earn=Math.round(((w*2)+G.bossKills*15)*G.D.rw*(win?1.5:1)*.6);
  S.gold+=earn;S.best[G.di]=Math.max(S.best[G.di],win?50:G.wave);if(win)S.clear[G.di]=1;save();
  const g=G;
  $('#ovCard').classList.remove('show');$('#ovPause').classList.remove('show');
@@ -1793,7 +1835,7 @@ function frame(now){
   renderCd();
  }
  if(!scr.classList.contains('show'))draw(t);
- else{const h=$('#heroCv');if(h&&!G){draw(t);h.getContext('2d').drawImage(cv,0,0)}}
+ else{const h=$('#heroCv');if(h&&!G){draw(t);h.getContext('2d').drawImage(cv,0,0,720,720)}}
  requestAnimationFrame(frame);
 }
 title();

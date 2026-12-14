@@ -164,6 +164,28 @@ Column 3 (icons 3, 6, 9): a round brown wax seal stamped with a mountain emblem,
 
 ---
 
+## 시트 7: 새 패시브 3 (세 가지 버전)
+새 패시브 아이콘 3개를 **줄마다 한 번씩, 세 가지 버전**으로 받아요(시트 6과 같은 방식). 자르면 `exec.png`·`exec_2.png`·`exec_3.png`처럼 나와요. 마음에 드는 버전의 파일 이름을 `exec.png`로 바꾸면 돼요.
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 7`
+
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 처형의 낫 | 2 | 메아리 영창 | 3 | 무거운 족쇄 |
+| 4 | 처형의 낫 (버전 2) | 5 | 메아리 영창 (버전 2) | 6 | 무거운 족쇄 (버전 2) |
+| 7 | 처형의 낫 (버전 3) | 8 | 메아리 영창 (버전 3) | 9 | 무거운 족쇄 (버전 3) |
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG passive skill icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical object fills each icon from edge to edge, glowing on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges. Use soft lavender, violet and gold on deep dark purple, like the other passive icons.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Each column shows the same subject three times, one per row, as three different takes so I can choose one. Make every take clearly different in composition.
+Column 1 (icons 1, 4, 7): a curved reaper's scythe blade glowing with violet light, a thin crescent of light trailing from its edge, a cracked red heart shape fading behind it.
+Column 2 (icons 2, 5, 8): a glowing magic rune circle that repeats itself in two or three fading echo rings spreading outward, like a sound echo made of magic.
+Column 3 (icons 3, 6, 9): a heavy iron shackle with a thick chain and a glowing purple rune lock, small motes of magic weighing it down.
+```
+
+---
+
 ## 시트가 잘 안 나올 때 (같은 대화에서 이어서 말하기)
 - **칸이 9개가 아니거나 아이콘이 섞이면**: `Redo it as a strict 3x3 grid with exactly nine equal square icons and black gutters.`
 - **사람이나 캐릭터가 나오면**: `Remove all characters. Show only the magic effect itself.`

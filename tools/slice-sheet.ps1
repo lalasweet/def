@@ -1,9 +1,9 @@
 # Cuts a 3x3 card-art sheet into nine images under art/.
-# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-6>
-# Sheet 6 holds three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
+# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-7>
+# Sheets 6 and 7 hold three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
 param(
   [Parameter(Mandatory)][string]$Image,
-  [Parameter(Mandatory)][ValidateRange(1,6)][int]$Sheet,
+  [Parameter(Mandatory)][ValidateRange(1,7)][int]$Sheet,
   [int]$OutW = 256, [int]$OutH = 256
 )
 Add-Type -AssemblyName System.Drawing
@@ -15,6 +15,7 @@ $sheets = @{
   4 = 'power','haste','area','duration','split','crit','tome','luck','barrier'
   5 = 'gust','tornado','gale','tailwind','tempest','sealwind','stone','quake','spikes'
   6 = 'boulder','cataclysm','sealearth','boulder_2','cataclysm_2','sealearth_2','boulder_3','cataclysm_3','sealearth_3'
+  7 = 'exec','echo','frail','exec_2','echo_2','frail_2','exec_3','echo_3','frail_3'
 }
 $ratio = $OutW / $OutH
 $ids = $sheets[$Sheet]
