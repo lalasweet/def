@@ -62,6 +62,8 @@
 ## 파일
 - `index.html`: 게임 전체(단일 파일, 바닐라 JS).
   - 저장: localStorage 키 `ringmage.v1`.
+  - 닉네임별 기록: `ringmage.users`. 진행 중인 판은 빌드+웨이브만 저장(이어하면 그 웨이브를 빈 트랙에서 다시 시작).
+  - 저장 코드 `SD1.…`: 다른 PC로 옮기는 용도. 형식을 바꾸면 예전 코드도 읽히게 할 것.
 - `art/`: 카드 아이콘 PNG 36개와 원본 시트 `sheet1~4.jpeg`.
 - `tools/slice-sheet.ps1`: 시트 자르기(PowerShell + System.Drawing).
 - `card-art-prompts.md`: 시트 생성 프롬프트.

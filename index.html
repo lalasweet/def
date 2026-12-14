@@ -212,6 +212,10 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
 @media(max-width:600px){.tray .cell,.tray #slPa .cell{width:56px}.nm2{font-size:9px;letter-spacing:-.6px}}
 #ctl button{white-space:nowrap}
 @media(max-width:600px){#ctl{width:100%;gap:4px}#ctl button{flex:1;padding:4px 2px;font-size:12px}}
+#prof{margin-top:14px}
+#prof input,#prof textarea{font:inherit;background:#f7ecd0;color:#3b2716;border:2px solid var(--line);border-radius:0;padding:8px 10px;min-height:44px}
+#prof textarea{width:100%;margin-top:8px;font-size:11px;resize:none;word-break:break-all}
+#codeIn{flex:1 1 180px}
 </style>
 </head>
 <body>
@@ -230,7 +234,7 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
     <canvas id="cv" width="720" height="720"></canvas>
     <div id="bossbar"><b id="bbN"></b><div class="bar"><i id="bbI"></i><span id="bbT"></span></div></div>
     <div class="ov" id="ovCard"><div><div class="mt" id="cTitle">레벨 업!</div><div class="cards" id="cards"></div><div class="row" style="justify-content:center;margin-top:12px"><button id="bReroll">다시 뽑기</button></div></div></div>
-    <div class="ov" id="ovPause"><div style="text-align:center"><div class="mt">일시정지</div><div class="row" style="justify-content:center"><button class="big" id="bResume">계속하기</button><button id="bQuit">포기하고 나가기</button></div><div id="pbuild"></div><p class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</p></div></div>
+    <div class="ov" id="ovPause"><div style="text-align:center"><div class="mt">일시정지</div><div class="row" style="justify-content:center"><button class="big" id="bResume">계속하기</button><button id="bSave">저장하고 나가기</button><button id="bQuit">포기하기</button></div><div id="pbuild"></div><p class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</p></div></div>
   </div>
   <div id="hot">
     <div id="sets"></div>
@@ -405,7 +409,15 @@ const cost=m=>Math.round(m.c*1.6**(S.up[m.k]||0));
 const KEY='ringmage.v1';
 let S={snd:1,gold:0,up:{},best:[0,0,0,0,0],clear:[0,0,0,0,0],spd:1,di:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// nickname profiles: {cur, users:{nick:{S, run}}}
+const UKEY='ringmage.users';
+const freshS=()=>({snd:1,gold:0,up:{},best:[0,0,0,0,0],clear:[0,0,0,0,0],spd:1,di:0});
+let PF={cur:'',users:{}};
+try{const p=JSON.parse(localStorage.getItem(UKEY));if(p&&p.users)PF=p}catch(e){}
+if(PF.cur&&PF.users[PF.cur])S=Object.assign(freshS(),PF.users[PF.cur].S);else PF.cur='';
+const me=()=>PF.cur?PF.users[PF.cur]:null;
+const storeP=()=>{try{localStorage.setItem(UKEY,JSON.stringify(PF))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(me()){me().S=S;storeP()}};
 
 // ---------- helpers ----------
 const rnd=Math.random;
@@ -1116,7 +1128,7 @@ function choose(i){
  else if(c.t==='pup'){G.pas[c.id]++;if(c.id==='luck'&&!G.D.hell)G.rerolls++}
  else if(c.t==='gem')G.gem++;
  if(G.startPick)G.startPick=false;else G.pending--;
- compute();$('#ovCard').classList.remove('show');renderSide();
+ compute();$('#ovCard').classList.remove('show');renderSide();snapshot();
 }
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)choose(+b.dataset.i)});
 $('#bReroll').onclick=()=>{if(G.rerolls>0){G.rerolls--;openCards()}};
@@ -1166,6 +1178,89 @@ function renderHud(){
  if(b){$('#bbN').textContent=b.name+(b.imm?' · '+EL[b.imm].n+' 면역':'');$('#bbI').style.width=Math.max(0,b.hp/b.max*100)+'%';$('#bbT').textContent='남은 시간 '+Math.ceil(G.bossT)+'초'}
 }
 
+// ---------- profile, resume, save code ----------
+let guestRun=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cleanNick=t=>String(t||'').replace(/[<>&"'\\]/g,'').trim().slice(0,12);
+const getRun=()=>me()?me().run:guestRun;
+function setRun(r){if(me()){me().run=r;storeP()}else guestRun=r}
+// the run is kept as build + wave; resuming starts that wave again with an empty track
+function snapshot(){
+ if(!G||G.over)return;
+ const between=!G.boss&&G.nextT>0&&G.wave%10===0;
+ setRun({di:G.di,wave:Math.min(50,G.wave+(between?1:0)),lvl:G.lvl,xp:G.xp,pending:G.pending,startPick:G.startPick?1:0,rerolls:G.rerolls,souls:G.souls,gem:G.gem,kills:G.kills,bossKills:G.bossKills,limPen:G.limPen,stopUsed:G.stopUsed?1:0,
+  spells:G.spells.map(s=>[s.id,s.lv,s.evo?1:0]),pas:Object.assign({},G.pas)});
+}
+function resume(){
+ const r=getRun();if(!r)return;
+ scr.classList.remove('show');sideSig=setSig='';$('#stage').classList.remove('hot');
+ newRun(r.di);
+ Object.assign(G,{lvl:r.lvl,xp:r.xp,need:need(r.lvl),pending:r.pending,startPick:!!r.startPick,rerolls:r.rerolls,souls:r.souls,gem:r.gem,kills:r.kills,bossKills:r.bossKills,limPen:r.limPen,stopUsed:!!r.stopUsed,
+  spells:r.spells.map(([id,lv,evo])=>Object.assign({id,lv,t:0},evo?{evo:1}:{})),pas:Object.assign({},r.pas)});
+ compute();
+ Object.assign(G,{en:[],spawnQ:[],fx:[],boss:null,bossT:0,wave:r.wave-1});nextWave();
+ renderSide();renderHud();
+ if(G.startPick||G.pending>0)openCards();else setPause(true);
+}
+// code = "SD1." + base64(JSON) + "." + checksum
+const sum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)};
+function makeCode(){
+ const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:PF.cur,S,run:getRun()||null}))));
+ return'SD1.'+b+'.'+sum(b);
+}
+// rebuild every field from known ids and numbers, so a pasted code cannot inject anything
+function readCode(code){
+ const m=/^SD1\.([A-Za-z0-9+\/=]+)\.([0-9a-z]+)$/.exec(code.replace(/\s/g,''));
+ if(!m||sum(m[1])!==m[2])return null;
+ try{
+  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))));
+  const num=(v,max=1e9)=>Math.max(0,Math.min(max,Number(v)||0)),int=(v,max)=>Math.floor(num(v,max));
+  const n=cleanNick(o.n);if(!n||n==='__proto__')return null;
+  const t=freshS(),a=o.S||{};
+  t.gold=int(a.gold);t.di=int(a.di,4);t.spd=int(a.spd,3)||1;t.snd=a.snd?1:0;
+  for(const x of META)if(a.up&&a.up[x.k])t.up[x.k]=int(a.up[x.k],x.max);
+  t.best=t.best.map((_,i)=>int(a.best&&a.best[i],50));t.clear=t.clear.map((_,i)=>a.clear&&a.clear[i]?1:0);
+  let run=null;const r=o.run;
+  if(r){
+   const pas={};for(const k of Object.keys(PA))if(r.pas&&r.pas[k])pas[k]=int(r.pas[k],5);
+   run={di:int(r.di,4),wave:int(r.wave,50)||1,lvl:int(r.lvl,999)||1,xp:num(r.xp),pending:int(r.pending,99),startPick:r.startPick?1:0,rerolls:int(r.rerolls,99),souls:int(r.souls),gem:int(r.gem,999),kills:int(r.kills),bossKills:int(r.bossKills,5),limPen:int(r.limPen),stopUsed:r.stopUsed?1:0,
+    spells:(Array.isArray(r.spells)?r.spells:[]).filter(x=>Object.hasOwn(SP,x[0])).slice(0,6).map(x=>[x[0],int(x[1],5)||1,x[2]?1:0]),pas};
+  }
+  return{n,S:t,run};
+ }catch(e){return null}
+}
+function useProfile(n){PF.cur=n;S=Object.assign(freshS(),PF.users[n].S);save();setSpd(S.spd||1);setSnd(S.snd)}
+function setNick(raw){
+ const n=cleanNick(raw);if(!n||n==='__proto__')return;
+ if(!Object.hasOwn(PF.users,n)){
+  // the first nickname takes over whatever was played before nicknames existed
+  const first=!Object.keys(PF.users).length;
+  PF.users[n]={S:first?S:freshS(),run:first?guestRun:null};
+  if(first)guestRun=null;
+ }
+ useProfile(n);title();
+}
+const profileHTML=()=>`<div class="box" id="prof"><h3>모험가 ${PF.cur?'· '+esc(PF.cur):''}</h3>
+ <div class="row"><input id="nick" maxlength="12" placeholder="닉네임 (12자까지)" autocomplete="off"><button id="bNick">${PF.cur?'바꾸기':'정하기'}</button>
+ ${Object.keys(PF.users).filter(n=>n!==PF.cur).map(n=>`<button data-u="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px">${PF.cur?'<button id="bCode">내 코드 복사</button>':''}<input id="codeIn" placeholder="SD1. 코드 붙여넣기" autocomplete="off"><button id="bLoad">코드로 이어하기</button></div>
+ <textarea id="codeOut" readonly rows="3" hidden></textarea>
+ <div class="note" id="profMsg">${PF.cur?'진행 상황은 자동 저장돼요. 다른 PC에서는 코드를 붙여넣으면 이어져요.':'닉네임을 정하면 진행 상황이 저장되고 코드가 생겨요.'}</div></div>`;
+function bindProfile(){
+ const msg=t=>$('#profMsg').textContent=t;
+ $('#bNick').onclick=()=>setNick($('#nick').value);
+ $('#nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)setNick(e.target.value)};
+ scr.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{useProfile(b.dataset.u);title()});
+ if(PF.cur)$('#bCode').onclick=()=>{const out=$('#codeOut');out.hidden=false;out.value=makeCode();out.select();
+  const manual=()=>msg('아래 코드를 선택해서 Ctrl+C로 복사해 주세요.');
+  navigator.clipboard?navigator.clipboard.writeText(out.value).then(()=>msg('코드를 복사했어요. 메모장에 붙여 두세요.'),manual):manual()};
+ let armed='';
+ $('#bLoad').onclick=()=>{const c=$('#codeIn').value,d=readCode(c);
+  if(!d)return msg('코드가 잘렸거나 올바르지 않아요.');
+  if(Object.hasOwn(PF.users,d.n)&&armed!==c){armed=c;return msg("'"+d.n+"' 기록이 이 PC에 있어요. 한 번 더 누르면 코드 내용으로 덮어써요.")}
+  PF.users[d.n]={S:d.S,run:d.run};useProfile(d.n);title()};
+}
+
 // ---------- screens ----------
 const scr=$('#scr');
 function title(){
@@ -1174,20 +1269,23 @@ function title(){
  scr.innerHTML=`<div class="wrap">
  <div class="hero"><div><h1>소서러 디펜스</h1><p>몬스터가 마법진 둘레를 끝없이 돌아요. 가운데 선 마법사는 주문을 알아서 쏘고, 당신은 레벨업할 때마다 카드를 골라 주문을 키우면 돼요. 50웨이브를 버티면 승리예요.</p>
  <p class="gold">마력석 ${S.gold}개</p></div><canvas id="heroCv" width="720" height="720"></canvas></div>
+ ${profileHTML()}
  <h2 style="margin-top:14px">난이도</h2>
  <div class="diffs">${DIF.map((d,i)=>`<button class="diff ${i===S.di?'sel':''}" data-d="${i}"><b>${d.n}${S.clear[i]?' · 클리어':''}</b><small>${d.d}</small><small>최고 웨이브 ${best[i]} · 보상 ×${d.rw}</small></button>`).join('')}</div>
- <div class="row"><button class="big" id="bStart">시작하기</button><span class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</span></div>
+ <div class="row">${getRun()?`<button class="big" id="bCont">이어하기 · ${DIF[getRun().di].n} 웨이브 ${getRun().wave}</button>`:''}<button class="${getRun()?'':'big'}" id="bStart">${getRun()?'새로 시작':'시작하기'}</button><span class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</span></div>
  <h2 style="margin-top:26px">영구 강화</h2><p class="note">판이 끝날 때마다 도달한 웨이브와 잡은 보스만큼 마력석을 받아요.</p>
  <div class="shop">${META.map(m=>{const lv=S.up[m.k]||0,c=cost(m),mx=lv>=m.max;return`<div class="it"><b>${m.n}</b><span class="note">${m.d}</span><div class="pips">${Array.from({length:m.max},(_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div><button data-m="${m.k}" ${mx||S.gold<c?'disabled':''}>${mx?'최대':'강화 · 마력석 '+c}</button></div>`}).join('')}</div>
  <div class="how"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 또는 두 속성을 2개씩 모으면 강력한 효과가 붙어요.</div><div><b>진화</b>주문을 Lv.5까지 올리고 짝이 되는 패시브를 가지면 진화 카드가 나와요.</div></div>
  </div>`;
  scr.querySelectorAll('.diff').forEach(b=>b.onclick=()=>{S.di=+b.dataset.d;save();title()});
  scr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=META.find(x=>x.k===b.dataset.m),c=cost(m);if(S.gold>=c){S.gold-=c;S.up[m.k]=(S.up[m.k]||0)+1;save();title()}});
- $('#bStart').onclick=start;
+ bindProfile();
+ if(getRun())$('#bCont').onclick=resume;
+ let sure=!getRun();$('#bStart').onclick=e=>{if(sure)return start();sure=true;e.target.textContent='저장된 판이 지워져요. 한 번 더!'};
 }
 function start(){scr.classList.remove('show');sideSig=setSig='';$('#stage').classList.remove('hot');newRun(S.di);renderSide();openCards()}
 function end(win,why){
- if(G.over)return;G.over=true;
+ if(G.over)return;G.over=true;setRun(null);
  const w=win?50:Math.max(0,G.wave-1);
  const earn=Math.round(((w*2)+G.bossKills*15)*G.D.rw*(win?1.5:1));
  S.gold+=earn;S.best[G.di]=Math.max(S.best[G.di],win?50:G.wave);if(win)S.clear[G.di]=1;save();
@@ -1212,6 +1310,9 @@ function setPause(p){if(!G||G.over)return;G.paused=p;
  if(p)$('#pbuild').innerHTML=G.spells.map(s=>elChip(SP[s.id].el)+SP[s.id].n+(s.evo?' (진화)':' Lv.'+s.lv)+' · '+spellStats(s)).join('<br>');$('#ovPause').classList.toggle('show',p)}
 $('#bPause').onclick=()=>G&&setPause(!G.paused);
 $('#bResume').onclick=()=>setPause(false);
+$('#bSave').onclick=()=>{snapshot();$('#ovPause').classList.remove('show');$('#tip').style.display='none';title()};
+addEventListener('pagehide',snapshot);
+setInterval(()=>{if(G&&!G.over&&!G.paused)snapshot()},5000);
 $('#bQuit').onclick=()=>{setPause(false);end(false,'포기했어요')};
 // boss key
 const sheet=$('#sheet');let realTitle=document.title;
@@ -1231,13 +1332,13 @@ $('#bHide').onclick=toggleSheet;
 $('#bSnd').onclick=()=>setSnd(!S.snd);setSnd(S.snd);
 addEventListener('keydown',e=>{
  if(e.key==='Escape'||e.key==='`'){e.preventDefault();toggleSheet();return}
- if(hidden)return;
+ if(hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code==='KeyM'){setSnd(!S.snd);return}
  if($('#ovCard').classList.contains('show')){const n=+e.key;if(n>=1&&n<=curCards.length)choose(n-1);if(e.key==='r'||e.key==='R')$('#bReroll').click();return}
  if(e.key===' '&&G&&!G.over){e.preventDefault();setPause(!G.paused)}
  if(['1','2','3'].includes(e.key))setSpd(+e.key);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.over&&!G.paused)setPause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)snapshot();if(document.hidden&&G&&!G.over&&!G.paused)setPause(true)});
 
 // ---------- loop ----------
 let last=performance.now(),uiT=0;
