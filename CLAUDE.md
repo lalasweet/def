@@ -101,6 +101,7 @@
 - `art/`: 카드 아이콘 PNG 48개(+ 시트 6 대체 버전 6개)와 원본 시트 `sheet1~6.jpeg`.
 - `tools/slice-sheet.ps1`: 시트 자르기(PowerShell + System.Drawing).
 - `card-art-prompts.md`: 시트 생성 프롬프트.
+- `monster-sprite-prompts.md`: 몬스터 스프라이트 Gemini 프롬프트(2026-12-14). 4×4 시트 2장(M1: 일반 8종 × 걷기 2프레임, M2: 정령·트롤·작은 슬라임 2프레임 + 보스 1프레임, 드래곤만 날개 2프레임). 배경은 마젠타 한 색. 정령·키메라 머리는 하얗게 받아 코드로 속성 색을 입힐 예정. 받으면 자르기·배경 지우기·발끝 맞추기·팔레트 통일 도구를 만들어 `sculpt` 몬스터를 바꿔 끼울 것.
 
 ## 환경
 - 회사·집 모두 Windows이고, Python이나 Node가 없을 수 있어요. 스크립트는 PowerShell로 짜기.
