@@ -106,6 +106,58 @@ h1,h2,h3,.jua{font-family:Galmuri14,Galmuri11,sans-serif;font-weight:400;margin:
 #sheet .tabs{background:#f3f3f3;border-top:1px solid #d6d6d6;padding:4px 10px;display:flex;gap:2px}
 #sheet .tabs span{padding:3px 14px;background:#fff;border:1px solid #d6d6d6;border-top:0;color:#1e6b3a;font-weight:700}
 #sheet .tabs span+span{background:none;color:#555;font-weight:400}
+/* ===== spellbook theme ===== */
+:root{--bg:#1f140e;--ink:#f3e6c8;--mut:#c8ad85;--acc:#d9542b;--gold:#ffd166;--parch:#ead7ae;--parch2:#dcc393;--leather:#5a3420;--leath2:#3d2214;--line:#1b100a;--brass:#c9a046;--pink:#7a2a1a}
+body{background-color:var(--bg);background-image:linear-gradient(45deg,#24170f 25%,transparent 25%,transparent 75%,#24170f 75%),linear-gradient(45deg,#24170f 25%,transparent 25%,transparent 75%,#24170f 75%);background-size:8px 8px;background-position:0 0,4px 4px}
+/* pixel frame used by every panel */
+.box,.diff,.shop .it,.how div,#hud,.card{border-radius:0}
+.box,.diff,.shop .it,.how div{--ink:#3b2716;--mut:#7a5f43;color:var(--ink);
+ background:linear-gradient(var(--brass),var(--brass)) 3px 3px/6px 6px no-repeat,linear-gradient(var(--brass),var(--brass)) calc(100% - 3px) 3px/6px 6px no-repeat,linear-gradient(var(--brass),var(--brass)) 3px calc(100% - 3px)/6px 6px no-repeat,linear-gradient(var(--brass),var(--brass)) calc(100% - 3px) calc(100% - 3px)/6px 6px no-repeat,var(--parch);
+ border:3px solid var(--line);box-shadow:inset 0 0 0 3px var(--leather),inset 0 0 0 5px #b48a5a,0 4px 0 #0c0705}
+.box{padding:14px 14px 12px}
+.box h3{color:var(--pink);font-size:17px;border-bottom:2px dashed #b69a6e;padding-bottom:5px;display:flex;align-items:baseline;gap:6px}
+.box h3 .lab{color:var(--mut);font-size:12px}
+#hud{background:var(--leather);border:3px solid var(--line);box-shadow:inset 0 0 0 2px #8a5a35,0 4px 0 #0c0705;padding:6px 10px}
+#hud .t{color:var(--gold);text-shadow:2px 2px 0 var(--line)}
+.bar{border-radius:0;background:var(--line);border:2px solid var(--line);box-shadow:inset 0 0 0 1px #6b4a2e;height:18px}
+.bar i{border-radius:0}
+.bar span{text-shadow:1px 1px 0 #000;font-weight:400}
+button{border-radius:0;background:var(--leather);color:var(--parch);border:2px solid var(--line);box-shadow:inset 0 2px 0 #8a5a35,inset 0 -3px 0 var(--leath2)}
+button:active{box-shadow:inset 0 3px 0 var(--leath2)}
+#ctl button.on,.big{background:var(--brass);color:var(--line);box-shadow:inset 0 2px 0 #ffe9a6,inset 0 -3px 0 #8a6a20}
+#cv{border-radius:0;box-shadow:0 0 0 3px var(--line),0 0 0 6px var(--brass),0 0 0 9px var(--leather),0 0 0 12px var(--line)}
+#stage{margin:12px auto}
+.ov{border-radius:0}
+#ovCard{background:rgba(20,12,8,.86)}
+.card{box-shadow:0 0 0 3px var(--line),0 6px 0 #0c0705;border-radius:0}
+.card:hover,.card:focus-visible{box-shadow:0 0 0 3px var(--line),0 0 0 6px var(--gold),0 10px 0 #0c0705}
+.card .nm,.card .bd{border-radius:0}
+.card .lvb{border-radius:0;border-width:3px;background:var(--leath2)}
+.mt{color:var(--gold);text-shadow:3px 3px 0 var(--line)}
+/* side slots: small icon + stat line */
+.slots{gap:5px}
+#slSp,#slPa{grid-template-columns:minmax(0,1fr)}
+.slot,.slot:not(.empty){display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;background:var(--parch2);border:2px solid #9c7c50;border-radius:0;padding:4px 6px 6px;min-height:0;color:inherit}
+.slot .si{grid-row:1/3;width:34px;height:34px;aspect-ratio:auto;border:2px solid var(--line);border-radius:0;box-shadow:0 0 0 1px var(--ec,#000)}
+.slot .hd{display:flex;align-items:baseline;gap:6px;min-width:0}
+.slot b{margin:0;font-size:13px;color:var(--ink);font-weight:400}
+.slot em{position:static;background:var(--leath2);color:var(--parch);font-size:10px;padding:0 4px;border-radius:0;margin-left:auto;flex:none}
+.slot .st{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:11px;color:var(--mut);line-height:1.3}
+.slot .st span{white-space:nowrap}
+.slot .st span b{display:inline;font-size:11px;color:var(--ink)}
+.slot .cd{height:3px;background:var(--ec);opacity:.9}
+.slot.empty{border:2px dashed #b69a6e;background:none;color:#a48a64;display:block;text-align:center;padding:9px 0;font-size:12px}
+.sets div{border-bottom:2px dashed #c9b085}
+.sets .on{color:#9a4a10}
+.sets .off{color:var(--mut)}
+#scr{background:transparent;background-color:var(--bg)}
+.hero h1{text-shadow:4px 4px 0 var(--line)}
+.wrap>h2{color:var(--gold);text-shadow:2px 2px 0 var(--line)}
+.diff.sel{border-color:var(--line);box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 5px #b48a5a,0 4px 0 #0c0705}
+.shop .it button{align-self:start}
+.pips i{border-radius:0;background:#b69a6e}.pips i.f{background:var(--acc)}
+.chip{border-radius:0}
+.how .gold,.box .gold{color:#9a4a10}
 @media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#stage{max-width:100%;min-width:0}.hero{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:40px}#heroCv{max-width:260px}}
 @media(max-width:600px){.card{width:calc(50% - 8px)}.card .nm{font-size:16px}.card .fl{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -217,6 +269,29 @@ const INFO={
  harvest:{tr:'암흑. 성장.',f:'"버려지는 것은 없다."',t:(lv,L)=>`영혼탄으로 피해 ${n0(8*L)}. 적을 처치할 때마다 영혼을 ${lv>=5?2:1}개 얻고, 영혼 40개마다 피해 +1%.`},
  lich:{tr:'암흑. 진화.',f:'"죽음과 계약했다. 조건은 내가 정했다."',t:(lv,L)=>`영혼탄을 3발씩 쏘고(각 피해 ${n0(8*L)}), 영혼을 2배로 거둬요.`},
  shadow:{tr:'암흑. 처형.',f:'"그림자는 약한 자를 먼저 안다."',t:(lv,L)=>`체력 ${n0((.12+.02*lv)*100)}% 이하인 적 2명을 즉사시켜요. 없으면 가장 약한 적에게 피해 ${n0(12*L)}.${lv>=5?' 보스에게 최대 체력 2.5% 피해.':''}`},
+};
+// short stat line for the side slots: [label, value]
+const STAT={
+ fireball:(lv,L)=>[['피해',n0(14*L)],['폭발',n0(7*L)],['발사',lv>=5?2:1]],
+ meteor:(lv,L)=>[['피해',n0(30*L)],['장판',n0(10*L)+'/초']],
+ pillar:(lv,L)=>[['초당',n0(9*L)],['기둥',lv>=5?2:1],['지속','5초']],
+ flamewave:(lv,L)=>[['피해',n0(16*L)],['구간',lv>=5?'1/2':'1/4']],
+ brand:(lv,L)=>[['대상',3+(lv>>1)],['지속','6초']],
+ icespear:(lv,L)=>[['피해',n0(20*L)],['관통',lv>=5?'전부':2+lv]],
+ frostwave:(lv,L)=>[['피해',n0(5*L)],['둔화','40%']],
+ iceage:(lv,L)=>[['피해',n0(12*L)],['빙결','2초']],
+ icewall:(lv,L)=>[['지속',(3+.5*lv).toFixed(1)+'초']],
+ blizzard:(lv,L)=>[['초당',n0(5*L)],['둔화','60%']],
+ chain:(lv,L)=>[['피해',n0(12*L)],['타수',3+(lv>=5?3:0)]],
+ judgement:(lv,L)=>[['피해',n0(12*L)],['타수',8],['벼락',n0(6*L)]],
+ thunder:(lv,L)=>[['피해',n0(28*L)],['타수',lv>=5?3:1]],
+ orb:(lv,L)=>[['피해',n0(7*L)],['구체',lv>=5?2:1]],
+ overcharge:(lv,L)=>[['추가 시전',lv>=5?2:1]],
+ curse:(lv,L)=>[['대상',3+lv],['받는 피해','+25%']],
+ plague:(lv,L)=>[['초당',n0(4*L)],['대상',2+(lv>>1)]],
+ harvest:(lv,L)=>[['피해',n0(8*L)],['영혼',lv>=5?2:1]],
+ lich:(lv,L)=>[['피해',n0(8*L)],['발사',3]],
+ shadow:(lv,L)=>[['처형',n0((.12+.02*lv)*100)+'%↓'],['피해',n0(12*L)]],
 };
 const PINFO={
  power:{tr:'패시브. 마력.',f:'"힘은 쌓인다."',t:lv=>`모든 피해 +${8*lv}%`},
@@ -812,13 +887,14 @@ let sideSig='';
 function renderSide(){
  if(!G)return;
  $('#spCnt').textContent=G.spells.length+'/6';$('#paCnt').textContent=Object.keys(G.pas).length+'/4';
- const sig=G.spells.map(s=>s.id+s.lv+(s.evo?'e':'')).join()+'|'+Object.entries(G.pas).join();
+ const sig=G.spells.map(s=>s.id+s.lv+(s.evo?'e':'')).join()+'|'+Object.entries(G.pas).join()+'|'+G.st.cdm.toFixed(3);
  const icon=(id,fb)=>`<span class="si"><img src="art/${id}.png" alt="" onerror="this.onerror=null;this.src=iconURL('${fb}')"></span>`;
  if(sig!==sideSig){sideSig=sig;
- let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="slot empty">빈 칸</div>';continue}const d=SP[s.id];
-  h+=`<div class="slot" title="${d.n}: ${INFO[s.id].t(s.lv,L(s))}" style="color:${EL[d.el].c}">${icon(s.id,d.el)}<em>${s.evo?'진화':'Lv.'+s.lv}</em><b>${d.n}</b><i class="cd"></i></div>`}
+ const stl=a=>a.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('');
+ let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="slot empty">빈 칸</div>';continue}const d=SP[s.id];const st=STAT[s.id](s.lv,L(s));if(d.cd)st.push(['쿨',cdOf(s).toFixed(1)+'초']);
+  h+=`<div class="slot" title="${d.n}: ${INFO[s.id].t(s.lv,L(s))}" style="--ec:${EL[d.el].c}">${icon(s.id,d.el)}<div class="hd"><b>${d.n}</b><em>${s.evo?'진화':'Lv.'+s.lv}</em></div><div class="st">${stl(st)}</div><i class="cd"></i></div>`}
  $('#slSp').innerHTML=h;
- h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="slot empty">빈 칸</div>';continue}const p=PA[id];h+=`<div class="slot" title="${p.n}: ${PINFO[id].t(G.pas[id])}" style="color:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>Lv.${G.pas[id]}</em><b>${p.n}</b></div>`}
+ h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="slot empty">빈 칸</div>';continue}const p=PA[id];h+=`<div class="slot" title="${p.n}: ${PINFO[id].t(G.pas[id])}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<div class="hd"><b>${p.n}</b><em>Lv.${G.pas[id]}</em></div><div class="st"><span>${PINFO[id].t(G.pas[id])}</span></div></div>`}
  $('#slPa').innerHTML=h;}
  const bars=document.querySelectorAll('#slSp .cd');G.spells.forEach((s,i)=>{const d=SP[s.id],cd=d.cd?cdOf(s):0;if(bars[i])bars[i].style.width=(cd?Math.max(0,Math.min(1,1-s.t/cd)):1)*100+'%'});
  const c=G.st.cnt;let s=`<div>${ELS.map(e=>elChip(e)+c[e]).join(' ')}</div>`;
