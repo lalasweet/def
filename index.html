@@ -57,7 +57,11 @@ h1,h2,h3,.jua{font-family:Galmuri14,Galmuri11,sans-serif;font-weight:400;margin:
 .box h3{font-size:18px;margin-bottom:8px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .slot{position:relative;background:#1a1430;border-radius:10px;padding:6px 7px 8px;min-height:56px;overflow:hidden;font-size:12px}
-.slot b{display:block;font-size:13px;line-height:1.2}
+.slot:not(.empty){text-align:center;padding:5px 5px 8px}
+.slot .si{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;border:2px solid currentColor;background:#0d0a18}
+.slot .si img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.slot em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;background:#1b1424e6;color:var(--ink);padding:0 4px;border-radius:4px}
+.slot b{display:block;font-size:12px;line-height:1.2;margin-top:4px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .cd{position:absolute;left:0;bottom:0;height:3px;background:currentColor}
 .slot.empty{border:1px dashed #4a3d73;background:none;color:#5d5085;display:grid;place-items:center}
 .chip{display:inline-block;padding:0 6px;border-radius:6px;font-size:11px;font-weight:700;color:#170f22;margin-right:3px}
@@ -792,7 +796,7 @@ function openCards(){
  $('#ovCard').classList.add('show');
 }
 function choose(i){
- const c=curCards[i];if(!c)return;
+ const c=curCards[i];if(!c||!$('#ovCard').classList.contains('show'))return;curCards=[];
  if(c.t==='new')G.spells.push({id:c.id,lv:1,t:0});
  else if(c.t==='up')spl(c.id).lv++;
  else if(c.t==='evo'){const s=spl(c.id);s.id=c.to;s.evo=1;s.lv=5;s.t=0}
@@ -804,14 +808,19 @@ function choose(i){
 }
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)choose(+b.dataset.i)});
 $('#bReroll').onclick=()=>{if(G.rerolls>0){G.rerolls--;openCards()}};
+let sideSig='';
 function renderSide(){
  if(!G)return;
  $('#spCnt').textContent=G.spells.length+'/6';$('#paCnt').textContent=Object.keys(G.pas).length+'/4';
- let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="slot empty">빈 칸</div>';continue}const d=SP[s.id];const cd=d.cd?cdOf(s):0;const p=cd?Math.max(0,Math.min(1,1-s.t/cd)):1;
-  h+=`<div class="slot" title="${INFO[s.id].t(s.lv,L(s))}" style="color:${EL[d.el].c}"><b style="color:var(--ink)">${d.n}</b><span>${s.evo?'진화':'Lv.'+s.lv}</span><i class="cd" style="width:${p*100}%"></i></div>`}
+ const sig=G.spells.map(s=>s.id+s.lv+(s.evo?'e':'')).join()+'|'+Object.entries(G.pas).join();
+ const icon=(id,fb)=>`<span class="si"><img src="art/${id}.png" alt="" onerror="this.onerror=null;this.src=iconURL('${fb}')"></span>`;
+ if(sig!==sideSig){sideSig=sig;
+ let h='';for(let i=0;i<6;i++){const s=G.spells[i];if(!s){h+='<div class="slot empty">빈 칸</div>';continue}const d=SP[s.id];
+  h+=`<div class="slot" title="${d.n}: ${INFO[s.id].t(s.lv,L(s))}" style="color:${EL[d.el].c}">${icon(s.id,d.el)}<em>${s.evo?'진화':'Lv.'+s.lv}</em><b>${d.n}</b><i class="cd"></i></div>`}
  $('#slSp').innerHTML=h;
- h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="slot empty">빈 칸</div>';continue}const p=PA[id];h+=`<div class="slot" title="${PINFO[id].t(G.pas[id])}" style="color:${p.el?EL[p.el].c:'#c8b6ff'}"><b style="color:var(--ink)">${p.n}</b><span>Lv.${G.pas[id]}</span></div>`}
- $('#slPa').innerHTML=h;
+ h='';const pk=Object.keys(G.pas);for(let i=0;i<4;i++){const id=pk[i];if(!id){h+='<div class="slot empty">빈 칸</div>';continue}const p=PA[id];h+=`<div class="slot" title="${p.n}: ${PINFO[id].t(G.pas[id])}" style="color:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>Lv.${G.pas[id]}</em><b>${p.n}</b></div>`}
+ $('#slPa').innerHTML=h;}
+ const bars=document.querySelectorAll('#slSp .cd');G.spells.forEach((s,i)=>{const d=SP[s.id],cd=d.cd?cdOf(s):0;if(bars[i])bars[i].style.width=(cd?Math.max(0,Math.min(1,1-s.t/cd)):1)*100+'%'});
  const c=G.st.cnt;let s=`<div>${ELS.map(e=>elChip(e)+c[e]).join(' ')}</div>`;
  const act=G.st.act;
  if(!act.length)s+='<div class="off">아직 발동한 세트가 없어요. 같은 속성 주문 2개부터 발동해요.</div>';
