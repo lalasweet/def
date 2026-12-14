@@ -324,6 +324,26 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 3px 0 
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .logo{font-size:38px}
 }
+/* phone: every card in one row, smaller; a fourth card scrolls sideways */
+@media(max-width:600px){
+ #ovCard{padding:10px 6px;place-items:center}
+ #ovCard>div{width:100%;min-width:0}
+ #ovCard .mt{font-size:26px;margin-bottom:6px}
+ .cards{flex-wrap:nowrap;justify-content:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8px 14px;-webkit-overflow-scrolling:touch}
+ .cards::after{content:"";flex:0 0 1px}
+ .card{flex:1 0 0;width:auto;min-width:104px;scroll-snap-align:start;padding:4px}
+ .cards:has(.card:nth-child(4)) .card{flex:0 0 104px}
+ .card .lvb{width:28px;height:28px;font-size:10px;top:-7px;left:-7px;border-width:2px}
+ .card .nm{font-size:12px;padding:3px 3px 2px 16px;line-height:1.15;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+ .card .ty{font-size:9px;padding:2px 3px}
+ .card .bd{font-size:10.5px;line-height:1.35;padding:5px 5px 6px;gap:3px}
+ .card .tr,.card .v,.card .set{font-size:10px}
+ .card .cdl{font-size:9.5px}
+ .card .set{padding:3px 4px;gap:3px}
+ .card .set img,.card .set canvas{width:14px;height:14px}
+ .card .fl{display:none}
+ .card:hover,.card:focus-visible{transform:none}
+}
 </style>
 </head>
 <body>
@@ -792,18 +812,18 @@ const CAST={
   else for(const t of targets().filter(e=>!e.boss).sort((a,b)=>a.hp/a.max-b.hp/b.max).slice(0,2)){hit(t,16*L,'dark');anim('hand',t.x,t.y-6,{d:.5})}
   if(s.lv>=5&&G.boss&&!G.boss.dead){const b=G.boss;hit(b,(b.hmax||b.max)*.025,'dark',{raw:1});anim('hand',b.x,b.y-6,{d:.5})}
  },
- gust(s,L){const st=G.st;for(const t of fronts((s.lv>=5?2:1)+st.extra))shoot(t,'wind',(x,y,tg)=>{anim('windHit',x,y,{d:.35,s:.8});const l=nearest(x,y,2,50*st.area,tg);if(tg)l.unshift(tg);for(const o of l){hit(o,15*L,'wind',{proj:1});knock(o,22)}},6,'gust')},
- tempest(s,L){const st=G.st;for(const t of fronts(3+st.extra))shoot(t,'wind',(x,y,tg)=>{anim('windHit',x,y,{d:.45,s:1.3*st.area});if(tg){hit(tg,13*L,'wind',{proj:1});knock(tg,45)}
-  for(const o of nearest(x,y,6,55*st.area,tg)){hit(o,6*L,'wind');knock(o,30)}},6,'gust')},
- tornado(s,L){const n=s.lv>=5?2:1;for(let i=0;i<n;i++){const t=i?densest():fronts(1)[0];if(!t)return;G.movers.push({k:'tor',a:t.a,v:.8,t:4*G.st.dur,max:4*G.st.dur,r:26*G.st.area,dmg:7*L,el:'wind',hit:{}})}sfx('whoosh')},
- gale(s,L){const n=(3+s.lv)*(s.lv>=5?2:1);for(const e of pickN(n,e=>!!e.boss)){anim('slash',e.x,e.y,{d:.3});hit(e,10*L,'wind',{pierce:1})}},
- tailwind(s){G.tailT=4*G.st.dur;G.tailF=s.lv>=5?.6:.3;txt(C,C-70,'순풍!',EL.wind.c,16);sfx('whoosh')},
- stone(s,L){const st=G.st;for(const t of fronts(1+st.extra))shoot(t,'earth',(x,y,tg)=>{anim('rockHit',x,y,{d:.4,s:st.area});shake(1,.1);if(tg){hit(tg,30*L*(tg.boss||tg.elite?2:1),'earth',{proj:1});stun(tg,.5)}aoe(x,y,35*st.area,10*L,'earth',tg);
+ gust(s,L){const st=G.st;sfx('gust');for(const t of fronts((s.lv>=5?2:1)+st.extra))shoot(t,'wind',(x,y,tg)=>{anim('windHit',x,y,{d:.35,s:.8});const l=nearest(x,y,2,50*st.area,tg);if(tg)l.unshift(tg);for(const o of l){hit(o,15*L,'wind',{proj:1});knock(o,22)}},6,'gust')},
+ tempest(s,L){const st=G.st;sfx('gust');for(const t of fronts(3+st.extra))shoot(t,'wind',(x,y,tg)=>{anim('windHit',x,y,{d:.45,s:1.3*st.area});if(tg){hit(tg,13*L,'wind',{proj:1});knock(tg,45)}
+  for(const o of nearest(x,y,6,55*st.area,tg)){hit(o,6*L,'wind');knock(o,30)}},6,'tempest')},
+ tornado(s,L){const n=s.lv>=5?2:1;for(let i=0;i<n;i++){const t=i?densest():fronts(1)[0];if(!t)return;G.movers.push({k:'tor',a:t.a,v:.8,t:4*G.st.dur,max:4*G.st.dur,r:26*G.st.area,dmg:7*L,el:'wind',hit:{}})}sfx('tornado')},
+ gale(s,L){const n=(3+s.lv)*(s.lv>=5?2:1);sfx('slash');for(const e of pickN(n,e=>!!e.boss)){anim('slash',e.x,e.y,{d:.3});hit(e,10*L,'wind',{pierce:1})}},
+ tailwind(s){G.tailT=4*G.st.dur;G.tailF=s.lv>=5?.6:.3;txt(C,C-70,'순풍!',EL.wind.c,16);sfx('tail')},
+ stone(s,L){const st=G.st;sfx('throw');for(const t of fronts(1+st.extra))shoot(t,'earth',(x,y,tg)=>{anim('rockHit',x,y,{d:.5,s:st.area});shake(1,.1);sfx('crack');if(tg){hit(tg,30*L*(tg.boss||tg.elite?2:1),'earth',{proj:1});stun(tg,.5)}aoe(x,y,35*st.area,10*L,'earth',tg);
   if(s.lv>=5)for(const o of nearest(x,y,3,90*st.area,tg)){line([[x,y],[o.x,o.y]],EL.earth.c,.12);hit(o,12*L,'earth')}},7,'stone')},
  quake(s,L){shake(3,.45);sfx('rumble');for(const e of G.en)if(!e.dead&&!e.fly){anim('dust',e.x,e.y+4,{d:.4,delay:hash(e.id,1)*.15});hit(e,12*L,'earth');stun(e,s.lv>=5?1.2:.6)}G.fx.push({k:'quake',t:0,d:.7,seed:G.t*10|0})},
- cataclysm(s,L){shake(4,.55);sfx('rumble');for(const e of G.en)if(!e.dead){anim('dust',e.x,e.y+4,{d:.45,s:1.4,delay:hash(e.id,1)*.15});hit(e,15*L,'earth');stun(e,1.2)}G.fx.push({k:'quake',t:0,d:.9,seed:G.t*10|0,big:1})},
- spikes(s,L){const n=s.lv>=5?2:1;for(let i=0;i<n;i++){const t=i?targets()[rnd()*targets().length|0]:densest();if(!t)return;zone(t.a+G.dir*.05,'earth',45,4,9*L,{slow:.25})}},
- boulder(s,L){const n=s.lv>=5?2:1,t=fronts(1)[0];if(!t)return;for(let i=0;i<n;i++)G.movers.push({k:'bld',a:t.a+i*Math.PI,v:2.2,t:TAU/2.2,max:TAU/2.2,r:24,dmg:14*L,el:'earth',hit:{}});sfx('rumble')},
+ cataclysm(s,L){shake(4,.55);sfx('quakeBig');for(const e of G.en)if(!e.dead){anim('dust',e.x,e.y+4,{d:.45,s:1.4,delay:hash(e.id,1)*.15});hit(e,15*L,'earth');stun(e,1.2)}G.fx.push({k:'quake',t:0,d:.9,seed:G.t*10|0,big:1})},
+ spikes(s,L){const n=s.lv>=5?2:1;for(let i=0;i<n;i++){const t=i?targets()[rnd()*targets().length|0]:densest();if(!t)return;zone(t.a+G.dir*.05,'earth',45,4,9*L,{slow:.25})}sfx('spikes')},
+ boulder(s,L){const n=s.lv>=5?2:1,t=fronts(1)[0];if(!t)return;for(let i=0;i<n;i++)G.movers.push({k:'bld',a:t.a+i*Math.PI,v:2.2,t:TAU/2.2,max:TAU/2.2,r:24,dmg:14*L,el:'earth',hit:{}});sfx('roll')},
 };
 const L=s=>s.evo?3.2:1+.3*(s.lv-1);
 const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1));
@@ -816,7 +836,22 @@ function castSpell(s){
 
 // ---------- sound: synthesized hit effects, no audio files ----------
 let ac=null,master=null,noiseBuf=null;const sndLast={};
+// iPhone mutes Web Audio when the ring/silent switch is on. Asking for the "playback" audio session
+// (Safari 16.4+) and keeping a silent media loop running moves the page into the media channel, which the switch doesn't mute.
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let silentLoop=null;
+function iosPlayback(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!IOS)return;
+ if(!silentLoop){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  silentLoop=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));silentLoop.loop=true;silentLoop.setAttribute('playsinline','');silentLoop.volume=.01}
+ if(S.snd&&!hidden&&silentLoop.paused)silentLoop.play().catch(()=>{});
+ if((!S.snd||hidden)&&!silentLoop.paused)silentLoop.pause();
+}
 function audioInit(){
+ iosPlayback();
  if(ac){if(ac.state==='suspended'&&!hidden)ac.resume();return}
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
  ac=new A();master=ac.createGain();master.gain.value=.22;master.connect(ac.destination);
@@ -835,6 +870,16 @@ const SFX={
  earth(){tone('sine',120,40,.22,.8);noise('lowpass',700,90,.18,.7)},
  whoosh(){noise('bandpass',300,1800,.45,.5)},
  rumble(){noise('lowpass',240,60,.7,1);tone('sine',55,35,.6,.6)},
+ // wind and earth spells
+ gust(){noise('bandpass',500,2600,.2,.45);tone('sine',700,1200,.1,.08)},
+ slash(){noise('highpass',6000,2500,.06,.5);tone('sawtooth',2400,600,.07,.06);noise('highpass',5000,2200,.05,.35,.06)},
+ tail(){noise('bandpass',400,2000,.6,.35);[660,880,1100].forEach((f,i)=>tone('sine',f,f*1.02,.25,.07,.1+i*.08))},
+ tornado(){noise('bandpass',250,900,.9,.5);noise('bandpass',900,300,.7,.25,.2)},
+ throw(){noise('lowpass',900,300,.14,.35);tone('sine',260,140,.1,.15)},
+ crack(){tone('sine',110,38,.25,.9);noise('lowpass',1500,120,.22,.8);for(let i=0;i<3;i++)noise('bandpass',2600-i*500,1400,.03,.35,.03+i*.04)},
+ spikes(){for(let i=0;i<4;i++){noise('bandpass',900+i*250,500,.05,.45,i*.05);tone('square',180-i*15,90,.05,.05,i*.05)}},
+ roll(){noise('lowpass',300,120,.9,.6);tone('sine',70,50,.8,.4)},
+ quakeBig(){noise('lowpass',300,40,1.1,1);tone('sine',48,28,1,.8);for(let i=0;i<4;i++)noise('bandpass',1800,600,.05,.3,.15+i*.12)},
  // interface and game events
  click(){tone('square',1200,900,.03,.07)},
  levelup(){[523,659,784,1047].forEach((f,i)=>tone('square',f,f,.12,.11,i*.07))},
@@ -853,7 +898,7 @@ function sfx(k){
  if(!S.snd||hidden||!ac||ac.state!=='running')return;
  const now=ac.currentTime;if(now-(sndLast[k]||0)<.07)return;sndLast[k]=now;SFX[k]();
 }
-function setSnd(on){S.snd=on?1:0;save();const b=$('#bSnd');b.textContent=on?'소리':'음소거';b.classList.toggle('on',!!on)}
+function setSnd(on){S.snd=on?1:0;save();if(silentLoop)iosPlayback();const b=$('#bSnd');b.textContent=on?'소리':'음소거';b.classList.toggle('on',!!on)}
 addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('card'))sfx('click')});
 
@@ -1098,30 +1143,6 @@ function flames(pal,w,h,seed,n=6){
  }));
 }
 function crystal(w,h,pal=PALS.frost){return pix(w,h,(x,y)=>{const c=(w-1)/2,half=y<h*.45?c*(y+1)/(h*.45):c*(1-(y-h*.45)/(h*1.1)),d=x-c;if(Math.abs(d)>half)return;if(Math.abs(d)>half-1)return pal[1];return pal[d<-1?4:d<.5?5:3]})}
-// ----- wind and earth -----
-// crescent wind blade flying to the right, with streaks behind it
-function blade(){return Array.from({length:3},(_,f)=>pix(19,13,(x,y)=>{
- const a=Math.hypot(x-11,y-6),b=Math.hypot(x-8.2,y-6);
- if(a<=6&&b>5.1)return PALS.wind[a>5.2?2:b>6.4?5:4];
- if(x<9&&(y===3||y===9||y===6&&x<5)&&((x+f*2)%5)<3)return PALS.wind[y===6?4:3];
-}))}
-// spiral gust burst
-function swirl(pal,R,seed,n=6){const S=R*2+3,c=S>>1;return Array.from({length:n},(_,f)=>{const u=f/(n-1),al=1-u*.65,Rf=R*(.45+.55*u);
- return pix(S,S,(x,y)=>{const dx=x-c,dy=y-c,r=Math.hypot(dx,dy);if(r>Rf)return;const a=Math.atan2(dy,dx),v=Math.sin(a*2-r*.55+f*1.5+seed);
-  if(v>.55-u*.2)return hexA(pal[r<R*.25?5:v>.88?4:3],al);if(f<2&&r<2.5)return hexA(pal[5],al)})})}
-// three diagonal cuts
-function slashes(){return Array.from({length:5},(_,f)=>{const u=f/4;return pix(17,17,(x,y)=>{
- for(const o of[-4,0,4]){const d=x+y-16-o,al=y-x,len=8*Math.min(1,u*2.6+.2)-Math.abs(o)*.4,w=(1-u)*1.3+.35;
-  if(Math.abs(d)<=w&&Math.abs(al)<=len)return hexA(PALS.wind[Math.abs(d)<.6?5:Math.abs(d)<1.1?4:3],1-u*.6)}})})}
-// funnel of wind with rising bands and a little debris
-function twister(){return Array.from({length:6},(_,f)=>pix(15,24,(x,y)=>{
- const t=1-y/23,cx=7+Math.sin(t*5+f*1.05)*1.6*t,half=1.1+t*5.6,d=x-cx;
- if(Math.abs(d)>half){if(hash(x,y+f*3,71)<.035&&t>.25)return PALS.earth[3];return}
- if(Math.abs(d)>half-1)return PALS.wind[2];
- const band=((y*.9+d*.7-f*1.5)%3+3)%3;return PALS.wind[band<1?5:band<2?4:3];
-}))}
-function boulderImg(){return pix(19,19,(x,y)=>{const dx=x-9,dy=y-9,r=Math.hypot(dx,dy),e=8+(vnoise(x/3,y/3,57)-.5)*2.6;if(r>e)return;if(r>e-1.2)return'#2a160a';
- const v=vnoise(x/2.2,y/2.2,52);if(v>.72)return'#5a3416';if(hash(x,y,9)<.06)return'#e8c08a';return dx+dy<-5?'#e0b27a':dx+dy<3?'#b07a44':'#7a4e2a'})}
 function spear(){return Array.from({length:3},(_,f)=>pix(25,9,(x,y)=>{
  const dy=Math.abs(y-4);
  if(x>=10){const half=x<15?(x-9)*.7:(24-x)*.42;if(dy<=half)return PALS.frost[dy>half-.9?2:dy<1&&x>14?5:4];return}
@@ -1140,14 +1161,82 @@ const CURSE=GR(['...ooooo...','.oo.....oo.','o...www...o','o..wwkww..o','o...www
 const MARK=GR(['...r...','..rrr..','.rryrr.','rryyyrr','.rryrr.','..r.r..'],{r:'#e04820',y:'#ffce46'});
 const FLAKE=GR(['..w..','w.w.w','.www.','w.w.w','..w..'],{w:'#eafaff'});
 const SPIKE=crystal(9,15),SPIKE_S=crystal(5,9),ROCK=rock();
-const STAKE=crystal(7,13,PALS.earth),STAKE_S=crystal(5,8,PALS.earth),BOULDER=boulderImg();
 const STAR=GR(['.y.','yWy','.y.'],{y:'#ffe066',W:'#ffffff'});
-FXS.gust=blade();
-FXS.windHit=swirl(PALS.wind,10,2);
-FXS.slash=slashes();
-FXS.tornado=twister();
-FXS.rockHit=shards(PALS.earth,13,41);
-FXS.dust=burst(PALS.earth,8,47,7);
+// ----- wind and earth effects, drawn to match the fireball art: dark outline, five-step shading, trail baked into the frame -----
+// solid(x,y) pixels get an outline in ol; soft(x,y) pixels (dust, sparks) sit under them without one
+function sprO(w,h,solid,ol,soft){const g=new Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)g[y*w+x]=solid(x,y);
+ return pix(w,h,(x,y)=>{const v=g[y*w+x];if(v)return v;
+  if(ol)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<w&&Y<h&&g[Y*w+X])return ol}
+  return soft?soft(x,y):undefined})}
+PALS.ember=['#3a1408','#8a3a10','#d07020','#ffb040','#ffe080','#fffbe0'];
+const WP=PALS.wind,EP=PALS.earth;
+// gust: bright crescent at the head, three wavy streaks behind (27x15, head on the right like the fireball)
+FXS.gust=Array.from({length:4},(_,f)=>sprO(27,15,(x,y)=>{
+ const a=Math.hypot(x-17,(y-7)*.95),b=Math.hypot(x-13.4,y-7);
+ if(a<=7.6&&b>7.1&&x>12)return WP[a>6.7?5:b<8.2?3:4];
+ for(const[k,y0,len]of[[0,4,14],[1,7,18],[2,10,13]]){const u=(x-(17-len))/len,yy=y0+Math.sin(x*.45+f*1.6+k*2)*1.1*(1-u);
+  if(u>0&&x<16&&Math.abs(y-yy)<(u>.5?1:.55)&&((x+f*3+k*5)%10)<8)return WP[u<.35?2:u<.7?3:Math.abs(y-yy)<.5?5:4]}
+},WP[0],(x,y)=>x<15&&hash(x,y,f*7+3)<.025?WP[4]:undefined));
+// gust impact: three spiral arms spin outward and fray into wisps (41x41)
+FXS.windHit=Array.from({length:8},(_,f)=>{const u=f/7,R=5+u*15,S=41,c=20;return sprO(S,S,(x,y)=>{
+ const dx=x-c,dy=(y-c)*1.15,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+ if(f<2&&r<3.5-f)return WP[5];
+ if(r>R+1||r<R*.22)return;
+ const arm=Math.sin(a*3-r*.32+f*.9),w=.45-u*.12;
+ if(arm>w){if(f>=5&&hash(x,y,f)<(f-4)*.22)return;const core=arm>w+(1-w)*.55;return WP[f>=6?(core?3:2):core?5:r>R*.75?3:4]}
+},f<6?WP[0]:null,(x,y)=>f>=1&&f<=5&&hash(x,y,f+11)<.012?WP[5]:undefined)});
+// gale: three diagonal cuts that open fast and thin out (25x25)
+FXS.slash=Array.from({length:6},(_,f)=>{const u=f/5;return sprO(25,25,(x,y)=>{
+ const ax=(x-12-(y-12))/Math.SQRT2,sx=(x-12+(y-12))/Math.SQRT2;
+ for(const[o,L]of[[-5.5,8],[0,11],[5.5,8]]){const reach=-L+2*L*Math.min(1,u*2.6+.15);if(ax>reach)continue;
+  const w=1.9*(1-Math.max(0,u-.4)/.6)+.3,wl=w*Math.sqrt(Math.max(0,1-(ax/L)**2)),d=Math.abs(sx-o);
+  if(d<=wl)return WP[d<wl*.45?5:d<wl*.8?4:3]}
+},f<5?WP[0]:null,(x,y)=>f>=1&&f<=3&&hash(x,y,f+5)<.02?WP[5]:undefined)});
+// tornado: banded funnel with leaves circling and dust kicked up at the foot (21x32)
+// rings of wind bend down at the sides like a seen-from-the-side spiral; the inside stays see-through
+FXS.tornado=Array.from({length:6},(_,f)=>{const geo=(x,y)=>{const t=1-y/31,cx=10+Math.sin(t*4.5+f*1.05)*1.8*t,half=1.2+t*7.6,d=(x-cx)/half;return{t,d,half}};
+ return sprO(21,32,(x,y)=>{if(y>=30)return;const{t,d,half}=geo(x,y);if(Math.abs(d)>1)return;
+  const ring=((y+ (1-d*d)*2.6 - f*1.4 + d*1.2)%4.2+4.2)%4.2;
+  if(ring<1.3)return WP[ring<.55&&d<.5?5:d<-.3?4:3];
+  if(Math.abs(d)>.82)return WP[d<0?3:2];
+  for(let i=0;i<3;i++){const an=f*1.05+i*2.1,yy=6+i*8,xx=10+Math.cos(an)*(4+(1-yy/31)*7);if(Math.sin(an)>0&&Math.abs(x-xx)<1&&Math.abs(y-yy)<.6)return i===1?'#74bd3c':'#4a8a2a'}
+ },WP[0],(x,y)=>{const{d}=geo(x,y);if(y<30&&Math.abs(d)<=1)return hexA(WP[2],.45);
+  if(y>=26&&Math.abs(x-10)<4+(y-26)*1.5&&hash(x,y,f)<.45)return EP[hash(x,y,f+2)<.5?4:3]})});
+// tailwind: three wisps circling the mage (45x27)
+FXS.tail=Array.from({length:6},(_,f)=>sprO(45,27,(x,y)=>{
+ const dx=(x-22)/20,dy=(y-13)/10.5,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+ if(Math.abs(r-1)<.075){const ph=(((a/TAU+f/18)*3)%1+1)%1;if(ph<.5)return WP[ph<.14?5:ph<.32?4:3]}
+},WP[0],(x,y)=>hash(x,y,f+31)<.006?WP[5]:undefined));
+// ---- earth ----
+// one rock shape used by the thrown stone and the boulder: rotated by ang, lit from the top left
+function rockPx(dx,dy,R,ang,seed){const co=Math.cos(ang),si=Math.sin(ang),rx=dx*co-dy*si,ry=dx*si+dy*co,r=Math.hypot(dx,dy);
+ const e=R*(1+(vnoise(rx/(R*.38)+9,ry/(R*.38)+9,seed)-.5)*.42);if(r>e)return;
+ if(vnoise(rx/(R*.3)+3,ry/(R*.3)+3,seed+4)>.73)return EP[1];
+ const l=-(dx+dy*1.1)/e;return EP[l>.85?5:l>.25?4:l>-.35?3:2]}
+// thrown stone: tumbling rock at the head, dust streak and pebbles behind (27x15)
+FXS.stone=Array.from({length:4},(_,f)=>sprO(27,15,(x,y)=>rockPx(x-20,y-7,5.4,f*Math.PI/2,57),EP[0],(x,y)=>{
+ if(x<16&&x>0){const u=(16-x)/15,half=3.6*(1-u)+.5,yy=7+Math.sin(x*.6+f*1.7)*.7*u,no=vnoise(x/2+f*1.3,y/2,63);if(Math.abs(y-yy)<=half&&no>u*.75)return EP[u<.3&&no>.5?5:u<.55?4:3]}
+ if(x<15&&hash(x>>1,y,f+40)<.03)return EP[2]}));
+// rolling boulder: 8 natively drawn turns so it stays crisp (21x21)
+const BOULDERF=Array.from({length:8},(_,f)=>sprO(21,21,(x,y)=>rockPx(x-10,y-10,8.6,f*TAU/8,52),EP[0]));
+// rock spike for the spike field: lit left face, dark right face, bright ridge
+function rockSpike(w,h){return sprO(w,h,(x,y)=>{const c=(w-1)/2,t=y/(h-1),half=c*(t*.92+.08),d=x-c;if(Math.abs(d)>half+.3)return;
+ if(y===h-1)return EP[1];return Math.abs(d)<.6&&t<.9?EP[5]:d<0?EP[4]:t>.8?EP[1]:EP[2]},EP[0])}
+const STAKE=rockSpike(9,15),STAKE_S=rockSpike(6,10);
+// rock burst: ember flash and rays, outlined chunks flying out under gravity, dust cloud settling (S x S)
+function rockBurst(S,n,seed,ember){const c=S>>1,k=S/51;
+ const CH=Array.from({length:8},(_,i)=>({a:-Math.PI/2+(i/7-.5)*2.9+(hash(i,seed)-.5)*.4,v:(11+hash(i,seed,2)*9)*k,r:(2.2+hash(i,seed,3)*1.8)*Math.max(.75,k),sp:hash(i,seed,4)*3}));
+ return Array.from({length:n},(_,f)=>{const u=f/(n-1);return sprO(S,S,(x,y)=>{
+  for(const ch of CH){const px=c+Math.cos(ch.a)*ch.v*u,py=c+Math.sin(ch.a)*ch.v*u+u*u*16*k,dx=x-px,dy=y-py,ang=ch.sp+u*6,co=Math.cos(ang),si=Math.sin(ang);
+   const rx=dx*co-dy*si,ry=dx*si+dy*co,rr=ch.r*(f>=n-2?.7:1);if(f>0&&f<n-1&&Math.abs(rx)+Math.abs(ry)*.75<=rr)return EP[(-rx-ry)>rr*.3?5:(-rx-ry)>-rr*.2?4:2]}
+  if(ember&&f<=3){const dx=x-c,dy=y-c,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx),blob=(f===0?3:[0,9,10,7][f])*k*(.8+vnoise(Math.cos(a)*2+3,Math.sin(a)*2+3,seed+f)*.5);
+   if(r<blob)return PALS.ember[r<blob*.35?5:r<blob*.65?4:r<blob*.88?3:2];
+   for(let i=0;i<10;i++){const ta=i/10*TAU+hash(i,seed,5)*.4,L=(9+hash(i,seed,6)*12)*k*Math.min(1,(f+1)/2.2)*(f===3?.75:1),al=r*Math.cos(a-ta),sd=Math.abs(r*Math.sin(a-ta));
+    if(al>0&&al<L&&sd<1.6*(1-al/L)+.3)return PALS.ember[al<L*.35?5:al<L*.7?4:3]}}
+ },f<n-1?EP[0]:null,(x,y)=>{const dx=x-c,dy=(y-c-5*k)*1.5,r=Math.hypot(dx,dy),R=(4+f*3)*k*(ember?1:.9),no=vnoise(x/2.6,(y+f*2)/2.6,seed+9);
+  if(r<R&&no>.22+u*.5&&hash(x,y,f+seed)>u*.6)return EP[r<R*.4&&f<4?5:no>.6?4:3]})})}
+FXS.rockHit=rockBurst(51,8,41,true);
+FXS.dust=rockBurst(31,7,47,false);
 FXS.frost=shards(PALS.frost,15,3);
 FXS.frostS=shards(PALS.frost,8,8,6);
 FXS.zap=zap(PALS.bolt,11,2);
@@ -1263,17 +1352,17 @@ function draw(t){
   for(const m of G.movers){const x=BC+Math.cos(m.a)*BR,y=BC+Math.sin(m.a)*BR,fade=Math.min(1,m.t/.3,(m.max-m.t)/.2);bx.globalAlpha=fade;
    bx.fillStyle='rgba(0,0,0,.3)';bx.fillRect(Math.round(x-5),Math.round(y+3),10,2);
    if(m.k==='tor'){const F=FXS.tornado,sc=m.r/26;stamp(F[(t*12|0)%F.length],x,y-F[0].height*sc/2+4,sc)}
-   else stamp(BOULDER,x,y-6,1,-G.dir*(m.max-m.t)*m.v*BR/9);
+   else{const turn=-G.dir*(m.max-m.t)*m.v*BR/9,i=((Math.round(turn/(TAU/8))%8)+8)%8;stamp(BOULDERF[i],x,y-7)}
    bx.globalAlpha=1}}
  drawMage(t);
- if(G&&G.tailT>0){bx.fillStyle=EL.wind.c;for(let i=0;i<6;i++){const a=-t*6+i*TAU/6;for(let k=0;k<3;k++){bx.globalAlpha=.8-k*.25;P(BC+Math.cos(a+k*.12)*17,BC-6+Math.sin(a+k*.12)*9)}}bx.globalAlpha=1}
+ if(G&&G.tailT>0)stamp(FXS.tail[(t*12|0)%6],BC,BC-6,1,0,Math.min(1,G.tailT/.4));
  if(!G)return blit();
  if(G.oc){for(let i=0;i<3;i++){const a=t*5+i*TAU/3;stamp(FXS.zap[(t*20+i|0)%3],BC+Math.cos(a)*13,BC-6+Math.sin(a)*7,.55)}}
  for(const p of G.pr){const x=p.x/PS,y=p.y/PS,rot=Math.atan2(p.ty-p.y,p.tx-p.x),ux=Math.cos(rot),uy=Math.sin(rot),f=t*16|0;
   // the glowing head sits on the projectile position, the tail trails behind
   if(p.v==='spear')stamp(FXS.spear[f%3],x-ux*7,y-uy*7,1,rot);
-  else if(p.v==='gust')stamp(FXS.gust[f%3],x-ux*4,y-uy*4,1,rot);
-  else if(p.v==='stone')stamp(BOULDER,x,y,.6,t*12);
+  else if(p.v==='gust'||p.v==='tempest'){const sc=p.v==='tempest'?1.4:1;stamp(FXS.gust[f%4],x-ux*6*sc,y-uy*6*sc,sc,rot)}
+  else if(p.v==='stone')stamp(FXS.stone[(t*10|0)%4],x-ux*6,y-uy*6,1,rot);
   else{const F=p.v==='fireball'?FXS.fireball:FXS.soul,sc=p.v==='soul'?.75:1;stamp(F[f%4],x-ux*6*sc,y-uy*6*sc,sc,rot)}}
  for(const f of G.fx){const k=f.t/f.d;if(f.k==='txt'||f.t<0)continue;
   if(f.k==='spr'){const F=FXS[f.a],i=f.loop?(f.t*14|0)%F.length:Math.min(F.length-1,k*F.length|0);stamp(F[i],f.x/PS,f.y/PS,f.s);continue}
@@ -1288,7 +1377,8 @@ function draw(t){
   else if(f.k==='quake'){const n=f.big?40:30,reach=Math.min(1,k*3);
    for(let i=0;i<n;i++){const a=i/n*TAU+hash(i,f.seed)*.15,len=(5+hash(i,f.seed,2)*7)*reach;let px=BC+Math.cos(a)*(BR-len),py=BC+Math.sin(a)*(BR-len);
     const pts=[[px,py]];for(let j=1;j<=3;j++){const rr=BR-len+len*2*j/3,ja=a+(hash(i,j,f.seed)-.5)*.06;pts.push([BC+Math.cos(ja)*rr,BC+Math.sin(ja)*rr])}
-    bx.fillStyle='#2a160a';for(let j=1;j<pts.length;j++)seg(pts[j-1][0],pts[j-1][1],pts[j][0],pts[j][1])}
+    bx.fillStyle='#2a160a';for(let j=1;j<pts.length;j++){seg(pts[j-1][0]+1,pts[j-1][1],pts[j][0]+1,pts[j][1]);seg(pts[j-1][0],pts[j-1][1]+1,pts[j][0],pts[j][1]+1)}
+    bx.fillStyle=k<.35?'#ffe080':k<.6?'#ffb040':'#8a3a10';for(let j=1;j<pts.length;j++)seg(pts[j-1][0],pts[j-1][1],pts[j][0],pts[j][1])}
    if(f.big)for(let i=0;i<10;i++){const a=i/10*TAU+f.seed,r1=30,r2=30+(BR-40)*reach;bx.fillStyle='#5a3416';seg(BC+Math.cos(a)*r1,BC+Math.sin(a)*r1,BC+Math.cos(a+.08)*r2,BC+Math.sin(a+.08)*r2)}
    bx.globalAlpha*=.6;ring(BC,BC,BR-10+k*4,'#c08a4a');ring(BC,BC,BR+10-k*4,'#c08a4a')}
   else if(f.k==='meteor'){const x=f.x/PS+26*(1-k),y=f.y/PS-84*(1-k),rot=Math.atan2(84,-26);bx.globalAlpha=1;
@@ -1596,7 +1686,7 @@ const sheet=$('#sheet');let realTitle=document.title;
  $('#shT').innerHTML=h})();
 let hidden=false,wasPaused=false;
 function toggleSheet(){hidden=!hidden;sheet.classList.toggle('show',hidden);
- if(ac)hidden?ac.suspend():ac.resume();
+ if(ac)hidden?ac.suspend():ac.resume();if(silentLoop)iosPlayback();
  if(hidden){realTitle=document.title;document.title='상반기_실적_정리.xlsx';if(G&&!G.over){wasPaused=G.paused;G.paused=true}}
  else{document.title=realTitle;if(G&&!G.over){setPause(true)}}}
 $('#bHide').onclick=toggleSheet;
@@ -1609,7 +1699,7 @@ addEventListener('keydown',e=>{
  if(e.key===' '&&G&&!G.over){e.preventDefault();setPause(!G.paused)}
  if(['1','2','3'].includes(e.key))setSpd(+e.key);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)snapshot();if(document.hidden&&G&&!G.over&&!G.paused)setPause(true)});
+document.addEventListener('visibilitychange',()=>{if(silentLoop){if(document.hidden)silentLoop.pause();else iosPlayback()}if(document.hidden)snapshot();if(document.hidden&&G&&!G.over&&!G.paused)setPause(true)});
 
 // ---------- loop ----------
 let last=performance.now(),uiT=0;
