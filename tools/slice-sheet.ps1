@@ -47,6 +47,9 @@ for ($y = 0; $y -lt $sh; $y++) { for ($x = 0; $x -lt $sw; $x++) {
   $p = $small.GetPixel($x, $y); $b = ($p.R + $p.G + $p.B) / 3
   $col[$x] += $b / $sh; $row[$y] += $b / $sw } }
 $small.Dispose()
+# some sheets come back with white gutters: if the outer edge is brighter than the middle, flip the profiles so gutters read dark
+$edgeB = ($col[0] + $col[1] + $col[$sw - 1] + $col[$sw - 2]) / 4; $midB = ($col | Sort-Object)[[int]($sw / 2)]
+if ($edgeB -gt $midB) { for ($i = 0; $i -lt $sw; $i++) { $col[$i] = 255 - $col[$i] }; for ($i = 0; $i -lt $sh; $i++) { $row[$i] = 255 - $row[$i] }; 'light gutters' }
 
 function Find-Gutter([double[]]$prof, [double]$center) {
   $n = $prof.Length; $lo = [int]($n * ($center - .08)); $hi = [int]($n * ($center + .08))
