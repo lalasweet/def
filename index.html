@@ -201,6 +201,11 @@ button:active{box-shadow:inset 0 3px 0 var(--leath2)}
 .nm2{display:block;white-space:nowrap;font-size:11px;line-height:14px;letter-spacing:-.3px;color:var(--parch)}
 /* combos */
 #sets .on{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 6px 1px 3px}
+#sets .cm{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 7px 1px 3px;background:var(--leath2);border:2px solid var(--line);box-shadow:inset 0 -3px 0 var(--ec);color:var(--mut);cursor:help}
+#sets .cm.on{color:var(--gold)}
+#sets .cm.none{opacity:.45}
+#tip i{display:block;font-style:normal;color:var(--mut);margin-top:3px}
+#tip i.got{color:var(--gold)}
 .ci{width:22px;height:22px;image-rendering:pixelated;flex:none}
 #sets .on.sp,.card .set.sp{background:#ff2fb3;color:#22031a;border:2px solid #ffd0ee;box-shadow:0 0 0 2px var(--line),0 0 10px 2px #ff2fb3}
 .card .set{display:flex;align-items:center;gap:5px;text-align:left}
@@ -1130,8 +1135,11 @@ function renderSide(){
    h+=`<div class="cell"><div class="slot" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div><span class="nm2">${p.n}</span></div>`}
   $('#slPa').innerHTML=h;$('#tip').style.display='none';
  }
- const c=G.st.cnt;let h=`<span>${ELS.map(e=>elChip(e)+c[e]).join(' ')}</span>`;
- h+=G.st.act.map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on${isSpecial(k)?' sp':''}" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
+ const c=G.st.cnt;
+ // one box per element; hovering lists every tier and which ones are on
+ let h=ELS.map(e=>{const n=c[e],list=SETS[e].map((d,i)=>`<i class="${n>=i+2?'got':''}">${n>=i+2?'✔':'·'} ${i+2}개: ${d}</i>`).join('');
+  return`<span class="cm${n>=2?' on':n?'':' none'}" style="--ec:${EL[e].c}" data-tip="${tipOf(EL[e].n+' 콤보 ('+n+'개)',list)}">${cmbImg(e+0)}${EL[e].n} ${n}</span>`}).join('');
+ h+=G.st.act.filter(isSpecial).map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on sp" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
  if(G.souls)h+=`<span>영혼 ${G.souls} · 피해 +${Math.round((soulMul()-1)*100)}%</span>`;
  if(h!==setSig){setSig=h;$('#sets').innerHTML=h}
 }
