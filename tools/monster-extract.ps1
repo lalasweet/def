@@ -11,14 +11,14 @@ $dir = Join-Path (Split-Path $PSScriptRoot -Parent) 'art\monsters'
 $spec = @(
  'imp,113-120,1,15','plague,113-120,2,17','skeleton,113-120,3,16','orc,113-120,4,18',
  'gargoyle,113-120,5,16','werewolf,113-120,6,18','wraith,113-120,7,16','shaman,113-120,8,16',
- 'cultist,121-128,1,16','mummy,121-128,2,16','minotaur,121-128,3,28','dknight,121-128,4,18',
+ 'cultist,121-128,1,16','mummy,121-128,2,16','minotaur,121-128,3,42','dknight,121-128,4,18',
  'fishman,121-128,5,17','ogre,121-128,6,20','bknight,121-128,7,17','spider,121-128,8,13',
  'firedemon,129-136,1,17','crystal,129-136,2,19','frog,129-136,3,16','assassin,129-136,4,16',
  'mushroom,129-136,5,15','rat,129-136,6,15','harpy,129-136,7,16','stonegolem,129-136,8,19',
- 'vampire,137-144,1,17','medusa,137-144,2,28','anubis,137-144,3,28','lizard,137-144,4,17',
- 'frostgolem,137-144,5,19','satyr,137-144,6,17','centaur,137-144,7,18','manticore,137-144,8,26','shroom,129-136,5,9','spiderling,121-128,8,8',
+ 'vampire,137-144,1,17','medusa,137-144,2,42','anubis,137-144,3,42','lizard,137-144,4,17',
+ 'frostgolem,137-144,5,19','satyr,137-144,6,17','centaur,137-144,7,18','manticore,137-144,8,39','shroom,129-136,5,9','spiderling,121-128,8,8',
  # sheets named sheet2_* have 8 columns (pairs side by side); a 5th field 'ab' keeps frame B too (dragon wings)
- 'dragon,2_121-136,3,26,ab','drake,2_121-136,3,17'
+ 'dragon,2_121-136,3,39,ab','drake,2_121-136,3,17'
 )
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System; using System.Drawing; using System.Drawing.Imaging; using System.Collections.Generic; using System.Linq;

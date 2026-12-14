@@ -519,9 +519,10 @@ const PA={
  greed:{n:'탐욕의 주머니',lock:'c_rich',d:'판이 끝날 때 마력석 +8%',v:'보스를 잡을 때마다 마력 결정 1개'},
  catalyst:{n:'원소 촉매',lock:'c_mono',d:'켜진 콤보 하나마다 모든 피해 +2%',v:'서로 다른 속성 3개만 모아도 원소 공명'},
 };
-const SETS={fire:['모든 주문이 화상을 남김','화상 걸린 적이 죽으면 폭발','화상 중첩 한도 없음'],frost:['둔화된 적이 15% 확률로 빙결','빙결된 적이 받는 피해 +30%','빙결된 적이 죽으면 얼음 파편'],bolt:['치명타 확률 +15%','모든 연쇄 +2','12초마다 번개 주문 즉시 재시전'],dark:['디버프 지속시간 +50%','영혼 획득량 2배','체력 8% 이하 적 즉사, 그림자 손 기준 +10%'],
- wind:['모든 주문 쿨타임 -8%','모든 적 이동 속도 -10%','바람에 맞은 적 15% 확률로 멀리 날아감'],earth:['기절한 적이 받는 피해 +25%','트랙 최대 적 수 +15','기절 시간 2배'],
- nature:['모든 주문이 독을 1중첩 남김','독 걸린 적이 죽으면 주변 3명을 덩굴로 묶음','독 중첩 한도 2배'],light:['빛 주문이 언데드에게 주는 피해 1.5배 → 2배','치명타 피해 +30%','모든 주문이 보호막을 무시']};
+// tiers for 2/3/4/5 of one element; 5 needs 4 spells of it plus its seal at Lv.5 (single-element builds)
+const SETS={fire:['모든 주문이 화상을 남김','화상 걸린 적이 죽으면 폭발','화상 중첩 한도 없음','화염 피해 +30%, 화상 지속 피해 2배'],frost:['둔화된 적이 15% 확률로 빙결','빙결된 적이 받는 피해 +30%','빙결된 적이 죽으면 얼음 파편','냉기 피해 +30%, 빙결된 적이 죽으면 주변 3명도 1.5초 빙결'],bolt:['치명타 확률 +15%','모든 연쇄 +2','12초마다 번개 주문 즉시 재시전','번개 피해 +30%, 번개 치명타 피해 +60%'],dark:['디버프 지속시간 +50%','영혼 획득량 2배','체력 8% 이하 적 즉사, 그림자 손 기준 +10%','암흑 피해 +30%, 즉사 기준 8% → 15%'],
+ wind:['모든 주문 쿨타임 -8%','모든 적 이동 속도 -10%','바람에 맞은 적 15% 확률로 멀리 날아감','바람 피해 +30%, 바람 주문 쿨타임 -25%'],earth:['기절한 적이 받는 피해 +25%','트랙 최대 적 수 +15','기절 시간 2배','대지 피해 +30%, 기절한 적이 받는 피해 +25% → +60%'],
+ nature:['모든 주문이 독을 1중첩 남김','독 걸린 적이 죽으면 주변 3명을 덩굴로 묶음','독 중첩 한도 2배','자연 피해 +30%, 독 걸린 적이 죽으면 독 중첩이 주변 3명에게 그대로 옮겨감'],light:['빛 주문이 언데드에게 주는 피해 1.5배 → 2배','치명타 피해 +30%','모든 주문이 보호막을 무시','빛 피해 +30%, 빛 주문 치명타 확률 +25%']};
 const PAIRS=[['fire','frost','steam','증기 폭발','빙결된 적이 화염에 맞으면 큰 폭발'],['fire','bolt','plasma','플라즈마','번개가 화상 걸린 적을 맞히면 화상이 옮겨감'],['fire','dark','hellfire','지옥불','화상 걸린 적은 저주 효과도 받음'],['frost','bolt','supercond','초전도','둔화된 적에게 번개가 한 번 더 튕김'],['frost','dark','winter','영원한 겨울','빙결된 적은 체력 15% 이하에서 즉사'],['bolt','dark','storm','폭풍의 저주','낙뢰가 저주 걸린 적을 노리고, 번개 피해 +20%'],
  ['fire','wind','firestorm','화염 폭풍','바람에 맞은 적에게 화상 2중첩'],['fire','earth','magma','마그마','대지에 맞은 적에게 화상 2중첩'],['frost','wind','whiteout','눈폭풍','바람이 둔화된 적을 맞히면 1초 빙결'],['frost','earth','permafrost','영구동토','빙결된 적이 대지에 맞으면 피해 2배'],
  ['bolt','wind','tstorm','뇌우','바람에 맞은 적 옆으로 번개가 튐'],['bolt','earth','magnet','자기장','기절한 적에게 번개는 항상 치명타'],['dark','wind','specter','망령의 바람','바람에 맞은 적에게 3초 저주'],['dark','earth','grave','무덤','기절한 적은 체력 12% 이하에서 즉사'],['wind','earth','sandstorm','모래폭풍','모든 적 이동 속도 -12%'],
@@ -730,13 +731,14 @@ const EN={
 };
 const BOSS={10:{k:'minotaur',n:'미궁의 미노타우로스',hp:240,sp:40,r:28},20:{k:'medusa',n:'늪의 메두사',hp:450,sp:30,r:30},30:{k:'anubis',n:'사자의 심판관 아누비스',hp:800,sp:38,r:28},40:{k:'manticore',n:'원소 만티코어',hp:1000,sp:40,r:32},50:{k:'dragon',n:'종말의 드래곤',hp:1700,sp:36,r:38}};
 const DIF=[
- {n:'쉬움',hp:.7,lim:120,bt:120,el:.04,rw:.5,cnt:.9,d:'처음이라면 여기부터'},
- {n:'보통',hp:1,lim:100,bt:90,el:.08,rw:1,cnt:1,d:'기본 밸런스'},
- {n:'어려움',hp:1.6,lim:90,bt:90,el:.14,rw:1.8,cnt:1.1,aff:2,d:'정예 접두어 2개'},
- {n:'악몽',hp:2.5,lim:80,bt:75,el:.2,rw:3,cnt:1.2,aff:2,nm:1,d:'보스가 부하를 계속 소환'},
- {n:'지옥',hp:4,lim:70,bt:60,el:.24,rw:5,cnt:1.3,aff:2,nm:1,hell:1,d:'다시 뽑기 불가, 카드 2장'},
- {n:'깊은 악몽',hp:6,lim:65,bt:55,el:.3,rw:7.5,cnt:1.4,aff:3,nm:1,hell:1,sp:1.1,d:'정예 접두어 3개, 적이 10% 빨라요'},
- {n:'심연',hp:9,lim:60,bt:50,el:.36,rw:11,cnt:1.5,aff:3,nm:1,hell:1,sp:1.15,abyss:1,d:'쓰러진 적이 10% 확률로 그림자로 다시 일어나요'},
+ // eN: elites that join every 6th wave
+ {n:'쉬움',hp:.7,lim:120,bt:120,eN:1,late:.3,rw:.5,cnt:.9,d:'처음이라면 여기부터'},
+ {n:'보통',hp:1,lim:100,bt:90,eN:1,late:.7,rw:1,cnt:1,d:'기본 밸런스'},
+ {n:'어려움',hp:1.6,lim:90,bt:90,eN:2,rw:1.8,cnt:1.1,aff:2,d:'정예 2마리, 접두어 2개'},
+ {n:'악몽',hp:2.5,lim:80,bt:75,eN:2,rw:3,cnt:1.2,aff:2,nm:1,d:'보스가 부하를 계속 소환'},
+ {n:'지옥',hp:4,lim:70,bt:60,eN:3,rw:5,cnt:1.3,aff:2,nm:1,hell:1,d:'다시 뽑기 불가, 카드 2장, 정예 3마리'},
+ {n:'깊은 악몽',hp:6,lim:65,bt:55,eN:5,rw:7.5,cnt:1.4,aff:3,nm:1,hell:1,sp:1.1,d:'정예 5마리, 접두어 3개, 적이 10% 빨라요'},
+ {n:'심연',hp:9,lim:60,bt:50,eN:7,rw:11,cnt:1.5,aff:3,nm:1,hell:1,sp:1.15,abyss:1,d:'정예 7마리, 쓰러진 적이 10% 확률로 그림자로 다시 일어나요'},
 ];
 const META=[
  {k:'dmg',n:'기본 마력',d:'모든 피해 +5%',max:10,c:20,t:l=>`피해 +${5*l}%`},
@@ -752,8 +754,10 @@ const META=[
  {k:'start',n:'선행 학습',d:'판 시작 때 카드 선택 +1번',max:3,c:120,t:l=>`시작 카드 +${l}번`},
  {k:'awk',n:'각성 재련',d:'각성한 주문 피해 +5%',max:4,c:80,t:l=>`각성 피해 +${5*l}%`},
  {k:'relic',n:'유물 감정',d:'보스 유물 선택지 +1개',max:1,c:500,t:l=>`유물 선택지 +${l}`},
+ {k:'pslot',n:'확장 수련',d:'패시브 칸 +1 (3칸 → 4칸)',max:1,c:600,t:l=>`패시브 칸 ${3+l}칸`},
 ];
-const cost=m=>Math.round(m.c*1.6**(S.up[m.k]||0));
+// training got pricier (2026-12-15): base x1.5, and each level x1.75
+const cost=m=>Math.round(m.c*1.5*1.75**(S.up[m.k]||0));
 // training icons: 12x12 dots, outlined by bakeGrid; the cards icon is built from rectangles
 const MICO={
  dmg:{p:{1:'#4a2a8a',2:'#8a5cff',3:'#c8b0ff',4:'#ffffff'},g:['.....11.....','...112211...','..12233221..','.1223443221.','.1234444321.','123444444321','123444444321','.1234444321.','.1223443221.','..12233221..','...112211...','.....11.....']},
@@ -768,6 +772,7 @@ const MICO={
  gold:{p:{1:'#2b2538',2:'#4b4560',3:'#ffd166',4:'#fff6c8',5:'#8a5cff',6:'#6b6478'},g:['....5...4...','..4...5.....','..33434333..','.1333333331.','122222222221','126222222221','.2622222222.','.2222222222.','..22222222..','...222222...','..1......1..','.11......11.']},
  start:{p:{1:'#8a5a2b',2:'#f4e6c4',3:'#b48a5a',4:'#e0344a'},g:['.1111111111.','122222222221','.1111111111.','..22222222..','..23333332..','..22222222..','..23333222..','..22222222..','..22224422..','.1111441111.','122222222221','.1111111111.']},
  awk:{p:{1:'#b08a10',2:'#ffd166',3:'#fff6c8'},g:['.....22.....','.....22.....','....2332....','122223322221','.1223333221.','..12333321..','...123321...','..12322321..','..12211221..','.1221..1221.','.11......11.']},
+ pslot:{p:{1:'#8a5a2b',2:'#c8b0ff',3:'#4a2a8a',4:'#ffd166'},g:['111111111111','122222222221','123333333321','123333443321','123333443321','123344444421','123344444421','123333443321','123333443321','123333333321','122222222221','111111111111']},
  relic:{p:{1:'#8a5a2b',2:'#ffd166',3:'#bfefff',4:'#ffffff',5:'#e0344a'},g:['..2222......','.243332.....','24335332....','23555532....','23355332....','23335332....','.233332.....','..22221.....','......111...','.......111..','........111.','.........11.']},
 };
 const micoCache={};
@@ -803,19 +808,19 @@ const COLORS={
 const CH=[
  {k:'c_w20',n:'첫 발걸음',d:'웨이브 20 도달',rw:['color','forest'],ok:R=>R.w>=20},
  {k:'c_boss3',n:'보스 사냥꾼',d:'한 판에서 보스 3마리 처치',rw:['pas','hunter'],ok:R=>R.boss>=3},
- {k:'c_clear',n:'50웨이브 돌파',d:'아무 난이도나 클리어',rw:['slot','sp'],ok:R=>R.win},
+ {k:'c_clear',n:'50웨이브 돌파',d:'아무 난이도나 클리어',rw:['gold',150],ok:R=>R.win},
  {k:'c_mono',n:'순수한 원소',d:'주문 4개 이상을 모두 같은 속성으로 채우고 웨이브 30 도달',rw:['pas','catalyst'],ok:R=>R.w>=30&&R.sp.length>=4&&R.els.length===1},
- {k:'c_awk3',n:'완전 각성',d:'한 판에서 각성 3번',rw:['slot','pa'],ok:R=>R.awk>=3},
- {k:'c_pas5',n:'수련의 끝',d:'한 판에서 패시브 3개를 Lv.5까지 올리기',rw:['slot','pa'],ok:R=>R.pas5>=3},
+ {k:'c_awk3',n:'완전 각성',d:'한 판에서 각성 3번',rw:['gold',120],ok:R=>R.awk>=3},
+ {k:'c_pas5',n:'수련의 끝',d:'한 판에서 패시브 3개를 Lv.5까지 올리기',rw:['gold',120],ok:R=>R.pas5>=3},
  {k:'c_rich',n:'마력석 부자',d:'마력석을 모두 합쳐 1500개 벌기',rw:['pas','greed'],ok:()=>S.tot.gold>=1500},
- {k:'c_hard',n:'역경 극복',d:'어려움 이상 난이도 클리어',rw:['slot','se'],ok:R=>R.win&&R.di>=2},
+ {k:'c_hard',n:'역경 극복',d:'어려움 이상 난이도 클리어',rw:['gold',300],ok:R=>R.win&&R.di>=2},
  {k:'c_kill',n:'학살자',d:'적을 모두 합쳐 5000마리 처치',rw:['color','crimson'],ok:()=>S.tot.kills>=5000},
  {k:'c_six',n:'여섯 갈래',d:'서로 다른 속성 주문 6개로 웨이브 25 도달',rw:['color','gold'],ok:R=>R.w>=25&&R.els.length>=6},
- {k:'c_relic',n:'수집가',d:'한 판에서 유물 4개 모으기',rw:['color','frost'],ok:R=>R.relics>=4},
+ {k:'c_relic',n:'수집가',d:'한 판에서 유물 2개 모으기',rw:['color','frost'],ok:R=>R.relics>=2},
  {k:'c_hell',n:'지옥 생환',d:'지옥 난이도 클리어',rw:['color','obsidian'],ok:R=>R.win&&R.di>=4},
  {k:'c_abyss',n:'심연 정복',d:'심연 난이도 클리어',rw:['color','abyss'],ok:R=>R.win&&R.di>=6},
 ];
-const rwText=r=>r[0]==='color'?'마법사 색상 「'+COLORS[r[1]].n+'」':r[0]==='pas'?'새 패시브 「'+PA[r[1]].n+'」':{sp:'주문 칸 +1',pa:'패시브 칸 +1',se:'인장 칸 +1'}[r[1]];
+const rwText=r=>r[0]==='color'?'마법사 색상 「'+COLORS[r[1]].n+'」':r[0]==='pas'?'새 패시브 「'+PA[r[1]].n+'」':'마력석 +'+r[1];
 // titles: the condition stays hidden until earned; each pays mana stones once
 const TT=[
  {k:'t_first',n:'견습 마법사',d:'첫 판을 마침',g:20,ok:R=>true},
@@ -850,9 +855,9 @@ const UKEY='ringmage.users';
 let PF={cur:'',users:{}};
 try{const p=JSON.parse(localStorage.getItem(UKEY));if(p&&p.users)PF=p}catch(e){}
 if(PF.cur&&PF.users[PF.cur])S=normS(PF.users[PF.cur].S);else PF.cur='';
-// extra slots and locked passives come from challenges
-// passive slots start at 3; two challenges open the 4th and 5th
-const CAP=()=>({sp:6+(S.unl.c_clear?1:0),pa:3+(S.unl.c_awk3?1:0)+(S.unl.c_pas5?1:0),se:2+(S.unl.c_hard?1:0)});
+// locked passives come from challenges
+// slots (2026-12-15): spells 6 and seals 2, fixed; passives 3, the training 'pslot' opens a 4th
+const CAP=()=>({sp:6,pa:3+(S.up.pslot||0),se:2});
 const pasOK=id=>!PA[id].lock||!!S.unl[PA[id].lock];
 const colorOK=k=>k==='base'||CH.some(c=>c.rw[0]==='color'&&c.rw[1]===k&&S.unl[c.k]);
 const me=()=>PF.cur?PF.users[PF.cur]:null;
@@ -863,9 +868,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(me(
 const rnd=Math.random;
 const angDiff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// late: extra monster HP per wave past 30 (x DIF[].late, easier modes get less); xq: the squared term that makes each level cost more (2026-12-15, tuned by sim)
+const BAL={late:.04,xq:.01};
 const mult=w=>1+.16*w+.007*w*w;
-const need=l=>4+3*l;
-const hpm=()=>mult(G.wave)*(1+(G.D.hp-1)*Math.min(1,G.wave/15));
+const need=l=>Math.round(4+3*l+BAL.xq*l*l);
+const hpm=()=>mult(G.wave)*(1+(G.D.hp-1)*Math.min(1,G.wave/15))*(1+Math.max(0,G.wave-30)*BAL.late*(G.D.late??1));
 let G=null,uid=0;
 const has=id=>G.spells.some(s=>s.id===id);
 const spl=id=>G.spells.find(s=>s.id===id);
@@ -881,7 +888,7 @@ const ptA=(a,r=R)=>[C+Math.cos(a)*r,C+Math.sin(a)*r];
 function counts(spells,pas){const c={};for(const e of ELS)c[e]=0;for(const s of spells)c[SP[s.id].el]++;for(const e of ELS)if((pas['seal'+e]||0)>=5)c[e]++;return c}
 // resonance needs 4 different elements, 3 with the element catalyst at Lv.5
 const resN=()=>G&&(G.pas.catalyst||0)>=5?3:4;
-function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<3;i++)if(c[e]>=i+2)out.push(e+i);for(const p of PAIRS)if(c[p[0]]>=2&&c[p[1]]>=2)out.push(p[2]);if(ELS.filter(e=>c[e]>=1).length>=resN())out.push('reson');return out}
+function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=i+2)out.push(e+i);for(const p of PAIRS)if(c[p[0]]>=2&&c[p[1]]>=2)out.push(p[2]);if(ELS.filter(e=>c[e]>=1).length>=resN())out.push('reson');return out}
 function setName(k){if(k==='reson')return'원소 공명: 서로 다른 속성 '+resN()+'개 이상, 모든 주문 쿨타임 -20%';const p=PAIRS.find(p=>p[2]===k);if(p)return p[3]+': '+p[4];const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+(i+2)+'콤보: '+SETS[e][i]}
 function compute(){
  const p=G.pas,u=S.up,c=counts(G.spells,p),act=activeSets(c);
@@ -901,7 +908,7 @@ function compute(){
  st.xp=1+.1*(p.tome||0)+.05*(u.xp||0);
  st.lim=Math.max(20,G.D.lim+10*(p.barrier||0)+5*(u.lim||0)+(c.earth>=3?15:0)+(rl.r_wall?15:0)-(rl.r_tome?10:0)-G.limPen);
  st.cards=G.D.hell?2:3+((p.luck||0)>=5?1:0)+(u.card||0);
- st.elD={};for(const e of ELS)st.elD[e]=1+.12*(p['seal'+e]||0);
+ st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=5?1.3:1);
  st.burnCap=c.fire>=4?999:5+((p.duration||0)>=5?3:0);
  G.st=st;
 }
@@ -926,6 +933,7 @@ function nextWave(){
   const n=Math.round((6+w*.9)*G.D.cnt);
   G.spawnQ=Array.from({length:n},()=>pickType(w));G.spawnI=10/n;G.spawnT=0;
  }
+ G.eliteLeft=w%6===0?G.D.eN:0;
  if((G.pas.haste||0)>=5)for(const s of G.spells)s.t=0;
  // awkW remembers the last awakening wave handed out, so resuming a saved wave doesn't give it twice
  if(AWK_WAVES.includes(w)&&w>(G.awkW||0)){G.awkW=w;G.awkP=(G.awkP||0)+1}
@@ -947,7 +955,8 @@ function spawn(type){
  // packs (rats) come in as a little group, one step apart
  for(let i=1;i<(EN[type].pack||1);i++){mk(type,-Math.PI/2-G.dir*(.02+.03*i),hpm())}
  const e=mk(type,-Math.PI/2-G.dir*.05*rnd(),hpm());
- if(G.wave>=20&&rnd()<G.D.el){
+ // every 6th wave carries a fixed number of elites (by difficulty), spread over the wave's queue
+ if(G.eliteLeft>0&&rnd()<G.eliteLeft/(G.spawnQ.length+1)){G.eliteLeft--;
   e.elite=1;e.hp*=4;e.max*=4;e.xp*=5;e.r*=1.35;
   const pool=shuffle(['swift','shield','split','absorb','command']);e.aff=pool.slice(0,G.D.aff||1);
   if(e.aff.includes('swift'))e.sp*=1.8;
@@ -977,7 +986,7 @@ function hit(e,a,el,o={}){
  if(st.cnt.frost>=3&&e.frzT>0)m*=1.3;
  if(e.vuln>0)m*=1.2;
  if(el==='bolt'&&cursed&&st.pair.storm)m*=1.2;
- if(e.stnT>0&&st.cnt.earth>=2)m*=1.25;
+ if(e.stnT>0&&st.cnt.earth>=2)m*=st.cnt.earth>=5?1.6:1.25;
  if(el==='earth'&&e.frzT>0&&st.pair.permafrost)m*=2;
  if(o.proj&&!e.boss&&EN[e.type].proj)m*=.5;
  if(e.boss&&(G.pas.power||0)>=5)m*=1.2;
@@ -989,8 +998,8 @@ function hit(e,a,el,o={}){
  if(e.boss)m*=st.bossD;
  if((e.boss||e.elite)&&G.pas.hunter)m*=1+.1*G.pas.hunter;
  let crit=false;
- const cc=st.crit+(st.pair.radiant&&(el==='light'||el==='bolt')?.15:0);
- if(!o.dot&&!o.raw&&(rnd()<cc||(el==='bolt'&&e.stnT>0&&st.pair.magnet))){m*=st.critD;crit=true}
+ const cc=st.crit+(st.pair.radiant&&(el==='light'||el==='bolt')?.15:0)+(el==='light'&&st.cnt.light>=5?.25:0);
+ if(!o.dot&&!o.raw&&(rnd()<cc||(el==='bolt'&&e.stnT>0&&st.pair.magnet))){m*=st.critD+(el==='bolt'&&st.cnt.bolt>=5?.6:0);crit=true}
  let d=a*m;
  if(e.sh>0&&!o.pierce&&st.cnt.light<4){const s=Math.min(e.sh,d);e.sh-=s;d-=s}
  if(e.heads){
@@ -1028,7 +1037,7 @@ function hit(e,a,el,o={}){
  }
  if(e.hp<=0)return kill(e,o.depth||0);
  if(!e.boss&&!EN[e.type].heavy){
-  const thr=(st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
+  const thr=(st.cnt.dark>=5?.15:st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
   if(e.hp/e.max<thr)kill(e,o.depth||0);
  }
 }
@@ -1050,7 +1059,8 @@ function kill(e,depth){
  if(has('harvest')||has('lich')){const h=spl('harvest');G.souls+=((h&&h.lv>=5)||has('lich')?2:1)*(st.cnt.dark>=3?2:1)*(has('lich')?2:1)*(h&&h.aw==='b'?2:1)}
  if(depth<3){
   if(st.cnt.fire>=3&&e.burn>0){aoe(e.x,e.y,55,e.max*.25,'fire',e,{np:1,raw:1,depth:depth+1});boom(e.x,e.y,55,EL.fire.c)}
-  if(st.cnt.frost>=4&&e.frzT>0)for(const t of nearest(e.x,e.y,3,100,e)){line([[e.x,e.y],[t.x,t.y]],'#bfefff');hit(t,e.max*.3,'frost',{np:1,raw:1,depth:depth+1})}
+  if(st.cnt.frost>=4&&e.frzT>0)for(const t of nearest(e.x,e.y,3,100,e)){line([[e.x,e.y],[t.x,t.y]],'#bfefff');hit(t,e.max*.3,'frost',{np:1,raw:1,depth:depth+1});if(st.cnt.frost>=5)freeze(t,1.5)}
+  if(st.cnt.nature>=5&&e.vn>0)for(const t of nearest(e.x,e.y,3,110,e)){line([[e.x,e.y],[t.x,t.y]],EL.nature.c,.22,VINE4);addVenom(t,e.vn)}
   if(e.plT>0)for(const t of nearest(e.x,e.y,3,e.plR,e)){t.plT=Math.max(t.plT,e.plT+1);t.plD=Math.max(t.plD,e.plD);t.plR=e.plR}
   const b=spl('brand');if(e.brT>0&&b&&b.lv>=5)for(const t of nearest(e.x,e.y,2,120,e))t.brT=4*st.dd;
   if(st.cnt.nature>=3&&e.vn>0)for(const t of nearest(e.x,e.y,3,80,e)){rootE(t,.6);addVenom(t,1)}
@@ -1075,7 +1085,8 @@ function kill(e,depth){
   G.boss=null;G.bossKills++;G.bossT=0;
   if((G.pas.tome||0)>=5)G.pending++;
   if((G.pas.greed||0)>=5){G.gem++;compute()}
-  if(G.wave<50)G.relicP++;
+  // relics only at waves 20 and 40 (2026-12-15)
+  if(G.wave<50&&G.wave%20===0)G.relicP++;
   txt(C,C-110,e.name+' 처치!','#ffd166',30);
   if(G.wave>=50){G.dl.push({t:1.2,f:()=>end(true)})}else G.nextT=2;
  }
@@ -1171,7 +1182,7 @@ const CAST={
  sanct(s){G.sanctT=(awA(s)?8:4)*G.st.dur;G.sanctF=(s.lv>=5?.4:.25)*(awB(s)?2:1);txt(C,C-70,'성역!',EL.light.c,16);sfx('halo')},
 };
 const L=s=>s.evo?3.2:(1+.3*(s.lv-1))*(s.aw?1.15+.05*(S.up.awk||0):1);
-const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1))*(s.id==='overcharge'&&s.aw==='a'?.6:1)*(SP[s.id].el==='wind'&&G.st.pair.aurora?.85:1);
+const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1))*(s.id==='overcharge'&&s.aw==='a'?.6:1)*(SP[s.id].el==='wind'&&G.st.pair.aurora?.85:1)*(SP[s.id].el==='wind'&&G.st.cnt.wind>=5?.75:1);
 function castSpell(s){
  if(!targets().length)return false;
  const rep=s.id!=='overcharge'?1+G.oc:1;if(s.id!=='overcharge')G.oc=0;
@@ -1335,7 +1346,7 @@ function step(dt){
  for(const e of G.en){
   if(e.dead)continue;
   if(e.fl>0)e.fl-=dt;
-  if(e.burnT>0){e.burnT-=dt;hit(e,e.burn*bd*dt,'fire',{dot:1});if(e.burnT<=0)e.burn=0}
+  if(e.burnT>0){e.burnT-=dt;hit(e,e.burn*bd*(st.cnt.fire>=5?2:1)*dt,'fire',{dot:1});if(e.burnT<=0)e.burn=0}
   if(e.dead)continue;
   if(e.plT>0){e.plT-=dt;hit(e,e.plD*dt,'dark',{dot:1})}
   if(e.dead)continue;
@@ -1503,7 +1514,7 @@ const SPR={};let MAGE_G=null;
  shaman:{p:'995342,18120d,d3c0a7,8c9156,3f4029,5b302a,733d34,2d1915,daa257,b9623b,37271c,d1ee6c,211811,5d5c3a,e5bc43,1b1510',a:['...abcda...a','.aaecdfc...b','..gchgijkahll','..dmfnddebged','..nnfoodmbbab','..bbfdddbbbf','..akkkdbbmbb','.agfkhbmpmd','.ggggfbhfed','.fdhkkhbkbb','.dbfkgabbbb','.bfffgfbbb','..dmbbedbb','...b..bb','']},
  cultist:{p:'412f48,39293c,61455f,2f1d34,4f3c57,221423,6d4d79,9b40c5,c866e4,7f5d66,aa56ca,271f27,a26eb3,1c1b1c',a:['.....aa','....baaab...c','....daefc...gh','....deiffb.eiic','....dffffd..j','....fffffb..a','...ggbdfa','..ahhddffd..b','.ekiihclflam','.adkihdlflfb','.afmkdfffffe','..eflelfdffe','...deflfdne','..lbeflbfff','..dfflffbf','']},
  mummy:{p:'706051,b0a085,83715d,2e231d,c4b596,46352b,e8ba5a,e7ba56,5d4d42,352b22,998871,1c1812,151410,231e16',a:['....abcd','....cbedd','....fgdh','....ibee','...ijak','...bffiajb','...cekdlcia','.icjabalimm','.clafdn.a','..licbf','.inimnib','imifmmmc','..am..la','..k....m','']},
- minotaur:{p:'cabba2,201a17,29211d,46322d,9a7764,382823,876859,624a41,75584d,d49048,543e38,2f1e19,c16451,bc6d53',a:['........a.......aa','.......a..........a','.......ab..cdd...aa','.......eaafdddffaeg','.......beedhiiihbbb','.......bbffjiiihbb','......fhibkjlkdfbb','....ddkfblhhkggeb','...ihhhdfbffibgb','...khiihklbbdmmnn','..dkhkdhhklbbfil.......a','..khihbfihkflbbbb......hhi','.hkkbbbllhkfdfbbb....ahhiih','.dklbbblddkdfbbll....khihkk','.ddlbbbldkdflbbffb...kkffd','.fdbbbbllfblbbbbflbbkhdflb','.fiibbbblbibfbbbblhlkfbhb','.iihbblfbdldlklbbbbhlbbb','.dihbbfkldddbhibbffbb','.bbbbbhibdhbbfhhbbbb','...bbfdhbbhbbllbb','....blbbb.bbblbb','....dfb.....bfkb','....db.......ffb','....dbf......bcb','....b','']},
+ minotaur:{p:'cbbca4,896a5a,1e1a17,72574c,3a2722,46322d,9e7d6a,2c1c17,533d37,614941,2e221e,cf9052,d68d41,c56c54,bc6951',a:['...........aa............aa','..........abc............aaa','.........cacc.....c.......aac','.........caadc...efffe...dagc','.........cgaaaabefffffhaaagbc','.........cdggggiidddffdebggcc','..........cccgcefjdddddfkcccc','..........cccefeeedddddjeccc','..........ijdhhflmlhjifhckc','.........eiddccilmhhiifcchc','.......fffihcckjjjiibdbbec','.....djjdjiffcceefjjcbbgc','.....djiddiffcckeeddcbbcc','.....ijdddjjifkcccffnneooc','....cijjjdjjjfkcccefooeeg.........c','...iijiiffijdjikhccceedc..........cac','...iidjjecejddjifkhhhcccc..........gjjcc','..eiidddcchedddiifkkcccchc........cdddbgc','..jjifeccckhhiiifeffehchkc.....ggdjjdbjjj','..jjiccccckkhffeeefehcchkc.....iijjdddiif','..fiihccccheiiijifekcchkeic....iijjgjiff','..fffccccchhefiefehccccefkhc..fijiikeedd','..eefcccccehceechecccccffehcccijjffkeedd','.cejdcccccchehcdkhefcccchhejhhifehcjjcc','.ceddddcccchhhcdhceeccccchhjhhffeccjcc','..dddhdcchfecffckfkhiehcccccdjhccccd.c','.ciddfccheifhefeefhejddcceeeccccccc','.cffdicceejihfffffckjjdcceefccc....c','.cccccccfiddcffjicccfijccccccc','..ccccccfidjchfjjccceejccccccc','.....cchefjccccjicchhhcccc','......ckkcccccccccchkcccc','......ceccccc..cccchkccc','......fikhc.....cc.cffjc','......fikk..........eejc','......fcee.........ckecf','......ccc..........ccccc','......cc','......c','']},
  dknight:{p:'908073,41393a,1c1612,685c56,362c2a,554947,211d1b,292220,85aeaf,3a6065,b9efee,2e4448',a:['......a.b.ca','......deffd','......gbcdc','.....bgeccc','...hdaccdccb','...bbbdgccge','....cccbddhc','...gcchbcfcg','...bfcgchccged','..egecggccccgijhh','.e.bbchcecgcfjjklhh','he....ccechcd.jiiklh','.....hcccce....hkiklh','.....ec..ch......hkkh','.....c....c.......hh','']},
  fishman:{p:'232829,678076,8d9981,1f2121,334145,455557,546a63,221a16,eccf72,e0c66d,dbbd61,2a3438,836f65,362a28',a:['........abc','........deef','.......fafgfb','......hbeeigj','.....ehdefkgf','......gldebhh','.....ggflddd','...efhdlcbfh','...fhhdfgmhda','...ghhllmfhhde','..hbhdeefaenheh.fm','.hfdadbd.dlh.hnffh','..hadal...a....fhhc','...hla....aa....hmh','....lgh..hhf','']},
  ogre:{p:'604c44,6f594e,372521,4a3530,584036,7c6556,877364,917c6c,201613,9f8876,1a130f,2a1b17',a:['.abb.c','.adeabb','.cdaebaddfgh','.iccddciafhjb','.kikiidebhgdgc','...klaacafhhbikegf','...aggbcabllikhlei','...fggfgcaffaacdccf','...bfeggfadbbeeeakk','..fga.efgfbbcceak','..ba..ddfggaikkk','..ae..dfggggi','..fgf.ccffbcd','..ffbacdccced','..kkkaflddddeg','...keeckklkda','....ddc...keed','....kk.....kkk','']},
@@ -1518,16 +1529,16 @@ const SPR={};let MAGE_G=null;
  harpy:{p:'665556,4c4148,352d32,57494e,40373f,201714,231e1e,2b2427,3e261c,c18852,daa768,85706b,746261,c98c57,9e816d,cb9458',a:['..........a','.........bc','....aaa..deed..a','...dfgd..cbaa.ega','..dghfc.fcefeecff','.bhcbgfebhdijkfhgb','.beeechgbehgfkghhc','.hbdhehghlmegghccg','.bdd..ffcelm..fccc','.aa....gceb....fhc','.a...cgceggc.....a','.e..hhgge.fh.....b','.....ff....fmn','......fo.....fd','.......mp','']},
  stonegolem:{p:'5a4c4a,6b5d57,807a71,4d3b38,6a4437,3d2e2e,89624e,17100d,c34e1d,1b1413,d48337,e4a143,e0984c,231817,2c1f1f,a09687',a:['.......abcb','.......debc','...fg.hfigee','...bfcjdklmmg','..dbcajnfcbobc','.dbbdbnff.a.ee..aba','.hjbgjodbcpdj...ffbp','..dohndbbbpho....ecde','.fjnjodeeoojne..fobd','.eaajojodfjnfapghodcp','.hachjffhnefjdah..dff','..focfneeejhhhh...df','..fbcjf..ofhh','.fo..af...ne','...fff....fd','...ooa....ddc','...hhhh...fac','']},
  vampire:{p:'2f2225,483b43,dcddd7,98949c,655f63,261c1d,8c3e49,1d1c1b,422b33,5e2d38,33292e',a:['........ab','......acccd','.....cefcca','....ghecfchi','.....jfccca','......hfcfh','.....ahhhh','....hhffd','..afjafifa.jcc','..aacchjjafhbeb','..fafdhahhfhhe','.aaaffffahaah','.kahffhhahha','.hh.hhhh.hhh','','','']},
- medusa:{p:'5c7551,28372c,4e5d48,7b8f5d,394b3d,8e6e54,22221b,191916,131412,bc5f3d,d5c19a,362721,d9ae6d,b96d3f,c67e52,ab9e71',a:['...........aa.b.cddd','......da...da.b.ebdfc','......da..gbbdgdbhijc','......ciedaabeagcii','.......aebccagcgcbbi','......iigabbekkkbggca','.....aaiabbehhklggcija','....fficegbemfknebhiic','......ihhgbhkkkobehii','......iiiehhkkkkgggh','......cfehhhekklig.f','......biiifffclfi......f','.......iipkkpkpkfi...de','.......ifkggeakaaihhaif','........khiheclbbpeehif','.e......fkihefkbgfpeiif','.ec......kkglfkkhhcpihc','..ec.....ikklkkkghiepe','..eb.....iiicdkkpiiipe','.ee...ecbghicpddpiheiic','.cc..becaebgecpppbbii.bk','.ccebebccaeecapddbii','.icceehieccccapppii','.iiieiiiheeccapphi','..iiiiiiibbecaaai','...iii..iiiiiiiii','.........iiiiiii','']},
- anubis:{p:'3d3636,342b29,1b1a18,5e504f,292524,d7aa58,a48464,686c71,494347,d0d1cb,201f1d,e1b859,bb8641,241913,ca984c,291f1b',a:['.......a','.......a','.......bc','......decccc','......debffg','.....hcbabaia.........jj','....eiikellea.........j','....mhfcellbbi.......dj','....ailcbbbbea.......djc','...faiickeeeke.......hjc','..lfmnfdncckcc.......gjj','..cccgeadaagb.......hj','..ooecmcfoma......bdjk','.eeeccecee.k....iigjcc','.ffacckebb..pd.ofi','.ooccnnfob.cpdcofl','.mmccagfooaccaceff','.bbbcdobehnnccec','.bccbdogigcmcdcc','.ccnmmcgdnnncccc','..cccccoomkecc','...ccc.oonbmc','...ae.....bac','..aaa......ba','','','...c','']},
+ medusa:{p:'26362c,39483a,698355,465d47,62664d,22221b,1a1a14,b95b37,957b60,141412,d5c29b,3a271f,d5ab6c,c58557,b96f41,a29e6e',a:['.....................a..aabbb','...............cccc.aaa.ddccc','.........cee...fgbbcaafcaafchee','........cieej.ffgabccfccafgghee','........eejjbbceeaabbeeaddjjjj','.........djjbdceeaabbdffddjjj','.........fccbbfddccffdafddaajj','.........fgcbaaabcdfkdkfdbffjj','.........jjjffeaabbkkkkkaagfdcc','.......cccjjccabbfggkkklffdajihee','.......cccjjcefbbggggkklgfddjihed','......liijbdbafabkmemknhbbafjj','.......igjfdaafabkmeeknnbbagjj','.........jjjjjdggkkkkkkkaadbgj','........jjjjjbdgjbkkkkklffdaf','........ddiobbfgjbbkkkfljjaae','........bbjjjjjiiiieellijjjgb......i','........aajjjjjiiiieeliijjj.......gi','..........jjjjpkkppkkpkkeejj...cibj','..........jjjjpkkipkkpkkeejjjb.cibj','..........jjiikffbdeekkeccjggccjjij','...........jkkjjgabdelbbbbpgbffjjij','............kkjjjbbdblaaaappbggjje','.bdd.......jiikgjabiikiigfeepjjjje','..bg........iikkglbiikkiggeepjjjge','...dd........gkkkllkkkkkggjjbkklb','...bb........jkkkfakkkkkfgjjbppbbj','...bb........jjjjddcckkkpijjjppbb','..bbb...abbdaagjjddpppppppjgbgjjjdd','.jbb....abddaafgjddppiiippjglgjjjed','..dd...bbbddccbagbbddpppppaajjjj.abk','..dd..abbabdccbbgabddpppppabjjj..aak','..ddbbbbaaddddcbbddeeppiiiaajj','.jdddbbbafjjdddddddeeppipiajj','.jgddbbbgjjjddddeddeeppppijj......j','.jjjjjjjjjjjggbbbddppeeeggj','..jjjjjjjjjjjfaaadeeeeeeggj','...jjjjjjjjjjjjjjjjjjjjjjjj','....jjjj....jjjjjjjjjjjjjj','.............jjjjjjjjjjjj','..............jjjjjjjjjj','']},
+ anubis:{p:'453e40,383030,2b2624,1b1917,554d4f,342316,d7ab5b,865e46,e2ba5f,d1d1cb,201f1d,281c15,b88440,c8974c,a68b6c,646e77',a:['...........a','..........aa','..........ba....c','..........bbd...cd','.........ebcddddcd','........eefcddddcd','.........efcbbgghd','.......heebbbbigaab..............jj','.......hhdcbbbbbaaa..............jj','.....ccaaakkcfiikbac.............jj','.....ccaaakkkligdba..............jj','.....hmhnggkbbbbbbbae..........eejj','.....omhniikbbbbbccaad.........eejjd','....dbbaeeddkkccccccc..........pejjd','....innaagedkkkkckdck..........ppjjd','...iinmlggiklkddkddddd.........oojj','...ddddhhcadhhaahfbddd........ppjc','...ddddhekbdhhaahfb..........eppj','...nnccddmddggmmad........bbpejdk','...nnlkddmddggmoac........bcepjddd','.cccbdddkckkccc.........eeoojjdddd','..gbbddddckcbbc........neaooj.dd','.gggadddddccbb....fhhdnnga','.nnnlddbahngnnb.dddaaddggg','.nmmdddbahngnnabdddaaddcgg','.dbbbddhheffffhhlddddckkd','.cbcbddhhnbcbfhhfddddckd','.cbddffhnnneehddmddhhddd','.dbddffmhnmeehddmdddddddd','.ddddhhmodoeehddkddddddd','.ddddkldddnnnmdkcddd.dd','...ddkkdddnnnmdlbdd','...hhdddd...adbbmdd','...hhdk......dbfmdd','...babb......d..cbb','...babb.........bbb','','','....dd','....dd','....ddd............d','']},
  lizard:{p:'323126,637853,3c4839,475f45,7a9255,181613,dcae46,c7bc96,705b4c,8e805c,13120f,201b14,25251a',a:['.........abc','........adcded','.......fbbbgbe.....h','.......dbababbb....i','......bebcajjh...cik','....iklbcbilkk...cb','....ijikbhhjmk..ikk','....chahjjbfadfck','....iajfjbikallk','....iiilajadkkc','.dcakkkdmicdekk','.kdcikcclkcckk','..kkkccfkkack','.....kkk..kkk','......k....k','']},
  frostgolem:{p:'1f273b,bce0e3,223350,2c4566,95cad3,3d688b,528aa4,75b1c1,121215,62c4d3,161b28,0f0c0a,80e8ea,3ec6d4,5096b4,1b2132',a:['..........aa','....a..a.abca','...abb.adefbfa','....gbedcggeba.a','....febfcfheecge','...abgehcgdfffgea','....geeegceebeff','.a.fhdcgegchchdfa','.hbfaicghedjegccaa','.geeklkdffmjgikcfe','feghiiifdjncclifge','afgbekkcfocdkilcggb','ahhegkffcfffhkikoab','.gchkphhaiafgba.pgf','..kkkkhci..pfha..il','..llpoga...cfga..l','....dgea....fee','.....ii.....iii','']},
  satyr:{p:'5d473e,6e5452,4e342f,231b17,90736b,322421,ca4d2f,2c201c,7e6461,a48577,edb04b,3c2c29,e16936,e3833f',a:['...ab..cc','..cddb..a','...dddcef...ghh','....ebaija..hhgg','.....akle...mnnn','..headbie..mnnkf','..eeefdaj..adngmh','.iideedid...adkk','.iddcaadca...dd','.eddachddcl..d','.edllllddcc','.ddillcidld','..didl.cdd','..cddd.ad','..ed...d','........d','']},
  centaur:{p:'402b24,a47f6a,35251f,2b201b,211914,c98b63,d3986d,af9e90,7d6355,544543,463836,ce8f67,be825a,634f48,71594d',a:['.........aa..b','........cda..aa','........efge.e','........bggh..ei','.........ebd...ji','.....iiklfkmnnjmki','.......deibdbacff','.......ibkieeee','..a....kibjbe..e','.acdjjakkmi.i..o','.c.jjjjjjaa..in','...kkkkkjkac','..ekk.ckj..da','..aae...k...a','..k..d..j..cd','..n...c.j','.........d','']},
- manticore:{p:'402721,5b3632,4f2e2a,66413d,b87e46,744741,825248,bea488,c48a4f,231b15,2f201b,906458,9b5642,d4a063,b37240,a77157',a:['..abcccccde','....bdffbbebdg..h.....ccccc','....dfffbccffii.h....aaccaa','...jjfffddffffgi...cacccak','.....dfgfcaaagga..acaaaak','.....cgccbbcagf...cckjjjk','.....lbddfbgaaf....kbfbffd','.....jjdfdgbcaf...kfccfbfff','....jjjjgmcdcaf...akiibffbii','...gljjjgcdffbad.afagciniiic','..akfjjjjjjjddcadkafcoboiicc','.fjjjkjjjjjjjbbaacbmcpiiioacb','.jjjjjjjjjeeifeemabcfbinnacbb','.agjjjjjaeeeeeeemaafbkmjjjabb','.aaajjgageeeeeeeegkcdkmjcjkc','..kbgbajeeeeeeeeeekadcainnk','..jbmbjjeeeefeemeeekabaenk','.......jeeeejfcaeeeakccakjj','......adeeejjkkeeiekkkcaaj','......cggljccc..iiejjjjkbme','......gfjjjbbc..geejjjjafmee','......mfdjjjbb...eejj..jjliec','......nbi....fgk.geia......db','.................jpkp','','']},
+ manticore:{p:'3b221b,5a3531,4d2c27,65403d,724741,ba8048,9a5844,845146,c78d53,bba087,221914,29201a,8f635a,dba969,b47742,a77358',a:['....abccccccccb','...aadcccccccbeff','......deeeeedbbccbdghi..j........cccccccca','......deeeeeebcccbdhiikkj........accccccc','.....kkkeeeedbeehhheehii.......lcccccca.k','....kkkkeeehhecaaaacehaa.....cacccccaa...k','.......keeehhecccaacehaa....acccccccal','........cggccabbbcahhh.....ccbakkkkkl','.......achhbbcdbbcahee.....accakkkkkka','.......mmbbddeedchhaaek......abbhbbggda','.......kkkkdeeddgbccaek......ecccbgeegee','.......kkkkdeedhgbccchk.....adccbegbehhe','.......kkkkkkhggceecahk....aaaiigbbeeebcfi','.....hmkkkkkkhhbdeebbadd..abbaiiciinniiif','.....hgmkkkkkhcceeeebaddkacddahhbifnnfiicc','...aaaeekkkkkkkkkkkddbcadakacebboobooiibbc','...aakeakkkkkkkkkkkddbccdaacbeccofiofifcccc','.eekkkkklkkkkkkkkkkkkdcaaacbegccpiiiidopabd','..akkkkkkkkkkkkkfffheeoogccbbbeebfinnnacgdb','..akkkkkkkkkkkkkfffhhooogaabccdecggnnnacgbb','.achhkkkkkklacoofffpffffgaaaaebckggkpkkjabb','..ccaakkkkhaahffffffffffffhaacbdaggklckkccb','...acckkkhhccgfffffoofffffgaaceeagglabkkcc','....bbhebaakffffffhooooggffhelbbbcaiinnh','.....bhebakkffffffeooohggffohabbbcafinhh','..........kkfffffccehhccgffffaaabcaaaakk','...........bffffokkkcdaafffooaaaccccaakkk','...........dofffokkklblkfffooaaaaccccakk','.........cchhhopkccbc..kfficakkkaaalkbgm','.........bghhkkkkcccc...ffifckkkkkkaadggfa','.........hhhhkkkkcbcc..keffffkkkkkkacegfff','.........hhedkkkkdddd....ffookkkkkkkkkpfffb','.........giddkk.kkbbbc...ffofikk...kkkmgffb','.........iibii...kkdehal.hhofica.....k..edd','...........bb........h...kkppipp','..........................kmpapp','..........................k','...........k..........k...k','']},
  shroom:{p:'ab4d44,d47852,80343b,ba4a3d,cb5c42,cf6345,5f3530,574f39,1b140f,716046,3a3626,c7b38a,897556,1e1911',a:['...abb','..cdefe','.gggghgc','..ijjj','..khllk','.hkklmnh','.jij.jihj','..kk.kk','']},
  spiderling:{p:'735b55,c8baa3,544345,3d2f31,2e2627,201714',a:['......ab','...c...b','..dcde','..feeccf','.dfffedff','..f.ffff','.....fff','']},
- dragon:{p:'8d7c6f,71635f,b0a38e,151410,2c2627,605455,43393f,51464a,362f34,22201f,1d1c1a,1a1816,f0d165,e8c94d,edcd5c',a:['.................a...b','.................bc.dda','...........eaa...dbccddb','........fghfid....dgbfhih','.....ghgjkihd....cajiehgg','....gjjeggli.....ddigmnkid','...gjgggijkh....hlabggiiiehd','..gegfggjikgd....jldgglleegd','..jgffhegjiigd..eijglighdggd','.iddffihheheeg.egiegiddddhd','....dihbfhhiediggebhe....d','.....eddfdddeeigeiffh','......dddddjedgidbbhh','......ddddeiligdghbbe','..i....idkggligdgfggdk','.gdd..gdjkgfjdggdhgdddii','.ieddidikkihgddhaddd.dgd','.lieeeejjdiijdadalk...dd','..dejjjeeljeddddddd','...dhhhddjlddddlldd','...ddddddljdddddlld','........ddddd..ddddd','.........ddd....ddd','.........ddd....d..d',''],b:['................a...b','................bd.dda','...........eca.ddccddb','........fghfedlddgbfgeh','.....ghikjihddlaajejehif','....ikkegilgdklddeieokegd','...gjgggijkhdkddabggggiifh','..gjgfgieijgdlddldgfklkedh','..egffhegjiigddjiileggbdgi','.iddbfihheijegligiiddddghd','.d..dihfhhhijegggefgd..dd','.....eddfddliiggiibf','.....ddddddeelgedbfh','.....dddddeejigdhfbij','..i...didegejigdhggddk','.gd...idjjghjlggdgddddi','.ied.idikjihgddhaddd.dg','.djeeeeejdigddd..kl...d','.dljjjegdljddd....d...d','..ddhhhddjdddd','...ddddddllddd....d','....ddd.ddddd....ddd','.........ddd....ddd','.........dd','']},
+ dragon:{p:'14120e,8e7e71,746561,b3a692,2d2728,635657,433940,52474b,383035,23211f,1e1c19,191816,f0cf53,e5c754,efcf76,f8d67d',a:['.........................a....aa','.........................ba...aca','.........................ccd.aaacb','................eaaaa...accfaaaaaga','................eebba....affddbaaaca','............fhghhheaa.....aagccffhihg','........aaaifhgghhia.....aaagecfggeggf','.......ihhhgjkkihha......dbbkeieeihggfa','......gejjjeggglii.......aaaiggemnkljgaa','.....geeiigggielgg......halbcggioieeiiafh','....igeeggggiejkhh......hljbcgggigiiiifhha','...ggjghfggikeilhha......jllaighllkkegahha','...eigfffhgeieeiighkj...jijjglleighbjligga','...kegfffhgegejgiihlke.eeiejglleiggbllggi','..iaaafffeghheegjjegh..eigieggiaaaaaahhaa','...aaaaeigffhgghgeelkgiggeefgeeaaaaaaaaa','......aaihfchhhhgiekiigggeefhee......aaa','.......eiaaafaaaaaeiiihgiihfchh','........aaaaaaaalkeklggekccchhh','........aaaaaaaakjeklgijaccchhg','.....e...aaaaaakeeleigagghfccie','...ie....aiialjggeaiigaggcfhhalj.e','..aaa....ailaklggekjiggggchghaalkja','.aiaa....gaaeklghhjljgggahhgaaaakeia','.agjla.igaiiljegffiaaahccaaaaaaahgia','.aiiiaaeieejklkigggaablbbaala..aagca','.ajggeieeiekjaaiighaabaabakj....aaca','..ajjjkkkjggeaaeiikaaaaaajjk.....aa','..alkfhhhhelallkjaaaaaaalaaa......a','...aahhhhhlaaljlaaaaaallkaaa','....aaaaaaaaakjjaaaaaallkaaa','....aaaaaaaalaldaadaaaaalklac','....a.......laadklda..aalllaca','.............aaaaaa....aaaaaaa','.............aaaaa.....aaaaaa','.............aaaaa.....aaaaaa','..............aa.a.....aa',''],b:['.......................aa....aa','.......................aba...aca','.......................afba.aaabc','................eeaaa.aaafdaaaaac','...............aeidbbaaaafdddaaaca','............fhghhhiaallaaagfffhgegh','........aaaahhgghhiaalldbbjiehiigggf','.......aghhgkkkihhaaakabbbjeekjehiif','......gillkjigiliiaakkaaaaeiijnmkkjgaa','.....geekiiggiekggaakkhaabfgiippgiiifhh','.....gjkggggiijkggalkagalbcggggggiiihhh','...ggkihfgggjjikggalklaakaaihfkklaliahh','...iigfffhgeieeeiigaaaajeeekjiiggfkaigg','...kegfffhgeggkieegiaakeiiikkeiggcjlgii','..iaaafffeighgjgkkeggajeggieiaaaaaaghaa','..aaaaaaighfhgghgijkjiighiifgkaaaaaaaaa','..a...aaighfhhhhhgekeggggeechgla..aaaa','.......aeaaaffaaaaiiiihgieehcfh.....a','.......aaaaaaaaaakijjgieaccchhh','........aaaaaaaakeejlgielfcchhh','........aaaaaaajeikeigaahghcciej','...ii....akialjggiaeigaagcfhhaakjj','...ie....aeealjgghkjegglgfhghaaalja','..iaa....iiaejkghhjlkgggagggaaaaljia','..geka..galgkjeghfikaahhcaaaaaaaggia','..eiieaiieejkkligggaabagba.ka..aalca','..kjgeiieiekjlaeiigaabaab.......aaca','..aljjjjjjegeeaeiikaaa...j.ja....aaa','..aaahhhhhgkaalkjaaaa.....aa......a','...aahhhhhhlaajlaaaaa.....aa','...aaaaaaaaaaljjaaaaa.....aa','....aaaaaaaalaadaabaaa....lac','.....aaaa.a.laadklda..a...kaca','.....aaa.....aaaaaa....a.aaaaa','.............aaaaa.....aaaaaa','.............aaaaa.....aaaa','..............aaaa','']},
  drake:{p:'87766a,141310,40363d,574c4e,695c5b,302b2f,292524,4c4145,eaca53,22211f,1f1c1a,1b1916',a:['...........a.b','.......ca...deb','...cdfgh...agfhhe','..cffcfc...bccigf','..fdcfjcb.bklcfkfh','.bbechffcjffcfbbhc','...fddhfjccgdb','....bbbbgcgadd','...bbblggchee','.bbbcbghkcbhbb','.ffffkfhbbabb.h','.lgjgflfbbbl','..bbbbjbbblb','.....bbbb.bbb','......bb...b','']},
  };
  // walk cycle from one drawing: lift the back half of the legs, then the front half (base, back, base, front)
@@ -2059,7 +2070,7 @@ const CMB_P={w:'#ffffff',s:'#ffb36b',o:'#7a1f12',r:'#ff6b3d',y:'#ffd84a',c:'#5cc
 const cmbCache={};
 function comboIcon(k){
  if(cmbCache[k])return cmbCache[k];
- const el=ELS.find(e=>k===e+0||k===e+1||k===e+2);
+ const el=ELS.find(e=>k===e+0||k===e+1||k===e+2||k===e+3);
  let c;
  if(el)c=bakeGrid(ICONS[el].g,ICONS[el].p);
  else if(CMB[k])c=bakeGrid(CMB[k],CMB_P);
@@ -2312,7 +2323,7 @@ function title(view,tab){
   if(t==='awk')body=`<p class="note">한 번이라도 고른 갈래에 ✔가 붙어요. ${nA} / ${nAll}</p>`+ELS.map(e=>`<h4 class="elh" style="--ec:${EL[e].c}">${EL[e].n}</h4><div class="codex">${BASE.filter(id=>SP[id].el===e&&AW[id]).map(id=>['a','b'].map(b=>{const k=id+'_'+b,seen=S.awkSeen[k];return`<div class="cx${seen?' seen':''}" style="--ec:${EL[e].c}"><span class="cxa"><img alt="" src="art/${k}.png" onerror="this.onerror=null;this.src='${iconURL(e)}';this.className='ico'"></span><div><b>${seen?'✔ ':''}${AW[id][b][0]}</b><small>${SP[id].n} ${b.toUpperCase()}</small><span>${AW[id][b][1]}</span></div></div>`}).join('')).join('')}</div>`).join('');
   if(t==='wd')body=`<p class="note">도전 과제로 연 색상을 마법사에게 입혀요.</p><div class="wd">${Object.entries(COLORS).map(([k,c])=>`<button class="wdi${S.color===k?' on':''}" data-col="${k}" ${colorOK(k)?'':'disabled'}><i style="background:${c.h};box-shadow:inset -6px -6px 0 ${c.j},inset 0 0 0 3px ${c.y}"></i>${colorOK(k)?c.n:'🔒 '+(CH.find(x=>x.rw[1]===k)||{}).n}</button>`).join('')}</div>`;
   pv=panel('기록',tabs([['ch','도전 과제'],['tt','칭호'],['awk','각성 도감'],['wd','옷장']],t,'data-rt')+body)}
- if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 두 속성을 2개씩, 또는 서로 다른 속성 4개를 모으면 강력한 효과가 붙어요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>보스를 잡을 때마다 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 주문·패시브·인장 칸이 열려요. 칭호는 조건이 숨겨져 있어요.</div></div>
+ if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 두 속성을 2개씩, 또는 서로 다른 속성 4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 4개에 그 속성 인장을 Lv.5까지 올리면 5콤보가 열려요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>정예</b>6웨이브마다 정예 몬스터가 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
   <p class="note" style="margin-top:12px">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · R: 다시 뽑기 · ESC: 업무 화면으로 숨기기</p>`);
  scr.innerHTML=`<div class="menu"><div class="mleft"><canvas id="heroCv" width="720" height="720"></canvas></div>
  <div class="mright"><h1 class="logo">소서러<br>디펜스</h1><div class="sub">마법진을 도는 몬스터를 50웨이브 동안 막아내세요.</div>
@@ -2352,7 +2363,7 @@ function end(win,why){
  S.gold+=earn;S.best[G.di]=Math.max(S.best[G.di],win?50:G.wave);if(win)S.clear[G.di]=1;
  S.tot.gold+=earn;S.tot.kills+=G.kills;
  const R=runRecord(win,why),newCh=CH.filter(c=>!S.unl[c.k]&&c.ok(R)),newT=TT.filter(t=>!t.live&&!S.titles[t.k]&&t.ok(R));
- for(const c of newCh)S.unl[c.k]=1;for(const t of newT)award(t.k,1);save();
+ for(const c of newCh){S.unl[c.k]=1;if(c.rw[0]==='gold'){S.gold+=c.rw[1];S.tot.gold+=c.rw[1]}}for(const t of newT)award(t.k,1);save();
  const got=newCh.map(c=>`<div class="gotx">🏆 도전 과제 「${c.n}」 달성 → ${rwText(c.rw)}</div>`).join('')+newT.map(t=>`<div class="gotx">🎖 칭호 「${t.n}」 획득 · ${t.d} · 마력석 +${t.g}</div>`).join('');
  const g=G;
  $('#ovCard').classList.remove('show');$('#ovPause').classList.remove('show');
