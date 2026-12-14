@@ -1,6 +1,7 @@
 # 소서러 디펜스: 픽셀 아트 마법 아이콘 시트 프롬프트 (Gemini용)
 
-이미지 **4장**으로 아이콘 36개를 뽑아요. 카드 34장에 여분 2개(마력석, 원소 공명)가 더해져요.
+이미지 **6장**으로 아이콘을 뽑아요. 시트 1~4는 원래 4속성과 패시브(카드 34장 + 여분 2개), 시트 5~6은 새로 넣은 바람·대지 12개예요.
+자를 때는 `powershell -File tools\slice-sheet.ps1 -Image <시트 파일> -Sheet <1-6>`을 쓰면 돼요.
 사람은 나오지 않고 **마법 효과 하나를 클로즈업한 정사각형 픽셀 아이콘**이에요. 같은 그림을 카드와 주문 슬롯에 함께 써요.
 
 ## 사용법
@@ -111,6 +112,54 @@ Icon 6 (middle right): a glowing eye inside a crosshair-like rune ring, red pupi
 Icon 7 (bottom left): an ancient closed leather tome with a glowing rune on its cover.
 Icon 8 (bottom middle): a golden four-leaf clover charm with sparkles.
 Icon 9 (bottom right): a translucent glowing shield dome with a hexagon pattern.
+```
+
+---
+
+## 시트 5: 바람 6 · 대지 3
+시트 1~4를 만든 **같은 대화창에서** 이어서 요청하면 스타일이 맞춰져요.
+
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 돌풍 | 2 | 회오리 | 3 | 칼바람 |
+| 4 | 순풍 | 5 | 대폭풍 (진화) | 6 | 질풍의 인장 |
+| 7 | 바위 투척 | 8 | 지진 | 9 | 가시 바위 |
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical effect fills each icon from edge to edge, glowing brightly on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges.
+Wind icons use mint green, pale teal and white on deep dark teal. Earth icons use warm brown, amber, sand and ochre on dark umber.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Icon 1 (top left): a sharp crescent blade made of wind flying to the right, white streaks of air trailing behind it.
+Icon 2 (top middle): a tall spinning tornado funnel of mint green wind with small leaves and dust caught in it.
+Icon 3 (top right): three thin diagonal slash marks cutting through the air, bright white edges, tiny sparkles where they cut.
+Icon 4 (middle left): a swirling ring of soft green wind wrapped around a glowing feather, speed lines flowing around it.
+Icon 5 (center): a massive storm vortex seen from above with a calm glowing eye in the center and several wind blades spinning around it, the most intense of the wind icons.
+Icon 6 (middle right): a round mint green wax seal stamped with a spiral wind emblem, small gusts curling off its edges.
+Icon 7 (bottom left): a heavy jagged boulder hurtling diagonally, chips of stone and a dust trail behind it.
+Icon 8 (bottom middle): cracked dark ground splitting apart with glowing amber light shining up through the cracks, rocks jumping up.
+Icon 9 (bottom right): a cluster of sharp brown stone spikes bursting up out of the ground, dust and pebbles flying.
+```
+
+---
+
+## 시트 6: 대지 3 (세 가지 버전)
+대지 아이콘 3개를 **줄마다 한 번씩, 세 가지 버전**으로 받아요. 자르면 `boulder.png`·`boulder_2.png`·`boulder_3.png`처럼 나와요. 마음에 드는 버전의 파일 이름을 `boulder.png`로 바꾸면 돼요(나머지는 지워도 괜찮아요).
+
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 굴림돌 | 2 | 대격변 (진화) | 3 | 대지의 인장 |
+| 4 | 굴림돌 (버전 2) | 5 | 대격변 (버전 2) | 6 | 대지의 인장 (버전 2) |
+| 7 | 굴림돌 (버전 3) | 8 | 대격변 (버전 3) | 9 | 대지의 인장 (버전 3) |
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical effect fills each icon from edge to edge, glowing brightly on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges. Use warm brown, amber, sand and ochre on dark umber.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Each column shows the same subject three times, one per row, as three different takes so I can choose one. Make every take clearly different in composition.
+Column 1 (icons 1, 4, 7): a giant round boulder rolling fast along a dirt path, dust clouds and speed lines behind it.
+Column 2 (icons 2, 5, 8): the whole ground shattering into floating chunks of rock with molten amber light bursting from the gaps, the most intense of the earth icons.
+Column 3 (icons 3, 6, 9): a round brown wax seal stamped with a mountain emblem, small pebbles crumbling off its edges.
 ```
 
 ---
