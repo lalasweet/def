@@ -164,24 +164,248 @@ Column 3 (icons 3, 6, 9): a round brown wax seal stamped with a mountain emblem,
 
 ---
 
-## 시트 7: 새 패시브 3 (세 가지 버전)
-새 패시브 아이콘 3개를 **줄마다 한 번씩, 세 가지 버전**으로 받아요(시트 6과 같은 방식). 자르면 `exec.png`·`exec_2.png`·`exec_3.png`처럼 나와요. 마음에 드는 버전의 파일 이름을 `exec.png`로 바꾸면 돼요.
-자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 7`
+## 시트 7~12: 각성 48개 + 새 패시브 3개
+웨이브 15·25·35에 나오는 **각성** 카드(A·B 두 갈래) 그림이에요. 속성 하나에 8칸씩, 남는 9번 칸에는 새 패시브를 넣었어요(시트 10~12의 9번은 시트 7~9 패시브의 두 번째 버전이에요. 마음에 드는 쪽을 `exec.png`처럼 원래 이름으로 쓰면 돼요).
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 7` (7~12)
 
-| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
-|---|---|---|---|---|---|
-| 1 | 처형의 낫 | 2 | 메아리 영창 | 3 | 무거운 족쇄 |
-| 4 | 처형의 낫 (버전 2) | 5 | 메아리 영창 (버전 2) | 6 | 무거운 족쇄 (버전 2) |
-| 7 | 처형의 낫 (버전 3) | 8 | 메아리 영창 (버전 3) | 9 | 무거운 족쇄 (버전 3) |
+모든 시트 공통으로 아래 **공통 머리말**을 먼저 붙이고, 그 아래에 시트별 색과 아이콘 목록을 붙여요.
 
 ```
 Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
-Style for every icon: pixel art RPG passive skill icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical object fills each icon from edge to edge, glowing on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges. Use soft lavender, violet and gold on deep dark purple, like the other passive icons.
+Style for every icon: pixel art RPG spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical effect fills each icon from edge to edge, glowing brightly on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges.
 Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
-Each column shows the same subject three times, one per row, as three different takes so I can choose one. Make every take clearly different in composition.
-Column 1 (icons 1, 4, 7): a curved reaper's scythe blade glowing with violet light, a thin crescent of light trailing from its edge, a cracked red heart shape fading behind it.
-Column 2 (icons 2, 5, 8): a glowing magic rune circle that repeats itself in two or three fading echo rings spreading outward, like a sound echo made of magic.
-Column 3 (icons 3, 6, 9): a heavy iron shackle with a thick chain and a glowing purple rune lock, small motes of magic weighing it down.
+These are upgraded versions of basic spells, so make them look more powerful and more intense than a basic spell icon.
+```
+
+### 시트 7: 화염 각성 8 + 처형의 낫
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 파이어볼 A 불꽃 세례 | 2 | 파이어볼 B 태양구 | 3 | 불기둥 A 불기둥 숲 |
+| 4 | 불기둥 B 업화 | 5 | 플레임 A 겹불길 | 6 | 플레임 B 작열 |
+| 7 | 불씨 낙인 A 낙인 폭주 | 8 | 불씨 낙인 B 지옥 낙인 | 9 | 처형의 낫 (패시브) |
+```
+Icons 1 to 8 use orange, red, yellow and white-hot colors on dark crimson. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): a fan of five small fireballs spraying outward together like a volley, each with a short flame trail.
+Icon 2 (top middle): one huge blazing sun-like fireball with a white-hot core and flaring corona tongues around it.
+Icon 3 (top right): many thin pillars of fire rising side by side from the ground like a burning forest.
+Icon 4 (middle left): one massive roaring column of hellfire, dark red at the base and bursting upward into white-hot flame.
+Icon 5 (center): two crescent waves of fire sweeping in opposite directions around a glowing circle.
+Icon 6 (middle right): a scorching wave of white-hot flame with heat shimmer and glowing embers flying off it.
+Icon 7 (bottom left): several small glowing brand sigils scattered across the icon, each one burning.
+Icon 8 (bottom middle): a single large demonic branding sigil seared into dark stone, glowing molten red.
+Icon 9 (bottom right): a curved reaper's scythe blade glowing with violet light, a thin crescent of light trailing from its edge.
+```
+
+### 시트 8: 냉기 각성 8 + 메아리 영창
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 얼음 창 A 얼음 비 | 2 | 얼음 창 B 빙결 창 | 3 | 서리 파동 A 서리 폭풍 |
+| 4 | 서리 파동 B 절대 영도 | 5 | 빙벽 A 얼음 성벽 | 6 | 빙벽 B 빙하 |
+| 7 | 눈보라 A 대설 | 8 | 눈보라 B 얼음 감옥 | 9 | 메아리 영창 (패시브) |
+```
+Icons 1 to 8 use icy blue, cyan and white on deep navy. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): a rain of many sharp ice spears falling diagonally from above.
+Icon 2 (top middle): one heavy ice lance piercing a block of solid ice that cracks and freezes around its tip.
+Icon 3 (top right): two rings of frosty wind expanding outward one after the other, snowflakes on their edges.
+Icon 4 (middle left): a perfect glowing snowflake crystal in the center with everything around it frozen solid, white glow.
+Icon 5 (center): a tall fortress wall of ice blocks with battlements, frost mist at its base.
+Icon 6 (middle right): a wall of ice exploding outward into flying ice shards and frost dust.
+Icon 7 (bottom left): a huge swirling snowstorm filling the whole icon, dense snow and wind streaks.
+Icon 8 (bottom middle): a cage of ice bars with frost chains wrapped around it, cold mist inside.
+Icon 9 (bottom right): a glowing magic rune circle that repeats itself in two or three fading echo rings spreading outward.
+```
+
+### 시트 9: 번개 각성 8 + 무거운 족쇄
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 체인 라이트닝 A 갈라진 번개 | 2 | 체인 라이트닝 B 축전 | 3 | 낙뢰 A 뇌우 |
+| 4 | 낙뢰 B 천벌 | 5 | 전격 구체 A 쌍성 | 6 | 전격 구체 B 뇌광구 |
+| 7 | 과충전 A 과부하 | 8 | 과충전 B 폭주 회로 | 9 | 무거운 족쇄 (패시브) |
+```
+Icons 1 to 8 use bright yellow, gold and white on dark navy purple. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): a jagged lightning bolt splitting into two forks that race off in different directions.
+Icon 2 (top middle): a lightning bolt that grows thicker and brighter along its path, sparks gathering into a blazing head.
+Icon 3 (top right): several lightning bolts falling at once from dark storm clouds.
+Icon 4 (middle left): one gigantic pillar of lightning striking straight down with a flat shockwave ring on the ground.
+Icon 5 (center): three glowing electric orbs orbiting each other, linked by thin arcs.
+Icon 6 (middle right): one giant crackling ball of lightning with arcs lashing out of it.
+Icon 7 (bottom left): a glowing crystal core overloading, cracking with light, sparks and steam bursting out.
+Icon 8 (bottom middle): glowing golden rune circuit lines running wild in tangled loops around a bright center.
+Icon 9 (bottom right): a heavy iron shackle with a thick chain and a glowing purple rune lock, small motes of magic weighing it down.
+```
+
+### 시트 10: 암흑 각성 8 + 처형의 낫 (두 번째 버전)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 저주 A 만연한 저주 | 2 | 저주 B 파멸의 저주 | 3 | 역병 A 대역병 |
+| 4 | 역병 B 썩은 피 | 5 | 영혼 수확 A 영혼 폭풍 | 6 | 영혼 수확 B 영혼 포식 |
+| 7 | 그림자 손 A 그림자 군단 | 8 | 그림자 손 B 죽음의 손아귀 | 9 | 처형의 낫 (버전 2) |
+```
+Icons 1 to 8 use deep purple, magenta and sickly green accents on black. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): a swarm of many small floating curse sigils spreading out across the icon.
+Icon 2 (top middle): a single large cursed sigil cracking apart with harsh purple light leaking from the cracks.
+Icon 3 (top right): a wide cloud of green plague spores and bubbles spreading in every direction.
+Icon 4 (middle left): thick dark rotten blood dripping and bubbling, green and purple, with sickly glow.
+Icon 5 (center): a storm of many teal soul flames swirling in a spiral.
+Icon 6 (middle right): a dark vortex like a hungry maw swallowing glowing souls into its center.
+Icon 7 (bottom left): several shadow hands with hooked fingers reaching up out of a dark pool.
+Icon 8 (bottom middle): one huge shadow hand with long claws clenching tightly around a fading glowing wisp.
+Icon 9 (bottom right): a reaper's scythe seen from a different angle, its violet blade sweeping across a pale moon.
+```
+
+### 시트 11: 바람 각성 8 + 메아리 영창 (두 번째 버전)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 돌풍 A 삼중 칼날 | 2 | 돌풍 B 폭풍 칼날 | 3 | 회오리 A 돌개바람 |
+| 4 | 회오리 B 태풍 | 5 | 칼바람 A 사나운 바람 | 6 | 칼바람 B 핏빛 바람 |
+| 7 | 순풍 A 질풍노도 | 8 | 순풍 B 폭풍 전야 | 9 | 메아리 영창 (버전 2) |
+```
+Icons 1 to 8 use mint green, pale teal and white on deep dark teal. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): three crescent wind blades flying side by side to the right, white air streaks behind them.
+Icon 2 (top middle): one huge crescent wind blade wrapped in a raging gale, leaves and debris torn along with it.
+Icon 3 (top right): four small tornadoes spinning in a row across the ground.
+Icon 4 (middle left): one giant tornado filling the icon, a wide open swirling mouth on top narrowing to a thin curling tail.
+Icon 5 (center): many thin razor-sharp slash lines crossing in every direction, tiny sparkles where they cut.
+Icon 6 (middle right): three sharp claw slashes of wind with thin crimson red streaks along their edges.
+Icon 7 (bottom left): long flowing ribbons of wind looping around and around in an endless figure eight.
+Icon 8 (bottom middle): a glowing feather floating in a calm bright eye, surrounded by a fierce ring of storm wind.
+Icon 9 (bottom right): a glowing magic sigil with ripples of sound-like echo waves bouncing off it to both sides.
+```
+
+### 시트 12: 대지 각성 8 + 무거운 족쇄 (두 번째 버전)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 바위 투척 A 돌무더기 | 2 | 바위 투척 B 운석 바위 | 3 | 지진 A 여진 |
+| 4 | 지진 B 지각 붕괴 | 5 | 가시 바위 A 가시밭 | 6 | 가시 바위 B 꿰뚫는 가시 |
+| 7 | 굴림돌 A 산사태 | 8 | 굴림돌 B 거신의 돌 | 9 | 무거운 족쇄 (버전 2) |
+```
+Icons 1 to 8 use warm brown, amber, sand and ochre on dark umber. Icon 9 uses soft lavender, violet and gold on deep dark purple.
+Icon 1 (top left): three jagged boulders flying together in an arc, dust trails behind them.
+Icon 2 (top middle): a burning meteor-like boulder smashing down, the ground cracking with amber light beneath it.
+Icon 3 (top right): cracked ground rippling outward in two rings of tremors, dust and pebbles jumping.
+Icon 4 (middle left): the ground collapsing into a deep glowing chasm, rocks lifting and floating around the edges.
+Icon 5 (center): a wide field of many sharp stone spikes rising from the ground.
+Icon 6 (middle right): one massive razor-sharp stone spike bursting straight up, rock shards flying.
+Icon 7 (bottom left): an avalanche of many rolling boulders tumbling down together with a dust cloud.
+Icon 8 (bottom middle): one enormous rune-carved boulder rolling forward, glowing amber runes on its surface.
+Icon 9 (bottom right): a heavy iron ball and chain glowing with violet runes, sinking into a small cloud of magic dust.
+```
+
+---
+
+## 시트 13~17: 자연·빛 속성, 해금 패시브, 보스 유물 (2026-12-14)
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 13` (13~17)
+- 시트 13: 자연·빛의 기본 주문 8개와 생명의 인장. 시트 1~6처럼 **기본 주문 머리말**을 써요(시트 1 코드 블록의 첫 세 줄).
+- 시트 14·15: 해금 패시브와 보스 유물. 유물은 마법 효과가 아니라 **빛나는 물건**이라서 아래 **유물 머리말**을 따로 써요.
+- 시트 16·17: 자연·빛 각성 16개. **각성 머리말**(시트 7~12와 같은 공통 머리말)을 써요. 9번 칸은 두 인장의 두 번째 버전이에요(`sealnature_2`·`seallight_2`, 마음에 드는 쪽을 원래 이름으로 바꾸면 돼요).
+
+유물 머리말 (시트 14·15 첫 줄들):
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game item icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG item icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One single magical object sits in the center of each icon, glowing softly with magic light on a dark background, strong silhouette, high contrast, readable at small size, a subtle darker vignette at the icon edges.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+```
+
+### 시트 13: 자연 4 · 빛 4 · 생명의 인장
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 가시 씨앗 | 2 | 얽힘 덩굴 | 3 | 개화 |
+| 4 | 세계수의 가호 | 5 | 빛줄기 | 6 | 후광 |
+| 7 | 심판의 빛 | 8 | 성역 | 9 | 생명의 인장 |
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical effect fills each icon from edge to edge, glowing brightly on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Icons 1 to 4 and 9 use leaf green, lime and moss green with small pink or violet accents on deep dark forest green. Icons 5 to 8 use warm gold, pale yellow and white on deep navy.
+Icon 1 (top left): a sharp thorny seed flying diagonally, dripping sickly green poison, a small trail of spinning leaves behind it.
+Icon 2 (top middle): thick twisting green vines bursting up from the ground and coiling into a tight knot.
+Icon 3 (top right): a big magical flower bud bursting open, pink petals and green poison pollen exploding outward.
+Icon 4 (middle left): a glowing tree of life with wide branches, a ring of green leaves swirling around its trunk.
+Icon 5 (center): a straight piercing beam of holy light shooting diagonally across the icon, white-hot core, gold edges.
+Icon 6 (middle right): a radiant golden halo ring glowing above, soft rays of light pouring down from it.
+Icon 7 (bottom left): a massive pillar of light crashing straight down from the sky onto the ground, a flat bright shockwave ring at its base.
+Icon 8 (bottom middle): a glowing golden magic circle on the ground with small holy crosses standing around its edge, light rising from it.
+Icon 9 (bottom right): a round green wax seal stamped with a leaf emblem, glowing lime edges.
+```
+
+### 시트 14: 광휘의 인장 · 해금 패시브 3 · 유물 5
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 광휘의 인장 | 2 | 사냥꾼의 표식 | 3 | 탐욕의 주머니 |
+| 4 | 원소 촉매 | 5 | 불씨 항아리 (유물) | 6 | 모래시계 (유물) |
+| 7 | 도둑의 왕관 (유물) | 8 | 현자의 안경 (유물) | 9 | 납 장화 (유물) |
+```
+(유물 머리말 세 줄을 여기에 붙이기)
+Icons 1 to 4 use soft lavender, violet and gold on deep dark purple. Icons 5 to 9 use warm brass, gold and amber light on a very dark brown background.
+Icon 1 (top left): a round golden wax seal stamped with a radiant sun emblem, glowing white-gold edges.
+Icon 2 (top middle): a glowing red hunter's crosshair mark painted over a large beast's claw print, violet glow.
+Icon 3 (top right): a small bulging leather coin pouch tied with string, glowing purple mana stones spilling out of the top.
+Icon 4 (middle left): a round alchemy flask holding swirling liquid of several element colors, red, blue, yellow and green, mixing inside.
+Icon 5 (center): a clay jar with a cracked lid, glowing embers and small flames leaking from the cracks.
+Icon 6 (middle right): an ornate brass hourglass with glowing golden sand flowing down.
+Icon 7 (bottom left): a slightly tilted golden crown with a few missing gems, a sly glint of light on it.
+Icon 8 (bottom middle): a pair of round brass spectacles, one lens glowing with a magnifying shine.
+Icon 9 (bottom right): a pair of heavy dull grey lead boots, thick and clunky, sinking slightly into the ground.
+```
+
+### 시트 15: 유물 9
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 금지된 마도서 | 2 | 마나 심장 | 3 | 쌍둥이 거울 |
+| 4 | 해골 성배 | 5 | 결계석 | 6 | 떨어진 별 |
+| 7 | 무지개 프리즘 | 8 | 고목의 뿌리 | 9 | 독사의 송곳니 |
+```
+(유물 머리말 세 줄을 여기에 붙이기)
+All icons use warm brass, gold and amber light on a very dark brown background, with each object's own magic color as an accent.
+Icon 1 (top left): a closed black leather spellbook bound with iron chains and a lock, sinister red light leaking from its pages.
+Icon 2 (top middle): a glowing blue crystal heart, beating with pulses of mana light.
+Icon 3 (top right): two small ornate hand mirrors facing each other, the same purple magic spark reflected in both.
+Icon 4 (middle left): a goblet made from a skull, glowing purple liquid inside with a faint mist rising.
+Icon 5 (center): a standing rune stone carved with a glowing cyan barrier symbol, a faint dome of light around it.
+Icon 6 (middle right): a small fallen star lying in a little crater, glowing bright yellow with sparkles.
+Icon 7 (bottom left): a clear triangular prism splitting one beam of light into a rainbow.
+Icon 8 (bottom middle): a gnarled ancient tree root twisted into a knot, faint green moss glow.
+Icon 9 (bottom right): one long curved snake fang dripping glowing green venom.
+```
+
+### 시트 16: 자연 각성 8 · 광휘의 인장 (버전 2)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 가시 씨앗 A 가시 폭풍 | 2 | 가시 씨앗 B 맹독 씨앗 | 3 | 얽힘 덩굴 A 덩굴 숲 |
+| 4 | 얽힘 덩굴 B 조이는 덩굴 | 5 | 개화 A 꽃밭 | 6 | 개화 B 시체꽃 |
+| 7 | 세계수의 가호 A 울창한 숲 | 8 | 세계수의 가호 B 가시 열매 | 9 | 광휘의 인장 (버전 2) |
+```
+(각성 머리말 = 시트 7~12의 공통 머리말 네 줄을 여기에 붙이기)
+Icons 1 to 8 use leaf green, lime and moss green with pink, violet or sickly yellow accents on deep dark forest green. Icon 9 uses warm gold, pale yellow and white on deep navy.
+Icon 1 (top left): a storm of many thorny seeds flying outward in every direction, leaves swirling between them.
+Icon 2 (top middle): one big swollen seed oozing thick glowing toxic green venom, poison bubbles around it.
+Icon 3 (top right): a dense thicket of many vines rising from the ground side by side like a small jungle.
+Icon 4 (middle left): heavy vines wrapped tightly into a crushing coil, squeezing so hard that thorns stick out.
+Icon 5 (center): a whole field of small magic flowers blooming at once, petals and pollen in the air.
+Icon 6 (middle right): one giant dark corpse flower, deep red and purple petals, releasing a toxic purple cloud.
+Icon 7 (bottom left): a huge ancient tree with a wide glowing green canopy filling the whole icon.
+Icon 8 (bottom middle): a branch heavy with spiky glowing thorn fruits, one fruit bursting into flying thorns.
+Icon 9 (bottom right): a golden seal with a radiant sun emblem seen at an angle, a halo of light rays behind it.
+```
+
+### 시트 17: 빛 각성 8 · 생명의 인장 (버전 2)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 빛줄기 A 분광 | 2 | 빛줄기 B 태양 광선 | 3 | 후광 A 이중 후광 |
+| 4 | 후광 B 정화의 빛 | 5 | 심판의 빛 A 연속 심판 | 6 | 심판의 빛 B 천상의 철퇴 |
+| 7 | 성역 A 영원한 성역 | 8 | 성역 B 찬란한 성역 | 9 | 생명의 인장 (버전 2) |
+```
+(각성 머리말 = 시트 7~12의 공통 머리말 네 줄을 여기에 붙이기)
+Icons 1 to 8 use warm gold, pale yellow and white on deep navy, with small rainbow accents only in icon 1. Icon 9 uses leaf green, lime and moss green on deep dark forest green.
+Icon 1 (top left): several beams of light fanning out from one bright point, each beam a slightly different rainbow tint.
+Icon 2 (top middle): one enormous thick solar beam blasting across the icon, white-hot core and a blazing sun at its source.
+Icon 3 (top right): two golden halo rings, one inside the other, glowing and pulsing outward.
+Icon 4 (middle left): a pure white flame of holy light burning away dark purple smoke and a cracking skull.
+Icon 5 (center): three pillars of light striking down one after another in a row.
+Icon 6 (middle right): a giant glowing golden hammer of light crashing down, a wide bright shockwave beneath it.
+Icon 7 (bottom left): a golden magic circle wrapped by a gentle ring that loops around forever like an infinity sign.
+Icon 8 (bottom middle): an extremely bright magic circle blazing with dazzling light, light pillars shooting up from its edge.
+Icon 9 (bottom right): a green seal with a leaf emblem seen at an angle, small vines curling around its rim.
 ```
 
 ---

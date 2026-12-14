@@ -1,9 +1,10 @@
 # Cuts a 3x3 card-art sheet into nine images under art/.
-# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-7>
-# Sheets 6 and 7 hold three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
+# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-17>
+# Sheets 13-17: nature/light spells, unlock passives, boss relics (r_*), nature/light awakenings; slot 9 of 16-17 is a second take of a seal.
+# Sheets 7-12: awakening branches (<spell>_a/_b); slot 9 of sheets 10-12 is a second take of a new passive (exec_2 etc). Sheet 6 holds three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
 param(
   [Parameter(Mandatory)][string]$Image,
-  [Parameter(Mandatory)][ValidateRange(1,7)][int]$Sheet,
+  [Parameter(Mandatory)][ValidateRange(1,17)][int]$Sheet,
   [int]$OutW = 256, [int]$OutH = 256
 )
 Add-Type -AssemblyName System.Drawing
@@ -15,7 +16,17 @@ $sheets = @{
   4 = 'power','haste','area','duration','split','crit','tome','luck','barrier'
   5 = 'gust','tornado','gale','tailwind','tempest','sealwind','stone','quake','spikes'
   6 = 'boulder','cataclysm','sealearth','boulder_2','cataclysm_2','sealearth_2','boulder_3','cataclysm_3','sealearth_3'
-  7 = 'exec','echo','frail','exec_2','echo_2','frail_2','exec_3','echo_3','frail_3'
+  7 = 'fireball_a','fireball_b','pillar_a','pillar_b','flamewave_a','flamewave_b','brand_a','brand_b','exec'
+  8 = 'icespear_a','icespear_b','frostwave_a','frostwave_b','icewall_a','icewall_b','blizzard_a','blizzard_b','echo'
+  9 = 'chain_a','chain_b','thunder_a','thunder_b','orb_a','orb_b','overcharge_a','overcharge_b','frail'
+  10 = 'curse_a','curse_b','plague_a','plague_b','harvest_a','harvest_b','shadow_a','shadow_b','exec_2'
+  11 = 'gust_a','gust_b','tornado_a','tornado_b','gale_a','gale_b','tailwind_a','tailwind_b','echo_2'
+  12 = 'stone_a','stone_b','quake_a','quake_b','spikes_a','spikes_b','boulder_a','boulder_b','frail_2'
+  13 = 'thorn','vines','bloom','grove','ray','halo','smite','sanct','sealnature'
+  14 = 'seallight','hunter','greed','catalyst','r_ember','r_hourglass','r_crown','r_lens','r_boots'
+  15 = 'r_tome','r_heart','r_mirror','r_skull','r_wall','r_star','r_prism','r_root','r_fang'
+  16 = 'thorn_a','thorn_b','vines_a','vines_b','bloom_a','bloom_b','grove_a','grove_b','seallight_2'
+  17 = 'ray_a','ray_b','halo_a','halo_b','smite_a','smite_b','sanct_a','sanct_b','sealnature_2'
 }
 $ratio = $OutW / $OutH
 $ids = $sheets[$Sheet]
