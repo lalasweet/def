@@ -1,11 +1,12 @@
-# Cuts a 3x3 card-art sheet into nine images under art/.
-# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-20>
+﻿# Cuts a 3x3 card-art sheet into nine images under art/.
+# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-24>
+# Sheets 21-24: binding spells (art/k_*.png); slots 2-9 of sheet 24 are second takes (k_magma_2 etc).
 # Sheets 18-20: the fifth spell of each element and its awakenings; slot 9 is a second take (titan_2, frostcore_2, prism_2).
 # Sheets 13-17: nature/light spells, unlock passives, boss relics (r_*), nature/light awakenings; slot 9 of 16-17 is a second take of a seal.
 # Sheets 7-12: awakening branches (<spell>_a/_b); slot 9 of sheets 10-12 is a second take of a new passive (exec_2 etc). Sheet 6 holds three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
 param(
   [Parameter(Mandatory)][string]$Image,
-  [Parameter(Mandatory)][ValidateRange(1,20)][int]$Sheet,
+  [Parameter(Mandatory)][ValidateRange(1,24)][int]$Sheet,
   [int]$OutW = 256, [int]$OutH = 256
 )
 Add-Type -AssemblyName System.Drawing
@@ -31,6 +32,10 @@ $sheets = @{
   18 = 'beacon','frostcore','mark','terror','vacuum','titan','flytrap','prism','titan_2'
   19 = 'beacon_a','beacon_b','frostcore_a','frostcore_b','mark_a','mark_b','terror_a','terror_b','frostcore_2'
   20 = 'vacuum_a','vacuum_b','titan_a','titan_b','flytrap_a','flytrap_b','prism_a','prism_b','prism_2'
+  21 = 'k_magma','k_steam','k_plasma','k_hellfire','k_firestorm','k_wildfire','k_solar','k_hail','k_soulfrost'
+  22 = 'k_whiteout','k_permafrost','k_frostbloom','k_diamond','k_blackbolt','k_thunderbird','k_rod','k_thundertree','k_hammer'
+  23 = 'k_blackhole','k_specter','k_rot','k_eclipse','k_sandstorm','k_petals','k_feather','k_comet','k_rootquake'
+  24 = 'k_photosyn','k_magma_2','k_hail_2','k_blackhole_2','k_comet_2','k_plasma_2','k_eclipse_2','k_thunderbird_2','k_steam_2'
 }
 $ratio = $OutW / $OutH
 $ids = $sheets[$Sheet]

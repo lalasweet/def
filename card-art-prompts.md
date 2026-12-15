@@ -1,6 +1,6 @@
 # 소서러 디펜스: 픽셀 아트 마법 아이콘 시트 프롬프트 (Gemini용)
 
-이미지 **6장**으로 아이콘을 뽑아요. 시트 1~4는 원래 4속성과 패시브(카드 34장 + 여분 2개), 시트 5~6은 새로 넣은 바람·대지 12개예요.
+이미지로 아이콘을 뽑아요(시트 1~24). 시트 1~4는 원래 4속성과 패시브(카드 34장 + 여분 2개), 시트 5~6은 새로 넣은 바람·대지 12개예요.
 자를 때는 `powershell -File tools\slice-sheet.ps1 -Image <시트 파일> -Sheet <1-6>`을 쓰면 돼요.
 사람은 나오지 않고 **마법 효과 하나를 클로즈업한 정사각형 픽셀 아이콘**이에요. 같은 그림을 카드와 주문 슬롯에 함께 써요.
 
@@ -476,6 +476,99 @@ Icon 9 (bottom right): a floating golden crystal prism spraying many bright rays
 ```
 
 ---
+## 시트 21~24: 결속 주문 28개 (2026-12-15)
+두 속성의 개수 합이 6 이상이면 생기는 **결속 주문** 그림이에요. 파일 이름은 `art/k_<id>.png`예요.
+시트 24의 2~9번 칸은 마음에 드는 쪽을 고를 수 있게 그린 두 번째 버전(`k_magma_2` 등)이에요. 두 번째 버전이 더 마음에 들면 원래 이름으로 바꾸면 돼요.
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 21` (21~24)
+
+네 장 모두 아래 **결속 머리말**을 먼저 붙이고, 그 아래에 시트별 아이콘 목록을 붙여요. 첫 장이 마음에 들면 나머지는 같은 대화창에서 이어서 요청하세요.
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One bold magical effect fills each icon from edge to edge, glowing brightly on a dark background, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Every icon is a fusion spell that binds two elements into one, so each icon clearly mixes the colors of both of its elements, one on each side or swirling together, and looks rarer and more powerful than a basic spell. Element colors: fire is orange and red, frost is ice blue and white, lightning is yellow and white, dark is violet and purple, wind is mint and pale teal, earth is ochre and brown, nature is leaf green and lime, light is gold and white.
+```
+
+### 시트 21: 화염 결속 7 · 우박 폭풍 · 영혼 서리
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 마그마 지대 (화염+대지) | 2 | 증기 폭발 (화염+냉기) | 3 | 플라즈마 구 (화염+번개) |
+| 4 | 지옥불 (화염+암흑) | 5 | 불의 회오리 (화염+바람) | 6 | 들불 (화염+자연) |
+| 7 | 태양 플레어 (화염+빛) | 8 | 우박 폭풍 (번개+냉기) | 9 | 영혼 서리 (냉기+암흑) |
+```
+(결속 머리말 네 줄을 여기에 붙이기)
+Icon 1 (top left): a pool of glowing molten lava on cracked dark brown rock, orange cracks spreading and bubbles bursting, fire and earth.
+Icon 2 (top middle): a white cloud of hot steam bursting out of a cracking block of blue ice, orange heat glowing inside, fire and frost.
+Icon 3 (top right): a rolling ball of pink-white plasma wrapped in crackling yellow lightning arcs, flames trailing behind it, fire and lightning.
+Icon 4 (middle left): black and violet flames with a dark purple core burning upward, small purple embers, fire and dark.
+Icon 5 (center): a spinning tornado made of fire, orange flames swirling with mint wind streaks, fire and wind.
+Icon 6 (middle right): a wildfire spreading across green grass and leaves, green poison drops bursting into orange flame, fire and nature.
+Icon 7 (bottom left): a blazing sun flare shooting one long hot beam of gold and orange light across the icon, fire and light.
+Icon 8 (bottom middle): a dark storm cloud raining big white-blue hailstones with yellow lightning forking through it, lightning and frost.
+Icon 9 (bottom right): a violet ghostly soul trapped inside a cracking ice crystal, frozen shards flying off it, frost and dark.
+```
+
+### 시트 22: 냉기·번개 결속 9
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 눈보라 회랑 (냉기+바람) | 2 | 영구 동토 (냉기+대지) | 3 | 서리꽃 (냉기+자연) |
+| 4 | 다이아몬드 더스트 (냉기+빛) | 5 | 검은 번개 (번개+암흑) | 6 | 천둥새 (번개+바람) |
+| 7 | 피뢰 바위 (번개+대지) | 8 | 뇌목 (번개+자연) | 9 | 하늘의 망치 (번개+빛) |
+```
+(결속 머리말 네 줄을 여기에 붙이기)
+Icon 1 (top left): a long corridor of driving snow and mint wind streaks blowing sideways across the icon, frost and wind.
+Icon 2 (top middle): jagged ice spikes and brown rock spikes erupting together from frozen cracked ground, frost and earth.
+Icon 3 (top right): a flower with pale ice crystal petals on a green stem with leaves, frost mist around it, frost and nature.
+Icon 4 (middle left): a cloud of sparkling ice crystals refracting golden light beams in many directions, frost and light.
+Icon 5 (center): a forked lightning bolt that is black and violet with a bright purple edge, dark sparks, lightning and dark.
+Icon 6 (middle right): a large bird made of yellow lightning with spread wings, mint wind trailing behind its wings, lightning and wind.
+Icon 7 (bottom left): a tall brown stone pillar planted in the ground with a yellow lightning bolt striking its tip and arcs jumping off it, lightning and earth.
+Icon 8 (bottom middle): a small green tree with crackling yellow electricity running through its branches and leaves, lightning and nature.
+Icon 9 (bottom right): a giant hammer made of golden holy lightning smashing down from the sky, white light bursting below, lightning and light.
+```
+
+### 시트 23: 암흑·바람·대지·자연 결속 9
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 블랙홀 (대지+암흑) | 2 | 망령 폭풍 (암흑+바람) | 3 | 부패의 늪 (암흑+자연) |
+| 4 | 일식 (암흑+빛) | 5 | 모래 폭풍 (바람+대지) | 6 | 꽃보라 (바람+자연) |
+| 7 | 천상의 깃털 (바람+빛) | 8 | 혜성 (빛+대지) | 9 | 거목의 진격 (대지+자연) |
+```
+(결속 머리말 네 줄을 여기에 붙이기)
+Icon 1 (top left): a black hole with a pitch black center and a swirling violet ring, brown rocks and dust being sucked into it, earth and dark.
+Icon 2 (top middle): a swirling storm of pale violet ghosts with mint wind streaks spinning around, dark and wind.
+Icon 3 (top right): a murky purple and green swamp with bubbles rising and rotten roots, dark and nature.
+Icon 4 (middle left): a solar eclipse, a pitch black disc with a blazing golden corona ring around it on a violet sky, dark and light.
+Icon 5 (center): a swirling storm of ochre sand and dust blowing sideways with mint wind lines, wind and earth.
+Icon 6 (middle right): a whirlwind of pink and green flower petals and leaves spinning, wind and nature.
+Icon 7 (bottom left): glowing golden feathers falling like rain with mint wind lines between them, wind and light.
+Icon 8 (bottom middle): a bright white-gold comet with a long glowing tail plunging diagonally toward brown cracked ground, light and earth.
+Icon 9 (bottom right): enormous green tree roots bursting up out of cracked brown earth in a line, leaves and rocks flying, earth and nature.
+```
+
+### 시트 24: 광합성 · 두 번째 버전 8
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 광합성 (자연+빛) | 2 | 마그마 지대 (버전 2) | 3 | 우박 폭풍 (버전 2) |
+| 4 | 블랙홀 (버전 2) | 5 | 혜성 (버전 2) | 6 | 플라즈마 구 (버전 2) |
+| 7 | 일식 (버전 2) | 8 | 천둥새 (버전 2) | 9 | 증기 폭발 (버전 2) |
+```
+(결속 머리말 네 줄을 여기에 붙이기)
+Icons 2 to 9 are second versions of icons from the earlier sheets: draw each one a little differently from before.
+Icon 1 (top left): a sunflower with golden petals soaking up sunlight and shooting a bright beam of light from its center, green leaves, nature and light.
+Icon 2 (top middle): a lava field seen from above with glowing orange rivers between dark brown rocks, fire and earth.
+Icon 3 (top right): big hailstones falling between two yellow lightning bolts from a heavy dark cloud, lightning and frost.
+Icon 4 (middle left): a black hole seen at an angle with a bright violet accretion disc and rocks spiraling in, earth and dark.
+Icon 5 (center): a comet hitting the ground in a huge golden explosion with brown rocks flying up, light and earth.
+Icon 6 (middle right): a sphere of plasma with a white core, pink flames and yellow lightning swirling around it, fire and lightning.
+Icon 7 (bottom left): a black sun with a golden diamond ring flash at its edge, violet rays around it, dark and light.
+Icon 8 (bottom middle): a lightning bird diving down with its wings folded back, yellow bolts and mint wind around it, lightning and wind.
+Icon 9 (bottom right): a frozen enemy-shaped block of ice exploding in a blast of steam and orange fire, fire and frost.
+```
+
+---
+
 ## 시트가 잘 안 나올 때 (같은 대화에서 이어서 말하기)
 - **칸이 9개가 아니거나 아이콘이 섞이면**: `Redo it as a strict 3x3 grid with exactly nine equal square icons and black gutters.`
 - **사람이나 캐릭터가 나오면**: `Remove all characters. Show only the magic effect itself.`
