@@ -408,7 +408,12 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 #dps .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;border-bottom:1px solid #6a4a2a;padding-bottom:3px}#dps .dh b{font-size:12px;color:#ffe3a0}
 #dps .dr{display:grid;grid-template-columns:1fr auto;gap:0 6px;margin-top:3px}#dps .dr i{grid-column:1/3;height:3px;background:#888;display:block;margin-top:2px}#dps .dr small{grid-column:1/3;color:#c9b48a;font-size:9px}#dps .chip{font-size:9px;padding:0 3px}
 #dps .dv{color:#fff;font-weight:bold}#dps .dn{color:#c9b48a;padding:6px 0}#dps .chip{margin-right:4px}#bDps.on{color:#ffe3a0}
-@media (max-width:600px){#dps{width:200px;font-size:10px}}</style>
+@media (max-width:600px){#dps{width:200px;font-size:10px}}/* results: damage share of the run */
+.dpse{margin-top:12px;text-align:left;background:rgba(0,0,0,.18);border:2px solid var(--line);padding:8px 10px;font-size:12px}
+.dpse>b{margin-right:8px}.dpse .mvp{margin:6px 0;padding:5px 8px;background:rgba(255,215,120,.15);border:1px solid #b8860b}.dpse .mvp em{font-style:normal;color:#b8860b;font-weight:bold;margin-left:4px}
+.dpse .dpr{display:grid;grid-template-columns:minmax(120px,1.3fr) 1fr 48px minmax(80px,auto);gap:8px;align-items:center;margin-top:3px}
+.dpse .dpr i{display:block;height:7px;background:rgba(0,0,0,.25)}.dpse .dpr u{display:block;height:100%}.dpse .dpr span:nth-child(3){text-align:right;font-weight:bold}
+@media (max-width:600px){.dpse .dpr{grid-template-columns:1fr 60px 40px;font-size:11px}.dpse .dpr span.note{display:none}}</style>
 </head>
 <body>
 <div id="app">
@@ -457,53 +462,53 @@ const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
 
 const SP={
- fireball:{n:'파이어볼',el:'fire',cd:1.1,d:'가장 앞선 적에게 불덩이를 날려 작은 폭발을 일으켜요.',v:'2발 발사'},
- pillar:{n:'불기둥',el:'fire',cd:6,d:'적이 몰린 트랙 위에 불 장판을 깔아요.',v:'장판 2개'},
- flamewave:{n:'플레임',el:'fire',cd:5,d:'트랙 1/4 구간을 불길이 휩쓸고 화상을 남겨요.',v:'구간 1/2로 확대'},
- brand:{n:'불씨 낙인',el:'fire',cd:3,d:'낙인 찍힌 적은 맞을 때마다 화상이 쌓여요.',v:'낙인 대상이 죽으면 주변에 옮겨붙음'},
- icespear:{n:'얼음 창',el:'frost',cd:1.6,d:'얼음 창이 적과 주변 적을 꿰뚫고 둔화시켜요.',v:'관통 수 무제한'},
- frostwave:{n:'서리 파동',el:'frost',cd:7,d:'트랙 전체에 냉기를 퍼뜨려 모든 적을 둔화시켜요.',v:'20% 확률로 빙결'},
- icewall:{n:'빙벽',el:'frost',cd:9,d:'트랙에 얼음벽을 세워 걸어오는 적을 막아요. 비행 적은 못 막아요.',v:'벽이 사라질 때 폭발'},
- blizzard:{n:'눈보라',el:'frost',cd:8,d:'구간에 눈보라를 일으켜 지속 피해와 강한 둔화를 줘요.',v:'안의 적이 받는 피해 +20%'},
- chain:{n:'체인 라이트닝',el:'bolt',cd:1.4,d:'번개가 적 사이를 3번 튕겨 다녀요.',v:'튕김 +3'},
- thunder:{n:'낙뢰',el:'bolt',cd:3.5,d:'적이 가장 몰린 곳에 벼락을 떨어뜨려요.',v:'연속 2회'},
- orb:{n:'전격 구체',el:'bolt',cd:0,d:'트랙을 반대로 도는 구체가 닿는 적마다 피해를 줘요.',v:'구체 2개'},
- overcharge:{n:'과충전',el:'bolt',cd:8,d:'8초마다 다음 주문을 한 번 더 시전해요.',v:'두 번 더 시전'},
- curse:{n:'저주',el:'dark',cd:4,d:'적들에게 저주를 걸어 받는 피해를 25% 늘려요.',v:'보스에게 우선 적용'},
- plague:{n:'역병',el:'dark',cd:5,d:'지속 피해를 주고, 걸린 적이 죽으면 주변에 전염돼요.',v:'전염 범위 2배'},
- harvest:{n:'영혼 수확',el:'dark',cd:2,d:'영혼탄을 쏘고, 처치할 때마다 영혼을 모아 이번 판 피해가 계속 늘어요.',v:'영혼 획득량 2배'},
- shadow:{n:'그림자 손',el:'dark',cd:2.5,d:'체력이 낮은 적을 붙잡아 즉사시켜요.',v:'보스에게 최대 체력 2.5% 피해'},
- gust:{n:'돌풍',el:'wind',cd:1.3,d:'바람 칼날로 앞선 적을 베고 뒤로 밀쳐내요.',v:'칼날 2개'},
- tornado:{n:'회오리',el:'wind',cd:6,d:'트랙을 거슬러 가는 회오리가 적을 휘감아 밀어내요.',v:'회오리 2개'},
- gale:{n:'칼바람',el:'wind',cd:2.4,d:'보이지 않는 칼바람이 적 여럿을 베어요. 보호막을 무시해요.',v:'대상 2배'},
- tailwind:{n:'순풍',el:'wind',cd:10,d:'잠깐 동안 모든 주문의 쿨타임이 더 빨리 돌아요.',v:'가속 30% → 60%'},
- stone:{n:'바위 투척',el:'earth',cd:1.8,d:'무거운 바위를 던져 큰 피해를 주고 잠깐 기절시켜요.',v:'바위가 부서져 파편이 튐'},
- quake:{n:'지진',el:'earth',cd:7,d:'땅을 흔들어 걷는 적 모두에게 피해를 주고 기절시켜요. 비행 적은 못 맞혀요.',v:'기절 시간 2배'},
- spikes:{n:'가시 바위',el:'earth',cd:5,d:'적이 몰린 곳에 바위 가시를 솟게 해 지나가는 적을 찌르고 늦춰요.',v:'가시 지대 2개'},
- boulder:{n:'굴림돌',el:'earth',cd:9,d:'거대한 바위가 트랙을 거슬러 한 바퀴 굴러가며 걷는 적을 모두 깔아뭉개요.',v:'바위 2개'},
- thorn:{n:'가시 씨앗',el:'nature',cd:1.5,d:'가시 씨앗을 쏴서 맞은 적과 주변 적에게 독을 쌓아요.',v:'씨앗 2개'},
- vines:{n:'얽힘 덩굴',el:'nature',cd:6,d:'적이 몰린 곳에 덩굴을 깔아 들어온 적을 묶고 조여요.',v:'덩굴 2곳'},
- bloom:{n:'개화',el:'nature',cd:5,d:'적 사이에 꽃봉오리를 심어요. 잠시 뒤 활짝 피며 터져 독을 흩뿌려요.',v:'꽃 2송이'},
- grove:{n:'세계수의 가호',el:'nature',cd:12,d:'잠깐 동안 적이 쓰러질 때마다 덩굴이 옆의 적에게 튀어요.',v:'지속 6초 → 9초'},
- ray:{n:'빛줄기',el:'light',cd:1.2,d:'가장 앞선 적을 빛으로 꿰뚫어요. 언데드에게 강하고, 투명한 적도 맞혀요.',v:'빛줄기 2개'},
- halo:{n:'후광',el:'light',cd:7,d:'트랙 전체에 성스러운 빛을 퍼뜨려 보호막을 벗기고 투명한 적을 드러내요.',v:'언데드에게 피해 3배'},
- smite:{n:'심판의 빛',el:'light',cd:4,d:'체력이 가장 많은 적에게 하늘에서 빛기둥을 내리꽂아요.',v:'주변에도 충격 피해'},
- sanct:{n:'성역',el:'light',cd:12,d:'잠깐 동안 모든 주문의 피해가 늘어나요.',v:'피해 +25% → +40%'},
+ fireball:{n:'파이어볼',el:'fire',cd:1.1,d:'가장 앞선 적에게 불덩이를 날려 작은 폭발을 일으킴.',v:'2발 발사'},
+ pillar:{n:'불기둥',el:'fire',cd:6,d:'적이 몰린 트랙 위에 불 장판을 펼침.',v:'장판 2개'},
+ flamewave:{n:'플레임',el:'fire',cd:5,d:'트랙 1/4 구간을 불길이 휩쓸고 화상을 남김.',v:'구간 1/2로 확대'},
+ brand:{n:'불씨 낙인',el:'fire',cd:3,d:'낙인 찍힌 적은 맞을 때마다 화상이 쌓임.',v:'낙인 대상이 죽으면 주변에 옮겨붙음'},
+ icespear:{n:'얼음 창',el:'frost',cd:1.6,d:'얼음 창이 적과 주변 적을 꿰뚫고 둔화시킴.',v:'관통 수 무제한'},
+ frostwave:{n:'서리 파동',el:'frost',cd:7,d:'트랙 전체에 냉기를 퍼뜨려 모든 적을 둔화시킴.',v:'20% 확률로 빙결'},
+ icewall:{n:'빙벽',el:'frost',cd:9,d:'트랙에 얼음벽을 세워 걸어오는 적을 막음. 비행 적은 못 막음.',v:'벽이 사라질 때 폭발'},
+ blizzard:{n:'눈보라',el:'frost',cd:8,d:'구간에 눈보라를 일으켜 지속 피해와 강한 둔화를 줌.',v:'안의 적이 받는 피해 +20%'},
+ chain:{n:'체인 라이트닝',el:'bolt',cd:1.4,d:'번개가 적 사이를 3번 튕겨 다님.',v:'튕김 +3'},
+ thunder:{n:'낙뢰',el:'bolt',cd:3.5,d:'적이 가장 몰린 곳에 벼락을 떨어뜨림.',v:'연속 2회'},
+ orb:{n:'전격 구체',el:'bolt',cd:0,d:'트랙을 반대로 도는 구체가 닿는 적마다 피해를 줌.',v:'구체 2개'},
+ overcharge:{n:'과충전',el:'bolt',cd:8,d:'8초마다 다음 주문을 한 번 더 시전함.',v:'두 번 더 시전'},
+ curse:{n:'저주',el:'dark',cd:4,d:'적들에게 저주를 걸어 받는 피해를 25% 늘림.',v:'보스에게 우선 적용'},
+ plague:{n:'역병',el:'dark',cd:5,d:'지속 피해를 주고, 걸린 적이 죽으면 주변에 전염됨.',v:'전염 범위 2배'},
+ harvest:{n:'영혼 수확',el:'dark',cd:2,d:'영혼탄을 쏘고, 처치할 때마다 영혼을 모아 이번 판 피해가 계속 늘어남.',v:'영혼 획득량 2배'},
+ shadow:{n:'그림자 손',el:'dark',cd:2.5,d:'체력이 낮은 적을 붙잡아 즉사시킴.',v:'보스에게 최대 체력 2.5% 피해'},
+ gust:{n:'돌풍',el:'wind',cd:1.3,d:'바람 칼날로 앞선 적을 베고 뒤로 밀쳐냄.',v:'칼날 2개'},
+ tornado:{n:'회오리',el:'wind',cd:6,d:'트랙을 거슬러 가는 회오리가 적을 휘감아 밀어냄.',v:'회오리 2개'},
+ gale:{n:'칼바람',el:'wind',cd:2.4,d:'보이지 않는 칼바람이 적 여럿을 벰. 보호막 무시.',v:'대상 2배'},
+ tailwind:{n:'순풍',el:'wind',cd:10,d:'잠깐 동안 모든 주문의 쿨타임이 더 빨리 돎.',v:'가속 30% → 60%'},
+ stone:{n:'바위 투척',el:'earth',cd:1.8,d:'무거운 바위를 던져 큰 피해를 주고 잠깐 기절시킴.',v:'바위가 부서져 파편이 튐'},
+ quake:{n:'지진',el:'earth',cd:7,d:'땅을 흔들어 걷는 적 모두에게 피해를 주고 기절시킴. 비행 적은 못 맞힘.',v:'기절 시간 2배'},
+ spikes:{n:'가시 바위',el:'earth',cd:5,d:'적이 몰린 곳에 바위 가시를 솟게 해 지나가는 적을 찌르고 늦춤.',v:'가시 지대 2개'},
+ boulder:{n:'굴림돌',el:'earth',cd:9,d:'거대한 바위가 트랙을 거슬러 한 바퀴 굴러가며 걷는 적을 모두 깔아뭉갬.',v:'바위 2개'},
+ thorn:{n:'가시 씨앗',el:'nature',cd:1.5,d:'가시 씨앗을 쏴서 맞은 적과 주변 적에게 독을 쌓음.',v:'씨앗 2개'},
+ vines:{n:'얽힘 덩굴',el:'nature',cd:6,d:'적이 몰린 곳에 덩굴을 깔아 들어온 적을 묶고 조임.',v:'덩굴 2곳'},
+ bloom:{n:'개화',el:'nature',cd:5,d:'적 사이에 꽃봉오리를 심음. 잠시 뒤 활짝 피며 터져 독을 흩뿌림.',v:'꽃 2송이'},
+ grove:{n:'세계수의 가호',el:'nature',cd:12,d:'잠깐 동안 적이 쓰러질 때마다 덩굴이 옆의 적에게 튐.',v:'지속 6초 → 9초'},
+ ray:{n:'빛줄기',el:'light',cd:1.2,d:'가장 앞선 적을 빛으로 꿰뚫음. 언데드에게 강하고, 투명한 적도 맞힘.',v:'빛줄기 2개'},
+ halo:{n:'후광',el:'light',cd:7,d:'트랙 전체에 성스러운 빛을 퍼뜨려 보호막을 벗기고 투명한 적을 드러냄.',v:'언데드에게 피해 3배'},
+ smite:{n:'심판의 빛',el:'light',cd:4,d:'체력이 가장 많은 적에게 하늘에서 빛기둥을 내리꽂음.',v:'주변에도 충격 피해'},
+ sanct:{n:'성역',el:'light',cd:12,d:'잠깐 동안 모든 주문의 피해가 늘어남.',v:'피해 +25% → +40%'},
  // fifth spell per element (2026-12-15): each fills a gap of its element
- beacon:{n:'봉화',el:'fire',cd:12,d:'잠깐 동안 화상 걸린 적이 받는 모든 피해가 늘어나요.',v:'피해 +15% → +25%'},
- frostcore:{n:'서리 핵',el:'frost',cd:6,d:'체력이 가장 많은 적에게 얼음 핵을 박아, 받은 냉기 피해를 모았다가 터뜨려요.',v:'보스에게 폭발 2배'},
- mark:{n:'전류 표식',el:'bolt',cd:4,d:'적에게 표식을 남겨요. 번개에 맞을 때마다 충전되고, 5번 쌓이면 크게 방전해요.',v:'보스는 충전 2배'},
- terror:{n:'공포',el:'dark',cd:9,d:'가장 앞선 적들이 겁에 질려 트랙을 거꾸로 달아나요.',v:'대상 5명 → 8명'},
- vacuum:{n:'진공',el:'wind',cd:8,d:'적이 몰린 곳으로 주변 적을 빨아들여 잠깐 붙잡아요. 비행 적도 끌려와요.',v:'범위 1.5배'},
- titan:{n:'거신의 주먹',el:'earth',cd:10,d:'체력이 가장 많은 적에게 거대한 바위 주먹을 내리꽂아요. 석화돼도 쿨타임이 돌아요.',v:'주변에 충격파'},
- flytrap:{n:'식인꽃',el:'nature',cd:10,d:'트랙 옆에 식인꽃을 심어요. 지나가는 적을 물고, 독이 많이 쌓인 적은 삼켜요.',v:'꽃 2송이'},
- prism:{n:'프리즘',el:'light',cd:4,d:'적이 몰린 곳에 프리즘을 띄워 빛을 여러 갈래로 쪼개 쏴요.',v:'갈래 +3'},
- meteor:{n:'메테오',el:'fire',cd:3,evo:1,d:'거대한 운석이 떨어져 폭발하고 불 장판을 남겨요.'},
- judgement:{n:'뇌신의 심판',el:'bolt',cd:1.8,evo:1,d:'7번 튕기고, 튕길 때마다 벼락이 함께 떨어져요.'},
- iceage:{n:'빙하기',el:'frost',cd:5,evo:1,d:'모든 적에게 큰 피해를 주고 얼려버려요.'},
- lich:{n:'리치의 계약',el:'dark',cd:1.6,evo:1,d:'영혼을 더 많이 거두고 터지는 영혼탄을 5발씩 쏴요.'},
- tempest:{n:'대폭풍',el:'wind',cd:1.3,evo:1,d:'칼날 3개가 적을 베고, 맞은 자리에 돌개바람이 터져 주변 적까지 멀리 날려보내요.'},
- cataclysm:{n:'대격변',el:'earth',cd:5,evo:1,d:'땅이 갈라져 모든 적에게 큰 피해를 주고 기절시켜요. 하늘의 적도 떨어뜨려요.'},
+ beacon:{n:'봉화',el:'fire',cd:12,d:'잠깐 동안 화상 걸린 적이 받는 모든 피해가 늘어남.',v:'피해 +15% → +25%'},
+ frostcore:{n:'서리 핵',el:'frost',cd:6,d:'체력이 가장 많은 적에게 얼음 핵을 박아, 받은 냉기 피해를 모았다가 터뜨림.',v:'보스에게 폭발 2배'},
+ mark:{n:'전류 표식',el:'bolt',cd:4,d:'적에게 표식을 남김. 번개에 맞을 때마다 충전되고, 5번 쌓이면 크게 방전함.',v:'보스는 충전 2배'},
+ terror:{n:'공포',el:'dark',cd:9,d:'가장 앞선 적들이 겁에 질려 트랙을 거꾸로 달아남.',v:'대상 5명 → 8명'},
+ vacuum:{n:'진공',el:'wind',cd:8,d:'적이 몰린 곳으로 주변 적을 빨아들여 잠깐 붙잡음. 비행 적도 끌려옴.',v:'범위 1.5배'},
+ titan:{n:'거신의 주먹',el:'earth',cd:10,d:'체력이 가장 많은 적에게 거대한 바위 주먹을 내리꽂음. 석화돼도 쿨타임이 돎.',v:'주변에 충격파'},
+ flytrap:{n:'식인꽃',el:'nature',cd:10,d:'트랙 옆에 식인꽃을 심음. 지나가는 적을 물고, 독이 많이 쌓인 적은 삼킴.',v:'꽃 2송이'},
+ prism:{n:'프리즘',el:'light',cd:4,d:'적이 몰린 곳에 프리즘을 띄워 빛을 여러 갈래로 쪼개 쏨.',v:'갈래 +3'},
+ meteor:{n:'메테오',el:'fire',cd:3,evo:1,d:'거대한 운석이 떨어져 폭발하고 불 장판을 남김.'},
+ judgement:{n:'뇌신의 심판',el:'bolt',cd:1.8,evo:1,d:'7번 튕기고, 튕길 때마다 벼락이 함께 떨어짐.'},
+ iceage:{n:'빙하기',el:'frost',cd:5,evo:1,d:'모든 적에게 큰 피해를 주고 얼려버림.'},
+ lich:{n:'리치의 계약',el:'dark',cd:1.6,evo:1,d:'영혼을 더 많이 거두고 터지는 영혼탄을 5발씩 쏨.'},
+ tempest:{n:'대폭풍',el:'wind',cd:1.3,evo:1,d:'칼날 3개가 적을 베고, 맞은 자리에 돌개바람이 터져 주변 적까지 멀리 날려보냄.'},
+ cataclysm:{n:'대격변',el:'earth',cd:5,evo:1,d:'땅이 갈라져 모든 적에게 큰 피해를 주고 기절시킴. 하늘의 적도 떨어뜨림.'},
 };
 const EVO=[{from:'fireball',to:'meteor',p:'sealfire'},{from:'chain',to:'judgement',p:'split'},{from:'frostwave',to:'iceage',p:'duration'},{from:'harvest',to:'lich',p:'power'},{from:'gust',to:'tempest',p:'haste'},{from:'quake',to:'cataclysm',p:'area'}];
 const BASE=Object.keys(SP).filter(k=>!SP[k].evo);
@@ -549,51 +554,51 @@ const PAIRS=[['fire','frost','steam','증기 폭발','빙결된 적이 화염에
 const n0=x=>Math.round(x);
 const INFO={
  fireball:{tr:'화염. 투사체.',f:'"불은 언제나 먼저 도착한다."',t:(lv,L)=>`가장 앞선 적에게 불덩이를 ${lv>=5?'2발 ':''}던져 피해 ${n0(14*L)}, 주변에 폭발 피해 ${n0(7*L)}.`},
- meteor:{tr:'화염. 진화.',f:'"하늘이 대답했다."',t:(lv,L)=>`적이 가장 몰린 곳에 운석을 떨어뜨려 범위 피해 ${n0(24*L)}. 3초 동안 불 장판(초당 ${n0(10*L)})을 남겨요.`},
+ meteor:{tr:'화염. 진화.',f:'"하늘이 대답했다."',t:(lv,L)=>`적이 가장 몰린 곳에 운석을 떨어뜨려 범위 피해 ${n0(24*L)}. 3초 동안 불 장판(초당 ${n0(10*L)})을 남김.`},
  pillar:{tr:'화염. 장판.',f:'"그 길로는 아무도 지나가지 못했다."',t:(lv,L)=>`적이 몰린 트랙 위에 불기둥 ${lv>=5?2:1}개를 5초 동안 세워, 지나가는 적에게 초당 피해 ${n0(9*L)}.`},
  flamewave:{tr:'화염. 광역.',f:'"불길은 원을 따라 달린다."',t:(lv,L)=>`트랙 ${lv>=5?'1/2':'1/4'} 구간을 휩쓸어 피해 ${n0(13*L)}, 화상 1중첩.`},
- brand:{tr:'화염. 표식.',f:'"한번 찍힌 표식은 꺼지지 않는다."',t:(lv,L)=>`적 ${3+(lv>>1)}명에게 6초 동안 낙인. 낙인 찍힌 적은 맞을 때마다 화상이 1중첩 쌓여요.`},
+ brand:{tr:'화염. 표식.',f:'"한번 찍힌 표식은 꺼지지 않는다."',t:(lv,L)=>`적 ${3+(lv>>1)}명에게 6초 동안 낙인. 낙인 찍힌 적은 맞을 때마다 화상이 1중첩 쌓임.`},
  icespear:{tr:'냉기. 투사체. 관통.',f:'"얼음은 기다릴 줄 안다."',t:(lv,L)=>`가장 앞선 적과 주변 적 ${lv>=5?'전부':(2+lv)+'명'}을 꿰뚫어 피해 ${n0(20*L)}, 1.5초 동안 30% 둔화.`},
  frostwave:{tr:'냉기. 광역.',f:'"숨결마저 얼어붙었다."',t:(lv,L)=>`트랙 위 모든 적에게 피해 ${n0(5*L)}, 3초 동안 40% 둔화.${lv>=5?' 20% 확률로 빙결.':''}`},
  iceage:{tr:'냉기. 진화.',f:'"세상이 멈췄다. 마법사만 빼고."',t:(lv,L)=>`모든 적에게 피해 ${n0(12*L)}을 주고 2초 동안 빙결.`},
- icewall:{tr:'냉기. 설치.',f:'"여기서부턴 못 간다."',t:(lv,L)=>`가장 앞선 적 앞에 ${(3+.5*lv).toFixed(1)}초 동안 빙벽을 세워 걷는 적을 막아요. 비행 적은 넘어가고, 보스는 벽을 부숴요.`},
+ icewall:{tr:'냉기. 설치.',f:'"여기서부턴 못 간다."',t:(lv,L)=>`가장 앞선 적 앞에 ${(3+.5*lv).toFixed(1)}초 동안 빙벽을 세워 걷는 적을 막음. 비행 적은 넘어가고, 보스는 벽을 부숨.`},
  blizzard:{tr:'냉기. 장판.',f:'"하얀 침묵이 내려앉았다."',t:(lv,L)=>`5초 동안 눈보라 구역을 만들어 초당 피해 ${n0(5*L)}, 60% 둔화.`},
  chain:{tr:'번개. 연쇄.',f:'"번개는 옆으로 튈 뿐이다."',t:(lv,L)=>`앞선 적에게 번개를 쏴 ${3+(lv>=5?3:0)}번 튕기며 각각 피해 ${n0(12*L)}.`},
  judgement:{tr:'번개. 진화.',f:'"하늘의 판결은 항소할 수 없다."',t:(lv,L)=>`7번 튕기며 피해 ${n0(12*L)}, 튕길 때마다 주변에 벼락 피해 ${n0(6*L)}.`},
  thunder:{tr:'번개. 광역.',f:'"구름 한 점 없는 하늘이었다."',t:(lv,L)=>`적이 가장 몰린 곳에 벼락을 ${lv>=5?2:1}번 떨어뜨려 범위 피해 ${n0(24*L)}.`},
  orb:{tr:'번개. 지속.',f:'"작은 태양이 거꾸로 돈다."',t:(lv,L)=>`트랙을 반대로 도는 구체 ${lv>=5?2:1}개가 닿는 적마다 피해 ${n0(5*L)}.`},
- overcharge:{tr:'번개. 보조.',f:'"한 번 더. 더 세게."',t:(lv,L)=>`8초마다 다음 주문을 ${lv>=5?'두 번':'한 번'} 더 시전해요.`},
- curse:{tr:'암흑. 저주.',f:'"그 이름을 부르지 마라."',t:(lv,L)=>`적 ${3+lv}명에게 피해 ${n0(8*L)}, 6초 동안 저주. 저주 걸린 적은 받는 피해 +25%.${lv>=5?' 보스에게 먼저 걸어요.':''}`},
- plague:{tr:'암흑. 지속 피해.',f:'"한 마리가 쓰러지면, 옆의 놈도 기침을 한다."',t:(lv,L)=>`적 ${3+(lv>>1)}명을 6초 동안 감염시켜 초당 피해 ${n0(8*L)}. 감염된 적이 죽으면 주변 3명에게 옮아요.`},
+ overcharge:{tr:'번개. 보조.',f:'"한 번 더. 더 세게."',t:(lv,L)=>`8초마다 다음 주문을 ${lv>=5?'두 번':'한 번'} 더 시전함.`},
+ curse:{tr:'암흑. 저주.',f:'"그 이름을 부르지 마라."',t:(lv,L)=>`적 ${3+lv}명에게 피해 ${n0(8*L)}, 6초 동안 저주. 저주 걸린 적은 받는 피해 +25%.${lv>=5?' 보스 우선.':''}`},
+ plague:{tr:'암흑. 지속 피해.',f:'"한 마리가 쓰러지면, 옆의 놈도 기침을 한다."',t:(lv,L)=>`적 ${3+(lv>>1)}명을 6초 동안 감염시켜 초당 피해 ${n0(8*L)}. 감염된 적이 죽으면 주변 3명에게 옮음.`},
  harvest:{tr:'암흑. 성장.',f:'"버려지는 것은 없다."',t:(lv,L)=>`영혼탄 2발로 각각 피해 ${n0(12*L)}. 적을 처치할 때마다 영혼을 ${lv>=5?2:1}개 얻고, 영혼 40개마다 피해 +1%.`},
- lich:{tr:'암흑. 진화.',f:'"죽음과 계약했다. 조건은 내가 정했다."',t:(lv,L)=>`영혼탄을 5발씩 쏘고(각 피해 ${n0(12*L)}, 터질 때 주변 피해 ${n0(6*L)}), 영혼을 2배로 거둬요.`},
- shadow:{tr:'암흑. 처형.',f:'"그림자는 약한 자를 먼저 안다."',t:(lv,L)=>`체력 ${n0((.12+.02*lv)*100)}% 이하인 적 2명을 즉사시켜요. 없으면 가장 약한 적 2명에게 피해 ${n0(16*L)}.${lv>=5?' 보스에게 최대 체력 2.5% 피해.':''}`},
- gust:{tr:'바람. 투사체. 밀치기.',f:'"바람은 등을 떠민다. 적의 등은 반대로."',t:(lv,L)=>`가장 앞선 적에게 바람 칼날을 ${lv>=5?'2개 ':''}날려 맞은 적과 바로 옆 2명에게 피해 ${n0(15*L)}, 모두 뒤로 밀쳐내요.`},
- tempest:{tr:'바람. 진화.',f:'"폭풍의 눈은 고요하다. 나머지는 아니다."',t:(lv,L)=>`칼날 3개로 각각 피해 ${n0(13*L)}. 맞은 자리에 돌개바람이 터져 주변 적에게 피해 ${n0(6*L)}, 모두 멀리 날려보내요.`},
- tornado:{tr:'바람. 이동 장판.',f:'"돌고, 돌고, 또 돈다."',t:(lv,L)=>`회오리 ${lv>=5?2:1}개가 4초 동안 트랙을 거슬러 가며 닿은 적에게 0.5초마다 피해 ${n0(7*L)}, 조금씩 밀어내요.`},
- gale:{tr:'바람. 다중. 관통.',f:'"보이지 않는 칼이 제일 무섭다."',t:(lv,L)=>`적 ${(3+lv)*(lv>=5?2:1)}명을 베어 피해 ${n0(10*L)}. 보스가 있으면 먼저 베고, 보호막을 무시해요.`},
- tailwind:{tr:'바람. 보조.',f:'"바람을 등에 업으면 말도 빨라진다."',t:(lv,L)=>`4초 동안 모든 주문의 쿨타임이 ${lv>=5?60:30}% 더 빨리 돌아요.`},
+ lich:{tr:'암흑. 진화.',f:'"죽음과 계약했다. 조건은 내가 정했다."',t:(lv,L)=>`영혼탄을 5발씩 쏘고(각 피해 ${n0(12*L)}, 터질 때 주변 피해 ${n0(6*L)}), 영혼을 2배로 거둠.`},
+ shadow:{tr:'암흑. 처형.',f:'"그림자는 약한 자를 먼저 안다."',t:(lv,L)=>`체력 ${n0((.12+.02*lv)*100)}% 이하인 적 2명을 즉사시킴. 없으면 가장 약한 적 2명에게 피해 ${n0(16*L)}.${lv>=5?' 보스에게 최대 체력 2.5% 피해.':''}`},
+ gust:{tr:'바람. 투사체. 밀치기.',f:'"바람은 등을 떠민다. 적의 등은 반대로."',t:(lv,L)=>`가장 앞선 적에게 바람 칼날을 ${lv>=5?'2개 ':''}날려 맞은 적과 바로 옆 2명에게 피해 ${n0(15*L)}, 모두 뒤로 밀쳐냄.`},
+ tempest:{tr:'바람. 진화.',f:'"폭풍의 눈은 고요하다. 나머지는 아니다."',t:(lv,L)=>`칼날 3개로 각각 피해 ${n0(13*L)}. 맞은 자리에 돌개바람이 터져 주변 적에게 피해 ${n0(6*L)}, 모두 멀리 날려보냄.`},
+ tornado:{tr:'바람. 이동 장판.',f:'"돌고, 돌고, 또 돈다."',t:(lv,L)=>`회오리 ${lv>=5?2:1}개가 4초 동안 트랙을 거슬러 가며 닿은 적에게 0.5초마다 피해 ${n0(7*L)}, 조금씩 밀어냄.`},
+ gale:{tr:'바람. 다중. 관통.',f:'"보이지 않는 칼이 제일 무섭다."',t:(lv,L)=>`적 ${(3+lv)*(lv>=5?2:1)}명을 베어 피해 ${n0(10*L)}. 보스가 있으면 먼저 베고, 보호막 무시.`},
+ tailwind:{tr:'바람. 보조.',f:'"바람을 등에 업으면 말도 빨라진다."',t:(lv,L)=>`4초 동안 모든 주문의 쿨타임이 ${lv>=5?60:30}% 더 빨리 돎.`},
  stone:{tr:'대지. 투사체. 기절.',f:'"돌은 설득하지 않는다."',t:(lv,L)=>`앞선 적에게 바위를 던져 피해 ${n0(30*L)}(보스·정예에게 2배), 0.5초 기절. 주변에 충격 피해 ${n0(10*L)}.${lv>=5?` 바위가 부서져 주변 3명에게 파편 피해 ${n0(12*L)}.`:''}`},
- quake:{tr:'대지. 광역. 기절.',f:'"땅이 한 번 숨을 쉬었다."',t:(lv,L)=>`걷는 적 모두에게 피해 ${n0(12*L)}, ${lv>=5?'1.2':'0.6'}초 기절. 비행 적은 못 맞혀요.`},
- cataclysm:{tr:'대지. 진화.',f:'"대지가 등을 돌렸다."',t:(lv,L)=>`모든 적에게 피해 ${n0(15*L)}, 1.2초 기절. 비행 적도 맞혀요.`},
+ quake:{tr:'대지. 광역. 기절.',f:'"땅이 한 번 숨을 쉬었다."',t:(lv,L)=>`걷는 적 모두에게 피해 ${n0(12*L)}, ${lv>=5?'1.2':'0.6'}초 기절. 비행 적은 못 맞힘.`},
+ cataclysm:{tr:'대지. 진화.',f:'"대지가 등을 돌렸다."',t:(lv,L)=>`모든 적에게 피해 ${n0(15*L)}, 1.2초 기절. 비행 적도 맞힘.`},
  spikes:{tr:'대지. 장판.',f:'"이 길은 발바닥부터 아프다."',t:(lv,L)=>`적이 몰린 곳에 가시 지대 ${lv>=5?2:1}개를 4초 동안 세워 걷는 적에게 초당 피해 ${n0(9*L)}, 25% 둔화.`},
  boulder:{tr:'대지. 굴리기.',f:'"비켜라. 아니, 늦었다."',t:(lv,L)=>`바위 ${lv>=5?2:1}개가 트랙을 거슬러 한 바퀴 굴러가며 걷는 적마다 피해 ${n0(14*L)}, 0.4초 기절.`},
  thorn:{tr:'자연. 투사체. 독.',f:'"작은 씨앗일수록 깊이 박힌다."',t:(lv,L)=>`앞선 적에게 가시 씨앗을 ${lv>=5?'2개 ':''}쏴 피해 ${n0(13*L)}, 맞은 적과 주변 2명에게 독 2중첩.`},
- vines:{tr:'자연. 장판. 속박.',f:'"숲은 손님을 놓아주지 않는다."',t:(lv,L)=>`적이 몰린 곳 ${lv>=5?2:1}군데에 5초 동안 덩굴을 깔아요. 들어온 적은 1초 동안 묶이고 초당 피해 ${n0(7*L)}. 비행 적은 못 묶어요.`},
+ vines:{tr:'자연. 장판. 속박.',f:'"숲은 손님을 놓아주지 않는다."',t:(lv,L)=>`적이 몰린 곳 ${lv>=5?2:1}군데에 5초 동안 덩굴 장판. 들어온 적은 1초 동안 묶이고 초당 피해 ${n0(7*L)}. 비행 적은 못 묶음.`},
  bloom:{tr:'자연. 광역. 독.',f:'"피어나는 순간이 가장 아름답고, 가장 위험하다."',t:(lv,L)=>`꽃봉오리 ${lv>=5?2:1}개를 심어 0.8초 뒤 터뜨려 범위 피해 ${n0(22*L)}, 독 2중첩.`},
  grove:{tr:'자연. 보조.',f:'"쓰러진 것은 숲의 거름이 된다."',t:(lv,L)=>`${lv>=5?9:6}초 동안 적이 쓰러질 때마다 덩굴이 옆의 적 2명에게 튀어 피해 ${n0(10*L)}, 독 1중첩.`},
  ray:{tr:'빛. 관통. 언데드 특효.',f:'"빛은 숨을 곳을 남기지 않는다."',t:(lv,L)=>`앞선 적 ${lv>=5?2:1}명을 빛줄기로 꿰뚫어 피해 ${n0(15*L)}. 투명한 적도 맞히고, 언데드에게 1.5배.`},
- halo:{tr:'빛. 광역. 정화.',f:'"후광 아래에선 가면도 벗겨진다."',t:(lv,L)=>`트랙 위 모든 적에게 피해 ${n0(7*L)}, 보호막을 벗기고 투명한 적을 드러내요.${lv>=5?' 언데드에게 3배.':''}`},
+ halo:{tr:'빛. 광역. 정화.',f:'"후광 아래에선 가면도 벗겨진다."',t:(lv,L)=>`트랙 위 모든 적에게 피해 ${n0(7*L)}, 보호막을 벗기고 투명한 적을 드러냄.${lv>=5?' 언데드에게 3배.':''}`},
  smite:{tr:'빛. 단일. 처단.',f:'"가장 큰 죄에 가장 큰 빛을."',t:(lv,L)=>`체력이 가장 많은 적에게 빛기둥을 내려 피해 ${n0(40*L)}.${lv>=5?` 주변 적에게도 피해 ${n0(14*L)}.`:''}`},
  sanct:{tr:'빛. 보조.',f:'"이 원 안에서 마법은 더 밝게 탄다."',t:(lv,L)=>`4초 동안 모든 피해 +${lv>=5?40:25}%.`},
  beacon:{tr:'화염. 보조. 약화.',f:'"불이 오르면, 모두가 그곳을 본다."',t:(lv,L)=>`6초 동안 화상 걸린 적이 받는 모든 속성 피해 +${lv>=5?25:15}%.`},
- frostcore:{tr:'냉기. 단일. 누적.',f:'"차가움은 쌓이고, 언젠가 깨진다."',t:(lv,L)=>`체력이 가장 많은 적에게 얼음 핵(피해 ${n0(12*L)}). 4초 동안 그 적이 받은 냉기 피해의 50%와 ${n0(25*L)}을 더해 터져요.${lv>=5?' 보스에게 폭발 2배.':''}`},
+ frostcore:{tr:'냉기. 단일. 누적.',f:'"차가움은 쌓이고, 언젠가 깨진다."',t:(lv,L)=>`체력이 가장 많은 적에게 얼음 핵(피해 ${n0(12*L)}). 4초 동안 그 적이 받은 냉기 피해의 50%와 ${n0(25*L)}을 더해 터짐.${lv>=5?' 보스에게 폭발 2배.':''}`},
  mark:{tr:'번개. 표식. 충전.',f:'"번개는 같은 곳에 두 번 떨어진다. 다섯 번도."',t:(lv,L)=>`앞선 적(보스·정예 먼저)에게 8초 표식, 피해 ${n0(10*L)}. 번개에 맞을 때마다 충전, 5번이면 방전 피해 ${n0(45*L)}.${lv>=5?' 보스는 충전 2배.':''}`},
- terror:{tr:'암흑. 제어.',f:'"도망치는 발소리가 제일 크다."',t:(lv,L)=>`가장 앞선 적 ${lv>=5?8:5}명에게 피해 ${n0(6*L)}, 2초 동안 겁에 질려 트랙을 거꾸로 달아나요. 보스는 안 걸려요.`},
- vacuum:{tr:'바람. 제어. 모으기.',f:'"바람이 숨을 들이켰다."',t:(lv,L)=>`적이 몰린 곳 주변 ${lv>=5?'넓은 범위의 ':''}적을 한 점으로 빨아들여 피해 ${n0(8*L)}, 2초 동안 붙잡아요. 보스는 끌려오지 않아요.`},
- titan:{tr:'대지. 단일. 기절.',f:'"산이 주먹을 쥐었다."',t:(lv,L)=>`체력이 가장 많은 적(보스 먼저)에게 바위 주먹으로 피해 ${n0(75*L)}, 1초 기절.${lv>=5?` 주변에 충격파 피해 ${n0(18*L)}.`:''} 석화돼도 쿨타임이 돌아요.`},
- flytrap:{tr:'자연. 설치. 처형.',f:'"배가 고픈 꽃도 있다."',t:(lv,L)=>`트랙 옆에 식인꽃 ${lv>=5?2:1}송이를 10초 동안 심어요. 0.6초마다 가까운 적을 물어 피해 ${n0(16*L)}, 독 6중첩 이상인 적은 삼켜요(정예·보스·묵직한 적 제외).`},
- prism:{tr:'빛. 광역. 갈래.',f:'"한 줄기 빛에도 일곱 색이 숨어 있다."',t:(lv,L)=>`적이 몰린 곳에 프리즘을 띄워 빛을 ${lv>=5?8:5}갈래로 쪼개 쏴요. 갈래마다 피해 ${n0(20*L)}.`},
+ terror:{tr:'암흑. 제어.',f:'"도망치는 발소리가 제일 크다."',t:(lv,L)=>`가장 앞선 적 ${lv>=5?8:5}명에게 피해 ${n0(6*L)}, 2초 동안 겁에 질려 트랙을 거꾸로 달아남. 보스는 안 걸림.`},
+ vacuum:{tr:'바람. 제어. 모으기.',f:'"바람이 숨을 들이켰다."',t:(lv,L)=>`적이 몰린 곳 주변 ${lv>=5?'넓은 범위의 ':''}적을 한 점으로 빨아들여 피해 ${n0(8*L)}, 2초 동안 붙잡음. 보스는 끌려오지 않음.`},
+ titan:{tr:'대지. 단일. 기절.',f:'"산이 주먹을 쥐었다."',t:(lv,L)=>`체력이 가장 많은 적(보스 먼저)에게 바위 주먹으로 피해 ${n0(75*L)}, 1초 기절.${lv>=5?` 주변에 충격파 피해 ${n0(18*L)}.`:''} 석화돼도 쿨타임이 돎.`},
+ flytrap:{tr:'자연. 설치. 처형.',f:'"배가 고픈 꽃도 있다."',t:(lv,L)=>`트랙 옆에 식인꽃 ${lv>=5?2:1}송이를 10초 동안 심음. 0.6초마다 가까운 적을 물어 피해 ${n0(16*L)}, 독 6중첩 이상인 적은 삼킴(정예·보스·묵직한 적 제외).`},
+ prism:{tr:'빛. 광역. 갈래.',f:'"한 줄기 빛에도 일곱 색이 숨어 있다."',t:(lv,L)=>`적이 몰린 곳에 프리즘을 띄워 빛을 ${lv>=5?8:5}갈래로 쪼개 쏨. 갈래마다 피해 ${n0(20*L)}.`},
 };
 // short stat line for the side slots: [label, value]
 const STAT={
@@ -818,14 +823,14 @@ const micoCache={};
 function metaIcon(k){return micoCache[k]||(micoCache[k]=MICO[k]?bakeGrid(MICO[k].g,MICO[k].p).toDataURL():iconURL('rune'))}
 // boss relics: one pick from three after every boss; they last for the run
 const RELIC={
- r_ember:['불씨 항아리','화상 걸린 적이 죽으면 작게 폭발해요 (최대 체력 15%)','"꺼진 줄 알았지?"'],
+ r_ember:['불씨 항아리','화상 걸린 적이 죽으면 작게 폭발함 (최대 체력 15%)','"꺼진 줄 알았지?"'],
  r_hourglass:['모래시계','보스 제한 시간 +20초','"조금만 더."'],
  r_crown:['도둑의 왕관','다시 뽑기 +2 (지옥 이상은 마력 결정 1개)','"왕관은 훔친 자의 것이다."'],
  r_lens:['현자의 안경','치명타 확률 +10%','"작은 틈도 크게 보인다."'],
  r_boots:['납 장화','모든 적 이동 속도 -8%','"발이 무거우면 생각도 무거워진다."'],
  r_tome:['금지된 마도서','모든 피해 +15%, 트랙 최대 적 수 -10','"읽지 말라고 쓴 책이다."'],
  r_heart:['마나 심장','쿨타임 -10%','"아직도 뛰고 있다."'],
- r_mirror:['쌍둥이 거울','주문이 10% 확률로 한 번 더 나가요','"거울 속 마법사도 바쁘다."'],
+ r_mirror:['쌍둥이 거울','주문이 10% 확률로 한 번 더 나감','"거울 속 마법사도 바쁘다."'],
  r_skull:['해골 성배','적을 처치할 때 1% 확률로 마력 결정 (피해 +4%)','"건배."'],
  r_wall:['결계석','트랙 최대 적 수 +15','"돌 하나가 성벽이 된다."'],
  r_star:['떨어진 별','바로 카드 선택 2번','"소원은 두 개까지."'],
@@ -927,8 +932,10 @@ const ptA=(a,r=R)=>[C+Math.cos(a)*r,C+Math.sin(a)*r];
 function counts(spells,pas){const c={};for(const e of ELS)c[e]=0;for(const s of spells)c[SP[s.id].el]++;for(const e of ELS)if((pas['seal'+e]||0)>=5)c[e]++;return c}
 // resonance needs 4 different elements, 3 with the element catalyst at Lv.5
 const resN=()=>G&&(G.pas.catalyst||0)>=5?3:4;
-function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=i+2)out.push(e+i);for(const p of PAIRS)if(c[p[0]]>=2&&c[p[1]]>=2)out.push(p[2]);if(ELS.filter(e=>c[e]>=1).length>=resN())out.push('reson');return out}
-function setName(k){if(k==='reson')return'원소 공명: 서로 다른 속성 '+resN()+'개 이상, 모든 주문 쿨타임 -20%';const p=PAIRS.find(p=>p[2]===k);if(p)return p[3]+': '+p[4];const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+(i+2)+'콤보: '+SETS[e][i]}
+// element combo tiers need 2, 3, 4 and then 6 (all five spells of the element plus its seal at Lv.5)
+const SETN=i=>i<3?i+2:6;
+function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=SETN(i))out.push(e+i);for(const p of PAIRS)if(c[p[0]]>=2&&c[p[1]]>=2)out.push(p[2]);if(ELS.filter(e=>c[e]>=1).length>=resN())out.push('reson');return out}
+function setName(k){if(k==='reson')return'원소 공명: 서로 다른 속성 '+resN()+'개 이상, 모든 주문 쿨타임 -20%';const p=PAIRS.find(p=>p[2]===k);if(p)return p[3]+': '+p[4];const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+SETN(i)+'콤보: '+SETS[e][i]}
 function compute(){
  const p=G.pas,u=S.up,c=counts(G.spells,p),act=activeSets(c);
  const st={cnt:c,act,pair:{}};
@@ -947,7 +954,7 @@ function compute(){
  st.xp=1+.1*(p.tome||0)+.05*(u.xp||0);
  st.lim=Math.max(20,G.D.lim+10*(p.barrier||0)+5*(u.lim||0)+(c.earth>=3?15:0)+(rl.r_wall?15:0)-(rl.r_tome?10:0)-G.limPen);
  st.cards=G.D.hell?2:3+((p.luck||0)>=5?1:0)+(u.card||0);
- st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=5?1.3:1);
+ st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=6?1.3:1);
  st.burnCap=c.fire>=4?999:5+((p.duration||0)>=5?3:0);
  G.st=st;
 }
@@ -1027,7 +1034,7 @@ function hit(e,a,el,o={}){
  if(el==='earth'&&e.titanT>0)m*=1.3;
  if(G.beaconT>0&&e.burn>0)m*=1+G.beaconF;
  if(el==='bolt'&&cursed&&st.pair.storm)m*=1.2;
- if(e.stnT>0&&st.cnt.earth>=2)m*=st.cnt.earth>=5?1.6:1.25;
+ if(e.stnT>0&&st.cnt.earth>=2)m*=st.cnt.earth>=6?1.6:1.25;
  if(el==='earth'&&e.frzT>0&&st.pair.permafrost)m*=2;
  if(o.proj&&!e.boss&&EN[e.type].proj)m*=.5;
  if(e.boss&&(G.pas.power||0)>=5)m*=1.2;
@@ -1039,8 +1046,8 @@ function hit(e,a,el,o={}){
  if(e.boss)m*=st.bossD;
  if((e.boss||e.elite)&&G.pas.hunter)m*=1+.1*G.pas.hunter;
  let crit=false;
- const cc=st.crit+(st.pair.radiant&&(el==='light'||el==='bolt')?.15:0)+(el==='light'&&st.cnt.light>=5?.25:0);
- if(!o.dot&&!o.raw&&(rnd()<cc||(el==='bolt'&&e.stnT>0&&st.pair.magnet))){m*=st.critD+(el==='bolt'&&st.cnt.bolt>=5?.6:0);crit=true}
+ const cc=st.crit+(st.pair.radiant&&(el==='light'||el==='bolt')?.15:0)+(el==='light'&&st.cnt.light>=6?.25:0);
+ if(!o.dot&&!o.raw&&(rnd()<cc||(el==='bolt'&&e.stnT>0&&st.pair.magnet))){m*=st.critD+(el==='bolt'&&st.cnt.bolt>=6?.6:0);crit=true}
  let d=a*m;
  if(e.sh>0&&!o.pierce&&st.cnt.light<4){const s=Math.min(e.sh,d);e.sh-=s;d-=s}
  recDmg(Math.min(d,Math.max(0,e.hp)),el,o);
@@ -1081,7 +1088,7 @@ function hit(e,a,el,o={}){
  if(e.mk&&el==='bolt'&&!o.mkd&&e.hp>0)markCharge(e);
  if(e.hp<=0)return kill(e,o.depth||0);
  if(!e.boss&&!EN[e.type].heavy){
-  const thr=(st.cnt.dark>=5?.15:st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
+  const thr=(st.cnt.dark>=6?.15:st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
   if(e.hp/e.max<thr)kill(e,o.depth||0);
  }
 }
@@ -1103,8 +1110,8 @@ function kill(e,depth){
  if(has('harvest')||has('lich')){const h=spl('harvest');G.souls+=((h&&h.lv>=5)||has('lich')?2:1)*(st.cnt.dark>=3?2:1)*(has('lich')?2:1)*(h&&h.aw==='b'?2:1)}
  if(depth<3){
   if(st.cnt.fire>=3&&e.burn>0){aoe(e.x,e.y,55,e.max*.25,'fire',e,{np:1,raw:1,depth:depth+1});boom(e.x,e.y,55,EL.fire.c)}
-  if(st.cnt.frost>=4&&e.frzT>0)for(const t of nearest(e.x,e.y,3,100,e)){line([[e.x,e.y],[t.x,t.y]],'#bfefff');hit(t,e.max*.3,'frost',{np:1,raw:1,depth:depth+1});if(st.cnt.frost>=5)freeze(t,1.5)}
-  if(st.cnt.nature>=5&&e.vn>0)for(const t of nearest(e.x,e.y,3,110,e)){line([[e.x,e.y],[t.x,t.y]],EL.nature.c,.22,VINE4);addVenom(t,e.vn)}
+  if(st.cnt.frost>=4&&e.frzT>0)for(const t of nearest(e.x,e.y,3,100,e)){line([[e.x,e.y],[t.x,t.y]],'#bfefff');hit(t,e.max*.3,'frost',{np:1,raw:1,depth:depth+1});if(st.cnt.frost>=6)freeze(t,1.5)}
+  if(st.cnt.nature>=6&&e.vn>0)for(const t of nearest(e.x,e.y,3,110,e)){line([[e.x,e.y],[t.x,t.y]],EL.nature.c,.22,VINE4);addVenom(t,e.vn)}
   if(e.plT>0)for(const t of nearest(e.x,e.y,3,e.plR,e)){t.plT=Math.max(t.plT,e.plT+1);t.plD=Math.max(t.plD,e.plD);t.plR=e.plR}
   const b=spl('brand');if(e.brT>0&&b&&b.lv>=5)for(const t of nearest(e.x,e.y,2,120,e))t.brT=4*st.dd;
   if(st.cnt.nature>=3&&e.vn>0)for(const t of nearest(e.x,e.y,3,80,e)){rootE(t,.6);addVenom(t,1)}
@@ -1226,18 +1233,18 @@ const CAST={
  sanct(s){G.sanctT=(awA(s)?8:4)*G.st.dur;G.sanctF=(s.lv>=5?.4:.25)*(awB(s)?2:1);txt(C,C-70,'성역!',EL.light.c,16);sfx('halo')},
  // ---- fifth spells (2026-12-15) ----
  // beacon: burning enemies take more from everything; B sends a phoenix round the track when it ends
- beacon(s,L){G.beaconT=6*G.st.dur;G.beaconF=s.lv>=5?.25:.15;G.phx=awB(s)?20*L:0;txt(C,C-70,'봉화!',EL.fire.c,16);sfx('pillar');
+ beacon(s,L){G.beaconT=6*G.st.dur;G.beaconF=s.lv>=5?.25:.15;G.phx=awB(s)?20*L:0;txt(C,C-70,'봉화!',EL.fire.c,16);sfx('beacon');
   if(awA(s))for(const e of G.en)if(!e.dead){addBurn(e,2);anim('flameS',e.x,e.y-6,{d:.4,delay:hash(e.id,3)*.2})}},
  // frost core: stores the frost damage its target takes, then bursts (see hit() and coreBoom)
- frostcore(s,L){const n=awB(s)?2:1,l=targets().filter(e=>!e.core).sort((p,q)=>(q.boss?1e9:q.hp)-(p.boss?1e9:p.hp)).slice(0,n);sfx('icecast');
-  for(const e of l){e.core={t:4,acc:0,base:25*L,bm:s.lv>=5?2:1,fz:awA(s)};anim('frost',e.x,e.y,{d:.35,s:.8});hit(e,12*L,'frost')}},
+ frostcore(s,L){const n=awB(s)?2:1,l=targets().filter(e=>!e.core).sort((p,q)=>(q.boss?1e9:q.hp)-(p.boss?1e9:p.hp)).slice(0,n);sfx('coreSet');
+  for(const e of l){e.core={t:4,acc:0,base:25*L,bm:s.lv>=5?2:1,fz:awA(s),src:s};anim('frost',e.x,e.y,{d:.35,s:.8});hit(e,12*L,'frost')}},
  // lightning mark: every bolt hit charges it, 5 charges discharge (markCharge)
  mark(s,L){const l=targets().filter(e=>!e.mk),t=l.find(e=>e.boss)||l.filter(e=>e.elite).sort((p,q)=>q.dist-p.dist)[0]||l.sort((p,q)=>q.dist-p.dist)[0];if(!t)return;
-  t.mk={n:0,t:8,dmg:45*L,b2:s.lv>=5,arc:awA(s),keep:awB(s)};line([[C,C-34],[t.x,t.y]],EL.bolt.c,.2);anim('zap',t.x,t.y,{d:.3});sfx('chain',1);hit(t,10*L,'bolt')},
+  t.mk={n:0,t:8,dmg:45*L,b2:s.lv>=5,arc:awA(s),keep:awB(s),src:s};line([[C,C-34],[t.x,t.y]],EL.bolt.c,.2);anim('zap',t.x,t.y,{d:.3});sfx('mark');hit(t,10*L,'bolt')},
  // terror: the front runners turn round for a while (bosses are not scared)
- terror(s,L){sfx('curse');const n=(s.lv>=5?8:5)+G.st.extra;for(const e of fronts(n+3).filter(e=>!e.boss).slice(0,n)){e.fearT=2*G.st.dd;e.fearA=awA(s)?6*L:0;e.fearB=awB(s);anim('dark',e.x,e.y,{d:.35,s:.6});hit(e,6*L,'dark')}},
+ terror(s,L){sfx('terror');const n=(s.lv>=5?8:5)+G.st.extra;for(const e of fronts(n+3).filter(e=>!e.boss).slice(0,n)){e.fearT=2*G.st.dd;e.fearA=awA(s)?6*L:0;e.fearB=awB(s);e.fearS=s;anim('dark',e.x,e.y,{d:.35,s:.6});hit(e,6*L,'dark')}},
  // vacuum: pulls everything near the densest spot into one point and holds it there
- vacuum(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a),r=110*G.st.area*(s.lv>=5?1.5:1),hold=2*G.st.dd;sfx('tornado');
+ vacuum(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a),r=110*G.st.area*(s.lv>=5?1.5:1),hold=2*G.st.dd;sfx('vacuum');
   for(const e of G.en){if(e.dead||(e.x-x)**2+(e.y-y)**2>r*r)continue;
    if(!e.boss){const da=angDiff(a,e.a)*.85;e.a+=da;e.dist=Math.max(0,e.dist+da*G.dir*R);setPos(e);e.vacT=Math.max(e.vacT||0,hold);if(awB(s))e.vuln=Math.max(e.vuln||0,hold)}
    else e.vacT=Math.max(e.vacT||0,.5);
@@ -1245,31 +1252,32 @@ const CAST={
   anim('windHit',x,y,{d:.6,s:1.6});G.fx.push({k:'boom',x,y,r,c:EL.wind.c,t:0,d:.4,thin:1});
   if(awA(s))G.dl.push({t:hold*.6,f:()=>{sfx('gust');anim('windHitT',x,y,{d:.45,s:1.5});for(const e of nearest(x,y,99,65*G.st.area)){hit(e,20*L,'wind');knock(e,40)}}})},
  // titan's fist: a slow, heavy single hit on the biggest enemy (boss first); its cooldown runs through petrify
- titan(s,L){const t=G.boss&&!G.boss.dead?G.boss:targets().sort((p,q)=>q.hp-p.hp)[0];if(!t)return;const n=awA(s)?3:1,m=awA(s)?.7:1;
-  for(let i=0;i<n;i++){G.fx.push({k:'fist',x:t.x,y:t.y,t:-i*.35,d:.4});G.dl.push({t:.4+i*.35,f:()=>{if(t.dead)return;sfx('quakeBig');shake(3,.3);anim('rockHit',t.x,t.y,{d:.55,s:1.6});G.fx.push({k:'crack',x:t.x,y:t.y,t:0,d:1,seed:rnd()*1e4|0});
+ titan(s,L){const t=G.boss&&!G.boss.dead?G.boss:targets().sort((p,q)=>q.hp-p.hp)[0];if(!t)return;const n=awA(s)?3:1,m=awA(s)?.7:1;sfx('titan');
+  for(let i=0;i<n;i++){G.fx.push({k:'fist',x:t.x,y:t.y,t:-i*.35,d:.4});G.dl.push({t:.4+i*.35,f:()=>{if(t.dead)return;sfx('titanHit');shake(3,.3);anim('rockHit',t.x,t.y,{d:.55,s:1.6});G.fx.push({k:'crack',x:t.x,y:t.y,t:0,d:1,seed:rnd()*1e4|0});
    hit(t,75*L*m,'earth');stun(t,1);if(awB(s))t.titanT=6;
    if(s.lv>=5)for(const o of nearest(t.x,t.y,99,70*G.st.area,t)){hit(o,18*L*m,'earth');anim('dust',o.x,o.y+4,{d:.35,s:.6})}}})}},
  // flytrap: a plant beside the track that bites the closest enemy and swallows badly poisoned ones
- flytrap(s,L){const n=awB(s)?4:s.lv>=5?2:1,big=awA(s),d=10*G.st.dur;sfx('nature');
+ flytrap(s,L){const n=awB(s)?4:s.lv>=5?2:1,big=awA(s),d=10*G.st.dur;sfx('sprout');
   for(let i=0;i<n;i++){const t=i?targets()[rnd()*targets().length|0]:densest();if(!t)return;const a=t.a+G.dir*.08*(i%2?-1:1),[x,y]=ptA(a,R-24);
    G.traps.push({x,y,t:d,max:d,bt:.3,bite:0,r:(big?60:awB(s)?35:45)*G.st.area,dmg:16*L*(awB(s)?.6:1),bm:big?2:1,s:big?1.4:awB(s)?.8:1})}},
  // prism: splits a beam into several rays from the densest spot; B focuses it into one big piercing light
- prism(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a,R-30);G.fx.push({k:'prism',x,y,t:0,d:.7});sfx('light');
+ prism(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a,R-30);G.fx.push({k:'prism',x,y,t:0,d:.7});sfx('prism');
   G.dl.push({t:.25,f:()=>{
    if(awB(s)){const w=Math.PI/4;for(const e of G.en)if(!e.dead&&Math.abs(angDiff(e.a,a))<w/2+.4){hit(e,20*L*2.2,'light',{pierce:1});anim('lightHit',e.x,e.y,{d:.3,s:.8})}
-    G.fx.push({k:'beam',x:t.x,y:t.y,t:0,d:.45,w:3,seed:rnd()*1e4|0});sfx('smite');return}
+    G.fx.push({k:'beam',x:t.x,y:t.y,t:0,d:.45,w:3,seed:rnd()*1e4|0});sfx('focus');return}
+   sfx('rays');
    const n=(s.lv>=5?8:5)+G.st.extra;for(const e of nearest(x,y,n,130*G.st.area)){line([[x,y],[e.x,e.y]],EL.light.c,.2,LIGHT4,0,1);hit(e,20*L,'light',{pierce:1});anim('lightHit',e.x,e.y,{d:.3,s:.6});
     if(awA(s)){const r=rnd()*3|0;if(r===0)addBurn(e,2);else if(r===1)slow(e,.4,2);else addVenom(e,2)}}}})},
 };
 // frost core burst: half of the frost damage stored plus its own hit; A freezes those around
-function coreBoom(e){const c=e.core;e.core=null;if(e.dead)return;sfx('shatter');anim('frostS',e.x,e.y,{d:.45,s:1.3});
- hit(e,(c.acc*.5+c.base)*(e.boss?c.bm:1),'frost',{raw:1,np:1,core:1});if(c.fz)for(const o of nearest(e.x,e.y,99,70*G.st.area,e))freeze(o,2)}
+function coreBoom(e){const c=e.core;e.core=null;if(e.dead)return;withSrc(c.src,()=>{sfx('coreBoom');anim('frostS',e.x,e.y,{d:.45,s:1.3});
+ hit(e,(c.acc*.5+c.base)*(e.boss?c.bm:1),'frost',{raw:1,np:1,core:1});if(c.fz)for(const o of nearest(e.x,e.y,99,70*G.st.area,e))freeze(o,2)})}
 // lightning mark: charges on bolt hits (bosses twice at Lv.5), 5 charges discharge
-function markCharge(e){const k=e.mk;k.n+=e.boss&&k.b2?2:1;if(k.n<5)return;k.n=0;if(!k.keep)e.mk=null;
- G.fx.push({k:'strike',x:e.x,y:e.y,r:50,t:0,d:.4,c:EL.bolt.c,w:1,seed:rnd()*1e4|0});sfx('thunder');hit(e,k.dmg,'bolt',{mkd:1});
- if(k.arc)for(const o of nearest(e.x,e.y,3,130*G.st.area,e)){line([[e.x,e.y],[o.x,o.y]],EL.bolt.c);hit(o,k.dmg*.5,'bolt',{mkd:1})}}
+function markCharge(e){const k=e.mk;k.n+=e.boss&&k.b2?2:1;if(k.n<5){sfx('markTick',k.n);return}k.n=0;if(!k.keep)e.mk=null;withSrc(k.src,()=>{
+ G.fx.push({k:'strike',x:e.x,y:e.y,r:50,t:0,d:.4,c:EL.bolt.c,w:1,seed:rnd()*1e4|0});sfx('discharge');hit(e,k.dmg,'bolt',{mkd:1});
+ if(k.arc)for(const o of nearest(e.x,e.y,3,130*G.st.area,e)){line([[e.x,e.y],[o.x,o.y]],EL.bolt.c);hit(o,k.dmg*.5,'bolt',{mkd:1})}})}
 const L=s=>s.evo?3.2:(1+.3*(s.lv-1))*(s.aw?1.15+.05*(S.up.awk||0):1);
-const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1))*(s.id==='overcharge'&&s.aw==='a'?.6:1)*(SP[s.id].el==='wind'&&G.st.pair.aurora?.85:1)*(SP[s.id].el==='wind'&&G.st.cnt.wind>=5?.75:1);
+const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1))*(s.id==='overcharge'&&s.aw==='a'?.6:1)*(SP[s.id].el==='wind'&&G.st.pair.aurora?.85:1)*(SP[s.id].el==='wind'&&G.st.cnt.wind>=6?.75:1);
 function castSpell(s){
  if(!targets().length)return false;
  const rep=s.id!=='overcharge'?1+G.oc:1;if(s.id!=='overcharge')G.oc=0;
@@ -1387,8 +1395,34 @@ const SFX={
  // ice shatter: two high pings, then a low ring layered under the last one
  shatter(){bell(2900,.2,.2,0,.4);bell(3200,.2,.18,.12,.4);bell(1950,.7,.24,.24,.6);tone('sine',1300,1250,.6,.15,.24,.4);for(let i=0;i<6;i++)noise('bandpass',3000+Math.random()*4000,2000,.05,.25,.24+i*.03,{q:4});noise('highpass',6000,3000,.25,.25,.24)},
  lich(){tone('sine',330,660,.18,.16,0,.4);tone('sine',495,990,.18,.09,.03,.4);noise('bandpass',800,300,.25,.28,0,{q:3,rv:.3})},
- // interface and game events
- click(){tone('square',1200,900,.03,.07)},
+ // ---- fifth spells (2026-12-15) ----
+ // beacon: a low whump as it catches, a roaring bonfire swell full of crackles, and a horn-like fifth under it (a signal fire)
+ beacon(){noise('lowpass',200,1400,.35,.6,0,{buf:'b',a:.12});noise('bandpass',600,1800,.9,.35,.15,{q:.7,a:.2});crackle(1,.55,.1,2200);tone('sawtooth',98,98,.7,.05,.1,.3,.2);tone('sawtooth',147,147,.7,.04,.1,.3,.2)},
+ // phoenix: a rising cry over a rush of flame
+ phoenix(){tone('sawtooth',900,1800,.25,.07,0,.4);tone('sine',1800,2500,.35,.1,.05,.4);noise('bandpass',1200,3600,.6,.35,0,{q:1,a:.05});crackle(.6,.4,.1,2600)},
+ // frost core: a cold rising hum as the crystal forms; the burst is a deep crystal crash with flying splinters
+ coreSet(){tone('sine',880,1760,.15,.08);bell(3520,.25,.08,.05,.4);noise('highpass',6000,9000,.15,.15)},
+ coreBoom(){bell(1400,.6,.18,0,.5);bell(2100,.4,.12,.03,.5);noise('highpass',4000,1800,.35,.5,0,{rv:.3});tone('sine',220,70,.35,.45);for(let i=0;i<5;i++)noise('bandpass',3000+Math.random()*3000,2000,.04,.25,.05+i*.03,{q:4})},
+ // lightning mark: a humming sigil; each charge is a higher ping; five make a big discharge
+ mark(){buzz(440,880,1.5,1.5,.25,.06,0,'square',.2);tone('sine',1760,1760,.2,.06,.05,.3);crackle(.15,.25,0,6000)},
+ markTick(n=1){tone('square',600+n*180,640+n*180,.05,.05);noise('highpass',6000,7000,.03,.12)},
+ discharge(){buzz(2400,120,2.7,4,.25,.14,0,'square',.2);noise('bandpass',5000,800,.3,.5,0,{q:1.5});crackle(.3,.5,.02,4500);tone('sine',120,40,.3,.4)},
+ // terror: a ghostly falling wail over a low drone, the hiss of a whisper in the room
+ terror(){noise('bandpass',1800,600,.6,.3,0,{q:8,a:.1,rv:.5});tone('sine',740,520,.6,.08,0,.5,.1);tone('sine',784,551,.6,.07,.02,.5,.1);tone('sawtooth',58,52,.6,.15,0,0,.05)},
+ // vacuum: air sucked inward (a falling, closing whoosh), then a dull pop as it shuts
+ vacuum(){noise('bandpass',2600,250,.7,.5,0,{q:2,a:.5});tone('sine',300,90,.7,.15,0,0,.5);noise('lowpass',400,100,.12,.55,.68,{buf:'b'})},
+ // titan's fist: the whistle of a huge thing falling; the landing is a deep thud with stones scattering
+ titan(){noise('bandpass',300,1200,.38,.3,0,{q:1.5,a:.3});tone('sine',180,90,.38,.12,0,0,.3)},
+ titanHit(){tone('sine',60,25,.9,1);noise('lowpass',600,40,1,1,0,{buf:'b',rv:.3});crackle(.6,.5,.05,1000);for(let i=0;i<5;i++)noise('bandpass',2200-i*300,700,.05,.35,.05+i*.07,{q:3})},
+ // flytrap: leaves rustling up out of the ground; a wet snap when it bites; a gulp when it swallows
+ sprout(){noise('bandpass',1500,3200,.35,.3,0,{q:1.2,a:.1});tone('triangle',330,494,.25,.08,.05)},
+ chomp(){noise('bandpass',900,300,.07,.5,0,{q:2});tone('square',160,80,.06,.1);noise('lowpass',500,150,.1,.3,.05,{buf:'b'})},
+ gulp(){tone('sine',300,90,.18,.35);tone('sine',180,60,.2,.25,.12);noise('lowpass',400,120,.2,.3,.1,{buf:'b'})},
+ // prism: a glassy chord that rings as the crystal turns; the rays fire with a bright fizz; focus charges up then flares
+ prism(){[1568,1976,2349,3136].forEach((f,i)=>bell(f,.5,.06,i*.03,.5));tone('triangle',2349,4698,.25,.04,0,.4)},
+ rays(){noise('highpass',6000,9000,.15,.25);[2093,2637].forEach((f,i)=>tone('sine',f,f,.2,.05,i*.02,.3))},
+ focus(){tone('sawtooth',400,1600,.3,.06,0,.3,.2);bell(2093,.6,.14,.25,.5);noise('highpass',3000,9000,.35,.4,.25,{rv:.3})},
+ // interface and game events click(){tone('square',1200,900,.03,.07)},
  levelup(){[523,659,784,1047].forEach((f,i)=>tone('square',f,f,.12,.11,i*.07))},
  pick(){tone('triangle',880,1320,.08,.25);tone('sine',1320,1760,.15,.15,.05)},
  evo(){[523,784,1047,1568].forEach((f,i)=>tone('triangle',f,f*1.01,.3,.18,i*.09));noise('highpass',4000,8000,.5,.15)},
@@ -1434,7 +1468,7 @@ function step(dt){
  for(const e of G.en){
   if(e.dead)continue;
   if(e.fl>0)e.fl-=dt;
-  if(e.burnT>0){e.burnT-=dt;hit(e,e.burn*bd*(st.cnt.fire>=5?2:1)*dt,'fire',{dot:1});if(e.burnT<=0)e.burn=0}
+  if(e.burnT>0){e.burnT-=dt;hit(e,e.burn*bd*(st.cnt.fire>=6?2:1)*dt,'fire',{dot:1});if(e.burnT<=0)e.burn=0}
   if(e.dead)continue;
   if(e.plT>0){e.plT-=dt;hit(e,e.plD*dt,'dark',{dot:1})}
   if(e.dead)continue;
@@ -1444,7 +1478,7 @@ function step(dt){
   if(e.slowT>0)e.slowT-=dt;if(e.frzT>0)e.frzT-=dt;if(e.stnT>0)e.stnT-=dt;if(e.curT>0)e.curT-=dt;if(e.brT>0)e.brT-=dt;if(e.buf>0)e.buf-=dt;if(e.vuln>0)e.vuln-=dt;
   if(e.titanT>0)e.titanT-=dt;if(e.vacT>0)e.vacT-=dt;
   // terror: A bumps the enemies around now and then, B slows and curses when the fear wears off
-  if(e.fearT>0){e.fearT-=dt;if(e.fearA){e.fearH=(e.fearH||0)-dt;if(e.fearH<=0){e.fearH=.5;for(const o of nearest(e.x,e.y,3,30,e))hit(o,e.fearA,'dark',{np:1})}}
+  if(e.fearT>0){e.fearT-=dt;if(e.fearA){e.fearH=(e.fearH||0)-dt;if(e.fearH<=0){e.fearH=.5;withSrc(e.fearS,()=>{for(const o of nearest(e.x,e.y,3,30,e))hit(o,e.fearA,'dark',{np:1})})}}
    if(e.fearT<=0&&e.fearB){slow(e,.5,3);e.curT=Math.max(e.curT,3*st.dd)}}
   if(e.core){e.core.t-=dt;if(e.core.t<=0)coreBoom(e)}
   if(e.mk&&!e.mk.keep){e.mk.t-=dt;if(e.mk.t<=0)e.mk=null}
@@ -1479,7 +1513,7 @@ function step(dt){
  if(G.groveT>0)G.groveT-=dt;
  if(G.sanctT>0)G.sanctT-=dt;
  // beacon B: when the beacon goes out, a phoenix flies once round the track against the flow
- if(G.beaconT>0){G.beaconT-=dt;if(G.beaconT<=0&&G.phx){const f=fronts(1)[0];G.movers.push({k:'phx',src:spl('beacon'),a:f?f.a:-Math.PI/2,v:2.6,t:TAU/2.6,max:TAU/2.6,r:30,dmg:G.phx,el:'fire',hit:{}});sfx('flamewave');G.phx=0}}
+ if(G.beaconT>0){G.beaconT-=dt;if(G.beaconT<=0&&G.phx){const f=fronts(1)[0];G.movers.push({k:'phx',src:spl('beacon'),a:f?f.a:-Math.PI/2,v:2.6,t:TAU/2.6,max:TAU/2.6,r:30,dmg:G.phx,el:'fire',hit:{}});sfx('phoenix');G.phx=0}}
  if(spd<3)G.flags.slow=1;
  const tick=dt*(G.tailT>0?1+G.tailF:1);
  for(const s of G.spells){
@@ -1497,7 +1531,7 @@ function step(dt){
  // flytraps: bite the closest enemy every 0.6s; badly poisoned small fry get swallowed whole
  for(let i=G.traps.length-1;i>=0;i--){const p=G.traps[i];p.t-=dt;p.bt-=dt;if(p.bite>0)p.bite-=dt;if(p.t<=0){G.traps.splice(i,1);continue}
   if(p.bt<=0){const e=nearest(p.x,p.y,1,p.r)[0];if(!e){p.bt=.1;continue}p.bt=.6;p.bite=.25;withSrc(p.src,()=>{anim('leafHit',e.x,e.y,{d:.3,s:.7});
-   if(!e.boss&&!e.elite&&!EN[e.type].heavy&&e.vn>=6){txt(e.x,e.y-16,'꿀꺽','#7ccf5a',12);kill(e,0)}else hit(e,p.dmg*(e.boss?p.bm:1),'nature')})}}
+   if(!e.boss&&!e.elite&&!EN[e.type].heavy&&e.vn>=6){txt(e.x,e.y-16,'꿀꺽','#7ccf5a',12);sfx('gulp');kill(e,0)}else sfx('chomp'),hit(e,p.dmg*(e.boss?p.bm:1),'nature')})}}
  if(st.cnt.bolt>=4){G.boltT-=dt;if(G.boltT<=0){G.boltT=12;for(const s of G.spells)if(SP[s.id].el==='bolt')s.t=0;txt(C,C-70,'번개 재충전!',EL.bolt.c,16)}}
  const orb=spl('orb');
  if(orb){const n=(orb.lv>=5?2:1)+(orb.aw==='a'?1:0),big=orb.aw==='b';G.orbA-=G.dir*1.5*dt;
@@ -2110,12 +2144,48 @@ function dmgNum(e,d,crit,dot,el){
  const f={k:'txt',v:d,crit,x:e.x+(rnd()-.5)*22,y:e.y-e.r-4,s:Math.round(d)+(crit?'!':''),c:crit?'#ffd166':dot?EL[el].c:'#ffffff',z:crit?22:14,t:0,d:crit?.8:.6};
  G.fx.push(f);if(!dot)e.num=f;
 }
+// element orbs: one glowing orb per element the mage has spells of, circling the mage; behind it on the far side.
+// More spells of that element make the orb bigger; a 6-combo element gets a sparkling ring
+function mageOrbs(t){if(!G)return[];const els=[];for(const s of G.spells){const e=SP[s.id].el;if(!els.includes(e))els.push(e)}
+ return els.map((e,i)=>{const a=t*1.1+i*TAU/els.length,n=G.spells.filter(s=>SP[s.id].el===e).length;
+  return{e,a,n,x:BC+Math.cos(a)*21,y:BC-9+Math.sin(a)*8+Math.sin(t*3+i*1.7)*1.5,back:Math.sin(a)<0,six:(G.st.cnt[e]||0)>=6}})}
+function drawOrb(o,t){const c=EL[o.e].c,R=ramp(c),r=o.n>=3?3.3:o.n>=2?2.7:2.2,ga=bx.globalAlpha;
+ if(o.back)bx.globalAlpha=ga*.7;
+ // short trail behind it along the orbit
+ for(let i=1;i<=3;i++){const a=o.a-i*.16;bx.globalAlpha=ga*(o.back?.5:.7)*(1-i/4);bx.fillStyle=R[3];P(BC+Math.cos(a)*21,BC-9+Math.sin(a)*8)}
+ bx.globalAlpha=ga*(o.back?.25:.35);disc(o.x,o.y,r+2.2,[c],5,.7);bx.globalAlpha=ga*(o.back?.75:1);
+ disc(o.x,o.y,r+1,['#1b1424'],1);disc(o.x,o.y,r,[R[2]],1);disc(o.x-.6,o.y-.6,r*.6,[R[3]],1);
+ bx.fillStyle=R[4];P(o.x-Math.ceil(r*.4),o.y-Math.ceil(r*.4));bx.fillStyle='#ffffff';P(o.x-Math.ceil(r*.4),o.y-Math.ceil(r*.4)-0);
+ if(o.six)for(let i=0;i<4;i++){const a=t*5+i*TAU/4;bx.fillStyle=i%2?'#ffffff':R[4];P(o.x+Math.cos(a)*(r+3),o.y+Math.sin(a)*(r+3))}
+ bx.globalAlpha=ga}
+// tailwind: three gust ribbons whip round the mage and climb as they go, curly wind wisps blow past,
+// a few leaves ride the swirl and a ring of dust spins at the feet
+function drawTail(t,al){const ga=bx.globalAlpha,W=WP;
+ // dust whirl at the feet
+ for(let i=0;i<14;i++){const a=t*7+i*TAU/14;if(i%3===2)continue;bx.globalAlpha=al*(Math.sin(a)<0?.3:.55);bx.fillStyle=W[3];P(BC+Math.cos(a)*15,BC+5+Math.sin(a)*3.5)}
+ // gust ribbons: a bright 2px head that thins into a fading tail
+ for(let k=0;k<4;k++){const base=t*5.5+k*TAU/4,rx=15+k*2.5,ry=5.5+k,lift=((t*.9+k/4)%1);
+  const pts=[];for(let j=0;j<28;j++){const u=j/27,a=base-u*2.2;pts.push([BC+Math.cos(a)*rx,BC+4-lift*20-k*2+Math.sin(a)*ry+u*3,u,Math.sin(a)<0])}
+  const fade=Math.sin(Math.PI*Math.min(1,lift*1.1));
+  // dark rim under the ribbon so it reads on grass, then the ribbon: 3px head, 2px body, 1px tail
+  for(const[x,y,u,back]of pts){bx.globalAlpha=al*fade*(1-u*.8)*(back?.25:.6);bx.fillStyle=W[0];P(x,y+(u<.5?2:1));P(x+1,y+1)}
+  for(const[x,y,u,back]of pts){bx.globalAlpha=al*fade*(1-u*.7)*(back?.4:1);bx.fillStyle=W[u<.18?5:u<.5?4:3];P(x,y);if(u<.6)P(x,y+1);if(u<.15)P(x,y-1)}}
+ // curly wisps blowing sideways
+ for(let i=0;i<3;i++){const p=(t*1.2+i/3)%1,x=BC-28+p*56,y=BC-24+i*10+Math.sin(p*6+i)*2;bx.globalAlpha=al*Math.sin(Math.PI*p)*.9;
+  bx.fillStyle=W[3];for(let d=2;d<9;d++)P(x-d,y);bx.fillStyle=W[5];P(x-1,y);P(x,y);
+  bx.fillStyle=W[4];for(const[u,v]of[[1,-1],[2,-1],[3,0],[3,1],[2,2],[1,1]])P(x+u,y+v)}
+ // leaves tumbling in the swirl
+ for(let i=0;i<4;i++){const a=t*4.5+i*1.9,x=BC+Math.cos(a)*(17+i),y=BC-4+Math.sin(a)*6-((t*.7+i*.27)%1)*16;bx.globalAlpha=al*(Math.sin(a)<0?.5:1);
+  const flip=Math.sin(t*9+i)>0;bx.fillStyle=flip?'#c4f08a':'#7ccf5a';P(x,y);P(x+(flip?1:0),y+(flip?0:1));bx.fillStyle='#3f8a2e';P(x-1,y+1)}
+ bx.globalAlpha=ga}
 function drawMage(t){
  const s=SPR.mage.n,dx=BC-(s.width>>1),dy=BC-s.height+5-(G&&G.cast>0?1:0);
  const ec=EL[G?G.lastEl:'fire'].c;
  bx.fillStyle=ec;bx.globalAlpha=.6;for(let i=0;i<10;i++){const a=t*.8+i*TAU/10;P(BC+Math.cos(a)*29,BC+Math.sin(a)*29)}bx.globalAlpha=1;
  bx.fillStyle='rgba(0,0,0,.35)';bx.fillRect(dx+3,dy+s.height-2,s.width-6,2);
+ const orbs=mageOrbs(t);for(const o of orbs)if(o.back)drawOrb(o,t);
  bx.drawImage(s,dx,dy);
+ for(const o of orbs)if(!o.back)drawOrb(o,t);
  const ox=dx+16,oy=dy+6,big=G&&G.cast>0;
  bx.globalAlpha=.35;disc(ox,oy,big?5:3.5,[ec],7);bx.globalAlpha=1;
  bx.fillStyle=ec;bx.fillRect(ox-1,oy-1,3,3);bx.fillStyle='#ffffff';bx.fillRect(ox,oy,1,1);
@@ -2206,7 +2276,7 @@ function draw(t){
    else{const turn=-G.dir*(m.max-m.t)*m.v*BR/9,i=((Math.round(turn/(TAU/8))%8)+8)%8;stamp(BOULDERF[i],x,y-7*ms,ms)}
    TINT=null;if(mst)deco(mst,x,y-8,10*ms,(t*1.4+m.a)%1,m.a*99|0);bx.globalAlpha=1}}
  drawMage(t);
- if(G&&G.tailT>0)stamp(FXS.tail[(t*12|0)%6],BC,BC-6,1,0,Math.min(1,G.tailT/.4));
+ if(G&&G.tailT>0)drawTail(t,Math.min(1,G.tailT/.4));
  // sanctuary: a ring of holy crosses; grove: leaves circling the mage
  if(G&&G.sanctT>0){bx.globalAlpha=Math.min(1,G.sanctT/.4);ellRing(BC,BC+3,16+Math.sin(t*4),LIGHT4);for(let i=0;i<6;i++){const a=t*1.5+i*TAU/6;stamp(CROSS,BC+Math.cos(a)*17,BC-4+Math.sin(a)*8)}bx.globalAlpha=1}
  // beacon: small flames dancing round the mage while it burns
@@ -2411,7 +2481,7 @@ function renderSide(){
  }
  const c=G.st.cnt;
  // one box per element; hovering lists every tier and which ones are on
- let h=ELS.filter(e=>c[e]>=2).map(e=>{const n=c[e],list=SETS[e].filter((d,i)=>n>=i+2).map((d,i)=>`<i class="got">✔ ${i+2}개: ${d}</i>`).join('');
+ let h=ELS.filter(e=>c[e]>=2).map(e=>{const n=c[e],list=SETS[e].map((d,i)=>n>=SETN(i)?`<i class="got">✔ ${SETN(i)}개: ${d}</i>`:'').join('');
   return`<span class="cm${n>=2?' on':n?'':' none'}" style="--ec:${EL[e].c}" data-tip="${tipOf(EL[e].n+' 콤보 ('+n+'개)',list)}">${cmbImg(e+0)}${EL[e].n} ${n}</span>`}).join('');
  h+=G.st.act.filter(isSpecial).map(k=>{const[n,d]=setName(k).split(': ');return`<span class="on sp" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
  if(G.souls)h+=`<span>영혼 ${G.souls} · 피해 +${Math.round((soulMul()-1)*100)}%</span>`;
@@ -2559,7 +2629,7 @@ function title(view,tab){
   if(t==='awk')body=`<p class="note">한 번이라도 고른 갈래에 ✔가 붙어요. ${nA} / ${nAll}</p>`+ELS.map(e=>`<h4 class="elh" style="--ec:${EL[e].c}">${EL[e].n}</h4><div class="codex">${BASE.filter(id=>SP[id].el===e&&AW[id]).map(id=>['a','b'].map(b=>{const k=id+'_'+b,seen=S.awkSeen[k];return`<div class="cx${seen?' seen':''}" style="--ec:${EL[e].c}"><span class="cxa"><img alt="" src="art/${k}.png" onerror="this.onerror=null;this.src='${iconURL(e)}';this.className='ico'"></span><div><b>${seen?'✔ ':''}${AW[id][b][0]}</b><small>${SP[id].n} ${b.toUpperCase()}</small><span>${AW[id][b][1]}</span></div></div>`}).join('')).join('')}</div>`).join('');
   if(t==='wd')body=`<p class="note">도전 과제로 연 색상을 마법사에게 입혀요.</p><div class="wd">${Object.entries(COLORS).map(([k,c])=>`<button class="wdi${S.color===k?' on':''}" data-col="${k}" ${colorOK(k)?'':'disabled'}><i style="background:${c.h};box-shadow:inset -6px -6px 0 ${c.j},inset 0 0 0 3px ${c.y}"></i>${colorOK(k)?c.n:'🔒 '+(CH.find(x=>x.rw[1]===k)||{}).n}</button>`).join('')}</div>`;
   pv=panel('기록',tabs([['ch','도전 과제'],['tt','칭호'],['awk','각성 도감'],['wd','옷장']],t,'data-rt')+body)}
- if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 두 속성을 2개씩, 또는 서로 다른 속성 4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 4개에 그 속성 인장을 Lv.5까지 올리면 5콤보가 열려요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>정예</b>6웨이브마다 정예 몬스터가 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
+ if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개, 두 속성을 2개씩, 또는 서로 다른 속성 4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 5개를 모두 모으고 그 속성 인장을 Lv.5까지 올리면 6콤보가 열려요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>화염</b>화상을 쌓아 적이 계속 타들어가게 해요. 장판과 폭발로 넓게 태워요.</div><div><b>냉기</b>둔화와 빙결로 적을 늦추고, 얼어붙은 적을 깨뜨려요.</div><div><b>번개</b>적 사이를 튕기는 빠른 연타와 치명타. 쌓인 표식을 크게 방전시켜요.</div><div><b>암흑</b>저주로 받는 피해를 늘리고 약해진 적을 즉사시켜요. 영혼을 모아 판 내내 강해져요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>정예</b>6웨이브마다 정예 몬스터가 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
   <p class="note" style="margin-top:12px">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · R: 다시 뽑기 · ESC: 업무 화면으로 숨기기</p>`);
  scr.innerHTML=`<div class="menu"><div class="mleft"><canvas id="heroCv" width="720" height="720"></canvas></div>
  <div class="mright"><h1 class="logo">소서러<br>디펜스</h1><div class="sub">마법진을 도는 몬스터를 50웨이브 동안 막아내세요.</div>
@@ -2610,6 +2680,7 @@ function end(win,why){
  <div class="stats"><div><b>${g.wave>50?50:g.wave}</b>도달 웨이브</div><div><b>${g.kills}</b>처치한 적</div><div><b>Lv.${g.lvl}</b>마법사 레벨</div><div><b class="gold">+${earn}</b>마력석</div></div>
  ${got?`<div class="gots">${got}</div>`:''}
  <div class="bld"><b>이번 판 빌드</b><br>${g.spells.map(s=>elChip(SP[s.id].el)+SP[s.id].n+(s.evo?' (진화)':s.aw?' · '+awName(s):' Lv.'+s.lv)).join('<br>')}<div class="note" style="margin-top:6px">${Object.keys(g.pas).map(k=>PA[k].n+' Lv.'+g.pas[k]).join(' · ')}</div>${g.relics.length?`<div class="note">유물: ${g.relics.map(k=>RELIC[k][0]).join(' · ')}</div>`:''}</div>
+ ${dpsEnd(g)}
  <div class="row" style="justify-content:center;margin-top:18px"><button class="big" id="bAgain">다시 하기</button><button id="bTitle">강화하러 가기</button></div></div></div>`;
  $('#bAgain').onclick=start;$('#bTitle').onclick=()=>title('shop');
 }
@@ -2654,6 +2725,13 @@ function renderDps(){const el=$('#dps');if(!dpsOn||!G||G.over){el.style.display=
  for(const k of keys){const sp=k[0]!=='~'&&SP[k],s=sp&&G.spells.find(x=>x.id===k),e=sp?sp.el:k.slice(1),nm=sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)',col=EL[e]?EL[e].c:'#c8b6ff',sh=G.dmg[k]/tot,avg=G.dmg[k]/Math.max(1,G.t-G.dmgF[k]);
   h+=`<div class="dr"><span>${EL[e]?elChip(e):''}${nm}</span><span class="dv">${fmtN(rec(k))}/초</span><i style="width:${(sh*100).toFixed(1)}%;background:${col}"></i><small>${(sh*100).toFixed(1)}% · 누적 ${fmtN(G.dmg[k])} · 평균 ${fmtN(avg)}</small></div>`}
  el.innerHTML=h}
+// results screen: damage share of the whole run, best spell on top
+function dpsEnd(g){const keys=Object.keys(g.dmg).sort((a,b)=>g.dmg[b]-g.dmg[a]);if(!keys.length)return'';const tot=keys.reduce((s,k)=>s+g.dmg[k],0)||1;
+ const nm=k=>{const sp=k[0]!=='~'&&SP[k],e=sp?sp.el:k.slice(1),s=sp&&g.spells.find(x=>x.id===k);return[e,sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)']};
+ const[e0,n0]=nm(keys[0]);
+ return`<div class="dpse"><b>딜 결산</b><span class="note">총 피해 ${fmtN(tot)} · 평균 ${fmtN(tot/Math.max(1,g.t))}/초</span>
+  <div class="mvp">🏆 이번 판 딜 1등 · ${EL[e0]?elChip(e0):''}${n0} <em>${(g.dmg[keys[0]]/tot*100).toFixed(1)}%</em></div>
+  ${keys.map(k=>{const[e,n]=nm(k),sh=g.dmg[k]/tot;return`<div class="dpr"><span>${EL[e]?elChip(e):''}${n}</span><i><u style="width:${(sh*100).toFixed(1)}%;background:${EL[e]?EL[e].c:'#c8b6ff'}"></u></i><span>${(sh*100).toFixed(1)}%</span><span class="note">${fmtN(g.dmg[k])} · ${fmtN(g.dmg[k]/Math.max(1,g.t-g.dmgF[k]))}/초</span></div>`}).join('')}</div>`}
 function toggleDps(){dpsOn=!dpsOn;$('#bDps').classList.toggle('on',dpsOn);renderDps()}
 $('#bDps').onclick=toggleDps;
 addEventListener('keydown',e=>{
