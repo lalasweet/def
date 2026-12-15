@@ -433,6 +433,9 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
  background-image:radial-gradient(circle at 12% 30%,rgba(120,70,20,.10) 0 2px,transparent 3px),radial-gradient(circle at 63% 72%,rgba(120,70,20,.09) 0 3px,transparent 4px),radial-gradient(circle at 87% 22%,rgba(120,70,20,.08) 0 2px,transparent 3px),
   repeating-linear-gradient(0deg,rgba(110,70,30,.07) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 50% 45%,#f6e8c4 0%,#ead3a2 55%,#cba76a 100%);
  box-shadow:inset 0 0 0 5px #5a3420,inset 0 0 0 7px var(--brassD),inset 0 0 26px 10px rgba(110,60,15,.42),0 0 0 2px var(--brass),0 0 0 4px var(--brassD),0 0 0 7px var(--line),0 8px 0 4px #0c0705}
+/* parchment texture: art/parchment.png is a 48px seamless tile made from the user's Gemini sheet (art/parchment.jpeg), drawn at 3x */
+.tray{background-image:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(110,60,15,.38) 100%),url(art/parchment.png),radial-gradient(circle at 12% 30%,rgba(120,70,20,.10) 0 2px,transparent 3px),repeating-linear-gradient(0deg,rgba(110,70,30,.07) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 50% 45%,#f6e8c4 0%,#ead3a2 55%,#cba76a 100%);
+ background-size:auto,144px 144px,auto,auto,auto;image-rendering:pixelated}
 .tray .slots{position:relative;gap:4px}
 .tray .slots::before{content:attr(data-l);position:absolute;left:2px;top:-14px;font-size:10px;line-height:12px;color:#7a4e22;letter-spacing:1px;white-space:nowrap}
 .tray #slBd,.tray #slPa,.tray #slSe{padding-left:12px;border-left:2px solid rgba(122,78,34,.35)}
@@ -486,6 +489,81 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 .bnt .rw{color:#8a5a10}
 .bnt.done{opacity:.55}
 #ctl #bBnt.on{background:linear-gradient(#ff8a6a,#c0402a);color:#fff}
+/* ===== pixel buttons (2026-12-15): stepped corners, dark outline, bevel; brass for the important ones ===== */
+:is(#ctl,.mbtns,.dsel,.pframe,.panel,.endp,.bnt,#prof,#ovCard) button:not(.gi):not(.wdi):not(.card):not(.cx){
+ --b1:#a8683c;--b2:#7a4526;--b3:#4a2814;--hl:#d8985e;--sh:#2e170b;--tx:#f6e2b8;--ts:#1b100a;
+ position:relative;border:0;border-radius:0;color:var(--tx);text-shadow:1px 1px 0 var(--ts);
+ background:linear-gradient(var(--b1),var(--b2) 60%,var(--b3));
+ clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));
+ box-shadow:inset 0 0 0 3px #1b100a,inset 0 3px 0 3px var(--hl),inset 0 -4px 0 3px var(--sh);transition:filter .08s,transform .08s}
+:is(#ctl,.mbtns,.dsel,.pframe,.panel,.endp,.bnt,#prof,#ovCard) button:not(.gi):not(.wdi):not(.card):not(.cx):hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
+:is(#ctl,.mbtns,.dsel,.pframe,.panel,.endp,.bnt,#prof,#ovCard) button:not(.gi):not(.wdi):not(.card):not(.cx):active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 0 0 3px #1b100a,inset 0 4px 0 3px var(--sh),inset 0 -2px 0 3px var(--hl)}
+:is(#ctl,.mbtns,.dsel,.pframe,.panel,.endp,.bnt,#prof,#ovCard) button:not(.gi):not(.wdi):not(.card):not(.cx):disabled{filter:grayscale(.7) brightness(.75);cursor:not-allowed}
+:is(#ctl,.mbtns,.dsel,.pframe,.panel,.endp,.bnt,#prof,#ovCard) button:not(.gi):not(.wdi):not(.card):not(.cx):is(.big,.on){--b1:#ffe48a;--b2:#e0aa3a;--b3:#a8741a;--hl:#fff6c8;--sh:#7a4e10;--tx:#2a1608;--ts:#ffe9a6}
+#ctl button#bBnt.on:not(.gi):not(.wdi):not(.card):not(.cx){--b1:#ff9a6a;--b2:#d0502a;--b3:#8a2a14;--hl:#ffd0b0;--sh:#5a1808;--tx:#fff;--ts:#3a0a04;background:linear-gradient(var(--b1),var(--b2) 60%,var(--b3))}
+#ctl{gap:5px}
+#ctl button{min-height:32px;padding:3px 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#ctl .tri{display:block;width:6px;height:10px;margin:0 -2px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#ctl .hi{display:block;width:16px;height:16px;background:center/contain no-repeat;image-rendering:pixelated;flex:none}
+#ctl .pz{display:block;width:3px;height:11px;background:currentColor;box-shadow:5px 0 currentColor;margin-right:5px}
+#ctl .spk{display:block;width:12px;height:12px;background:currentColor;clip-path:polygon(0 30%,30% 30%,70% 0,70% 100%,30% 70%,0 70%);position:relative}
+#ctl .spk.off{opacity:.5}
+/* ===== title screen v3 (2026-12-15): a night sky, a glowing portal round the field, a gold logo, menu cursor ===== */
+#scr.show{background:#0e0a1e}
+.tsky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(#0b0820 0%,#1c1238 38%,#3a1c44 62%,#5a2834 80%,#24120c 100%)}
+.tsky .st1,.tsky .st2{position:absolute;left:0;top:0;width:2px;height:2px;animation:tw 3.2s steps(2) infinite}
+.tsky .st2{width:3px;height:3px;animation-duration:4.6s;animation-delay:-1.3s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.tsky .moon{position:absolute;right:9vw;top:7vh;width:66px;height:66px;background:#fff1c4;box-shadow:0 0 0 6px rgba(255,241,196,.12),0 0 40px 16px rgba(255,220,150,.18);
+ clip-path:polygon(30% 0,70% 0,70% 6%,85% 6%,85% 15%,94% 15%,94% 30%,100% 30%,100% 70%,94% 70%,94% 85%,85% 85%,85% 94%,70% 94%,70% 100%,30% 100%,30% 94%,15% 94%,15% 85%,6% 85%,6% 70%,0 70%,0 30%,6% 30%,6% 15%,15% 15%,15% 6%,30% 6%)}
+.tsky .moon::after{content:"";position:absolute;width:12px;height:12px;left:20px;top:26px;background:#e8d29a;box-shadow:22px -12px 0 -2px #e8d29a,14px 16px 0 -3px #e8d29a}
+.tsky .hill{position:absolute;left:0;right:0;bottom:0}
+.tsky .far{height:30vh;background:#2a1636;clip-path:polygon(0 60%,6% 60%,6% 48%,14% 48%,14% 40%,22% 40%,22% 52%,30% 52%,30% 36%,36% 36%,36% 26%,40% 26%,40% 36%,46% 36%,46% 50%,56% 50%,56% 42%,64% 42%,64% 30%,72% 30%,72% 44%,80% 44%,80% 54%,88% 54%,88% 38%,95% 38%,95% 50%,100% 50%,100% 100%,0 100%)}
+.tsky .near{height:20vh;background:#150a18;clip-path:polygon(0 50%,8% 50%,8% 40%,16% 40%,16% 56%,26% 56%,26% 46%,34% 46%,34% 60%,58% 60%,58% 48%,66% 48%,66% 54%,74% 54%,74% 22%,76% 22%,76% 8%,79% 8%,79% 0,81% 0,81% 8%,84% 8%,84% 22%,86% 22%,86% 44%,92% 44%,92% 52%,100% 52%,100% 100%,0 100%)}
+.tsky .emb i{position:absolute;bottom:-8px;width:3px;height:3px;background:#ffb44a;box-shadow:0 0 6px 2px rgba(255,140,40,.6);animation:ember 9s linear infinite}
+.tsky .emb i:nth-child(3n){background:#c8a0ff;box-shadow:0 0 6px 2px rgba(170,120,255,.6)}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-100vh);opacity:0}}
+.menu,.ver{position:relative;z-index:1}
+.ver{position:fixed;right:12px;bottom:8px;font-size:11px;color:#8a7a9a}
+.portal{position:relative;display:inline-block;margin:40px;padding:0;line-height:0}
+.portal::before{content:"";position:absolute;inset:-38px;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,#c89cff 0 2deg,transparent 2deg 9deg,#ffd166 9deg 10.5deg,transparent 10.5deg 15deg);
+ -webkit-mask:radial-gradient(closest-side circle,transparent calc(100% - 14px),#000 calc(100% - 13px),#000 calc(100% - 4px),transparent calc(100% - 3px));mask:radial-gradient(closest-side circle,transparent calc(100% - 14px),#000 calc(100% - 13px),#000 calc(100% - 4px),transparent calc(100% - 3px));
+ animation:spin 40s linear infinite;opacity:.9;z-index:2}
+.portal::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 40px 10px rgba(150,90,255,.35),0 0 90px 30px rgba(255,170,80,.12);animation:pglow 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pglow{0%,100%{opacity:.6}50%{opacity:1}}
+#heroCv{position:relative;z-index:1}
+.logo{display:flex;flex-direction:column;font-size:72px;line-height:1;margin:0 0 10px;color:transparent;text-shadow:none;
+ background:linear-gradient(#fff6c8 0 18%,#ffd166 18% 52%,#e8902a 52% 78%,#b8561a 78%);-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(3px 0 0 #2a1608) drop-shadow(-3px 0 0 #2a1608) drop-shadow(0 3px 0 #2a1608) drop-shadow(0 -3px 0 #2a1608) drop-shadow(0 6px 0 #6a1a2a) drop-shadow(0 0 18px rgba(255,170,60,.35));
+ animation:bob 3.4s ease-in-out infinite}
+.logo span:last-child{padding-left:.6em}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.sub{display:inline-block;margin:6px 0 16px;color:#ffe9c0;font-size:13px;text-shadow:1px 1px 0 #3a0a12}
+.sub span{display:block;padding:5px 26px;background:linear-gradient(#a8323e,#7a1f2a);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%);box-shadow:inset 0 2px 0 #d2585e,inset 0 -3px 0 #4e0c16}
+.mana{background:#1b100a;border:0;box-shadow:inset 0 0 0 2px var(--brass),inset 0 0 0 4px #1b100a;padding:6px 14px 6px 8px}
+.mbtn{font-size:20px;min-height:52px;padding:10px 16px 10px 14px;justify-content:flex-start;gap:12px}
+.mbtn .mi{width:30px;height:30px;image-rendering:pixelated;flex:none;filter:drop-shadow(1px 1px 0 #1b100a);transition:transform .1s}
+.mbtn .ml{flex:1}
+.mbtn small{margin-left:auto}
+.mbtn::after{content:"";position:absolute;left:6px;top:50%;width:6px;height:10px;margin-top:-5px;background:#fff6c8;opacity:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+.mbtn:hover .mi,.mbtn:focus-visible .mi{transform:translateX(6px)}
+.mbtn:hover::after,.mbtn:focus-visible::after{opacity:1;animation:curs .5s steps(2) infinite}
+@keyframes curs{50%{transform:translateX(2px)}}
+.mbtn.big{font-size:24px;min-height:62px}
+.mbtn.big::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 48%,transparent 56%);background-size:250% 100%;animation:shine 2.6s linear infinite}
+@keyframes shine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.mrow .mbtn{font-size:16px;justify-content:flex-start;padding:8px 10px;min-height:48px;gap:8px}
+.mrow .mbtn .mi{width:24px;height:24px}
+.mrow .mbtn::after{display:block}
+.dsel{gap:6px}
+.dsel button{min-height:64px;font-size:20px}
+.dsel .dv{background:#efdcb0;border:0;box-shadow:inset 0 0 0 3px #1b100a,inset 0 0 0 5px #b48a5a;padding:7px 8px}
+.keys{color:#9a88b0}
+@media(max-width:900px){.portal{margin:30px}.logo{font-size:52px;align-items:center}.logo span:last-child{padding-left:0}.sub{display:block;text-align:center}.sub span{display:inline-block}.mright{text-align:center}.mbtns{text-align:left}}
+@media(max-width:600px){.logo{font-size:44px}.mbtn{font-size:18px}.tsky .moon{width:44px;height:44px;right:6vw}}
+@media(prefers-reduced-motion:reduce){.portal::before,.logo,.tsky *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -495,8 +573,8 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
     <div class="bar xp" title="경험치"><i id="hXpI"></i><span id="hXp">Lv.1</span></div>
     <div class="bar danger" id="hDanger" title="트랙 위 적 수"><i id="hEnI"></i><span id="hEn">위험도 0 / 100</span></div>
     <div id="ctl">
-      <button id="bS1" class="on" title="1">×1</button><button id="bS2" title="2">×2</button><button id="bS3" title="3">×3</button>
-      <button id="bDps" title="D: 주문별 피해">DPS</button><button id="bPause" title="스페이스">정지</button><button id="bSnd" title="M">소리</button><button id="bBnt" title="B: 토벌 의뢰">토벌</button>
+      <button id="bS1" class="on" title="1: 보통 속도" aria-label="보통 속도"><i class="tri"></i></button><button id="bS2" title="2: 2배 속도" aria-label="2배 속도"><i class="tri"></i><i class="tri"></i></button><button id="bS3" title="3: 3배 속도" aria-label="3배 속도"><i class="tri"></i><i class="tri"></i><i class="tri"></i></button>
+      <button id="bDps" title="D: 주문별 피해"><i class="hi hi-dps"></i>DPS</button><button id="bPause" title="스페이스"><i class="pz"></i>정지</button><button id="bSnd" title="M">소리</button><button id="bBnt" title="B: 토벌 의뢰"><i class="hi hi-bnt"></i>토벌</button>
     </div>
   </div>
   <div id="field">
@@ -1043,7 +1121,7 @@ const BNT=[{k:'werewolf',n:'피에 굶주린 늑대 우두머리',w:10,g:40,f:'�
 const bntGold=b=>Math.round(b.g*G.D.rw*(1+.08*(S.up.gold||0)));
 function bountyGo(i){const b=BNT[i];if(!G||G.over||G.bnt[i]||G.en.some(x=>x.bounty&&!x.dead))return false;
  const hp=BOSS[b.w].hp*hpmAt(b.w)*1.15,e=mk(b.k,-Math.PI/2-G.dir*.05,hpmAt(b.w));
- Object.assign(e,{hp,max:hp,elite:1,bounty:i+1,xp:0,r:e.r*1.4,name:b.n});G.bnt[i]=1;
+ Object.assign(e,{hp,max:hp,elite:1,bounty:i+1,xp:0,r:e.r*1.5,name:b.n});G.bnt[i]=1;
  txt(C,C-110,'토벌 대상: '+b.n,'#ff8a6a',22);shake(2,.3);sfx('boss');return true}
 function bountyDone(e){const i=e.bounty-1,b=BNT[i],g=bntGold(b);G.bnt[i]=2;S.gold+=g;S.tot.gold+=g;G.bntG=(G.bntG||0)+g;save();
  shake(3,.4);anim('blast',e.x,e.y,{d:.6});sfx('bosskill');txt(C,C-110,'토벌 완료! 마력석 +'+g,'#ffd166',24)}
@@ -1573,7 +1651,9 @@ function sfx(k,...a){
  if(!S.snd||hidden||!ac||ac.state!=='running')return;
  const now=ac.currentTime;if(now-(sndLast[k]||0)<.07)return;sndLast[k]=now;PJ=UI_SND.has(k)?1:1+(Math.random()-.5)*.1;SFX[k](...a);PJ=1;
 }
-function setSnd(on){S.snd=on?1:0;save();if(silentLoop)iosPlayback();const b=$('#bSnd');b.textContent=on?'소리':'음소거';b.classList.toggle('on',!!on)}
+function setSnd(on){S.snd=on?1:0;save();if(silentLoop)iosPlayback();const b=$('#bSnd');b.innerHTML=`<i class="spk${on?'':' off'}"></i>${on?'소리':'음소거'}`;b.classList.toggle('on',!!on)}
+// HUD button icons come from the pixel icon sets once they exist
+addEventListener('load',()=>{const set=(c,k)=>document.querySelectorAll('.'+c).forEach(i=>i.style.backgroundImage=`url(${metaIcon(k)})`);set('hi-dps','crit');set('hi-bnt','boss')});
 addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('card'))sfx('click')});
 
@@ -2354,11 +2434,13 @@ function drawEnemy(e,t){
  const x=Math.round(e.x/PS),y=Math.round(e.y/PS),held=e.stnT>0||e.frzT>0||e.rtT>0;
  // a small step bob for walkers, a slow hover for fliers; held enemies stand still
  const lift=e.fly?5+Math.round(Math.sin(t*5+e.id)):(!held&&!e.boss&&(t*7+e.id*.37)%1<.5?1:0);
- const dx=x-(w>>1),dy=y-(h>>1)-lift,top=dy;
+ // bounty targets are drawn 1.5x, grown up from their feet
+ const BK=e.bounty?1.5:1,dx=x-(w>>1),dy=y-(h>>1)-lift,top=Math.round(dy+h-h*BK);
  // soft oval shadow on the ground, smaller while the enemy is up in the air
  {const sw=Math.max(4,Math.round((w-4)*(e.fly?.6:.85))),sy=y+(h>>1)-1;bx.fillStyle='rgba(10,4,16,.35)';bx.fillRect(x-(sw>>1),sy,sw,2);bx.fillRect(x-(sw>>1)+2,sy+2,sw-4,1);bx.fillRect(x-(sw>>1)-1,sy+1,1,1);bx.fillRect(x-(sw>>1)+sw,sy+1,1,1)}
  const flip=-Math.sin(e.a)*G.dir<0&&!e.boss;
  bx.save();if(e.inv>0)bx.globalAlpha=.3;
+ if(BK!==1){bx.translate(x,dy+h);bx.scale(BK,BK);bx.translate(-x,-(dy+h))}
  if(flip){bx.translate(dx+w,dy);bx.scale(-1,1)}else bx.translate(dx,dy);
  // bounty target: a pulsing red-orange rim two pixels thick
  if(e.bounty){const g=S.bt||(S.bt=tinted(s,'#ff4a2a'));bx.globalAlpha=.75+.25*Math.sin(t*6);for(const[ox,oy]of[[2,0],[-2,0],[0,2],[0,-2],[1,1],[-1,1],[1,-1],[-1,-1]])bx.drawImage(g,ox,oy);bx.globalAlpha=e.inv>0?.3:1}
@@ -2388,7 +2470,7 @@ function drawEnemy(e,t){
  if(e.sh>0){bx.fillStyle='#9ad7ff';bx.fillRect(dx-1,dy-2,w+2,1);bx.fillRect(dx-2,dy-1,1,h+2);bx.fillRect(dx+w+1,dy-1,1,h+2)}
  // bounty crest: a small red skull banner bobbing over the head
  if(e.bounty){const cy=top-12+((t*3|0)%2);bx.fillStyle=OL;bx.fillRect(x-4,cy-1,9,7);bx.fillStyle='#c0302a';bx.fillRect(x-3,cy,7,5);bx.fillStyle='#ffe9c0';bx.fillRect(x-2,cy+1,5,2);bx.fillRect(x-1,cy+3,3,1);bx.fillStyle='#c0302a';bx.fillRect(x-1,cy+1,1,1);bx.fillRect(x+1,cy+1,1,1)}
- if(!e.boss&&(e.hp<e.max||e.elite)){const bw=e.bounty?Math.max(20,w+4):Math.max(8,w-2);bx.fillStyle=OL;bx.fillRect(x-(bw>>1),top-3,bw,2);bx.fillStyle=e.elite?'#ffd166':'#e0344a';bx.fillRect(x-(bw>>1),top-3,Math.max(1,Math.round(bw*e.hp/e.max)),1)}
+ if(!e.boss&&(e.hp<e.max||e.elite)){const bw=e.bounty?Math.max(24,Math.round(w*BK)):Math.max(8,w-2);bx.fillStyle=OL;bx.fillRect(x-(bw>>1),top-3,bw,2);bx.fillStyle=e.elite?'#ffd166':'#e0344a';bx.fillRect(x-(bw>>1),top-3,Math.max(1,Math.round(bw*e.hp/e.max)),1)}
 }
 // ---------- binding spells (2026-12-15): casts, lingering objects in G.bo, and their pixels ----------
 const VOIDB4=['#2a0a40','#7a3ab0','#c890ff','#f4e8ff'],DIA4=['#2a6a9a','#80e0ff','#e8fbff','#ffffff'],SOLAR4=['#a04a10','#ff9a30','#ffe060','#ffffff'],SOUL4=['#3a2a6a','#7a7ad0','#bfefff','#ffffff'],HELL4=['#2a0a20','#8a2a6a','#ff6a3d','#ffd0b0'];
@@ -2983,6 +3065,12 @@ function bindProfile(){
 // ---------- screens ----------
 const scr=$('#scr');
 // main menu; view opens one parchment panel over it: shop, prof, how
+// title backdrop: night sky, pixel stars (two twinkling layers), a crescent moon, far and near hills with a little tower, rising embers
+let skyCache='';
+function skyHTML(){if(skyCache)return skyCache;let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const stars=n=>Array.from({length:n},()=>`${(r()*100).toFixed(1)}vw ${(r()*62).toFixed(1)}vh 0 ${r()<.2?'#fff6c8':'#cfd8ff'}`).join(',');
+ const em=Array.from({length:14},()=>`<i style="left:${(r()*100).toFixed(1)}%;animation-delay:-${(r()*9).toFixed(2)}s;animation-duration:${(7+r()*5).toFixed(2)}s;--dx:${((r()-.5)*80).toFixed(0)}px"></i>`).join('');
+ return skyCache=`<div class="tsky"><b class="st1" style="box-shadow:${stars(70)}"></b><b class="st2" style="box-shadow:${stars(40)}"></b><b class="moon"></b><b class="hill far"></b><b class="hill near"></b><div class="emb">${em}</div></div>`}
 function title(view,tab){
  G=null;scr.classList.add('show');$('#tip').style.display='none';
  const d=DIF[S.di],run=getRun();
@@ -3003,16 +3091,17 @@ function title(view,tab){
   pv=panel('기록',tabs([['ch','도전 과제'],['tt','칭호'],['awk','각성 도감'],['wd','옷장']],t,'data-rt')+body)}
  if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 5개를 모두 모으고 그 속성 인장을 Lv.5까지 올리면 6콤보가 열려요.</div><div><b>원소 공명</b>서로 다른 속성을 4·5·6개 모으면 모든 속성 피해가 10·20·30% 늘어요.</div><div><b>결속</b>두 속성의 개수 합이 6 이상이면(인장 Lv.5는 1개로 쳐요) 두 속성을 합친 결속 주문이 결속 칸에 생겨요. 짝마다 달라서 28가지예요. 두 속성 주문의 레벨이 높을수록 강해지고, 어느 속성이 많은지에 따라 효과가 달라져요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>화염</b>화상을 쌓아 적이 계속 타들어가게 해요. 장판과 폭발로 넓게 태워요.</div><div><b>냉기</b>둔화와 빙결로 적을 늦추고, 얼어붙은 적을 깨뜨려요.</div><div><b>번개</b>적 사이를 튕기는 빠른 연타와 치명타. 쌓인 표식을 크게 방전시켜요.</div><div><b>암흑</b>저주로 받는 피해를 늘리고 약해진 적을 즉사시켜요. 영혼을 모아 판 내내 강해져요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>웨이브</b>웨이브마다 한 종류의 몬스터만 나와요.</div><div><b>정예</b>가끔 아무 웨이브에나 정예 몬스터가 섞여 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>토벌 의뢰</b>위쪽 「토벌」 버튼으로 토벌 대상을 불러낼 수 있어요. 트랙을 함께 도는 강한 정예를 잡으면 마력석을 더 받아요. 의뢰는 한 판에 세 개, 한 번에 하나씩이에요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
   <p class="note" style="margin-top:12px">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · R: 다시 뽑기 · ESC: 업무 화면으로 숨기기</p>`);
- scr.innerHTML=`<div class="menu"><div class="mleft"><canvas id="heroCv" width="720" height="720"></canvas></div>
- <div class="mright"><h1 class="logo">소서러<br>디펜스</h1><div class="sub">마법진을 도는 몬스터를 50웨이브 동안 막아내세요.</div>
+ const mi=k=>`<img class="mi" alt="" src="${ICONS[k]?iconURL(k):metaIcon(k)}">`;
+ scr.innerHTML=`${skyHTML()}<div class="menu"><div class="mleft"><div class="portal"><canvas id="heroCv" width="720" height="720"></canvas></div></div>
+ <div class="mright"><h1 class="logo"><span>소서러</span><span>디펜스</span></h1><div class="sub"><span>마법진을 도는 몬스터를 50웨이브 동안 막아내세요</span></div>
  <div class="mana"><img alt="" src="${iconURL('gem')}">마력석 ${S.gold}${PF.cur?' · '+(S.title?'「'+ttOf(S.title).n+'」 ':'')+esc(PF.cur):S.title?' · 「'+ttOf(S.title).n+'」':''}</div>
  <div class="mbtns">
-  ${run?`<button class="mbtn big" id="bCont">이어하기 <small>${DIF[run.di].n} · 웨이브 ${run.wave}</small></button>`:''}
-  <button class="mbtn ${run?'':'big'}" id="bStart">${run?'새로 시작':'시작하기'}</button>
+  ${run?`<button class="mbtn big" id="bCont">${mi('start')}<span class="ml">이어하기</span><small>${DIF[run.di].n} · 웨이브 ${run.wave}</small></button>`:''}
+  <button class="mbtn ${run?'':'big'}" id="bStart">${mi('awk')}<span class="ml">${run?'새로 시작':'시작하기'}</span></button>
   <div class="dsel"><button id="dPrev" aria-label="이전 난이도">◀</button><div class="dv"><b>${d.n}${S.clear[S.di]?' ★':''}</b><small>${d.d}</small><small>최고 웨이브 ${S.best[S.di]} · 보상 ×${d.rw}</small></div><button id="dNext" aria-label="다음 난이도">▶</button></div>
-  <div class="mrow"><button class="mbtn" id="mShop">마도 훈련</button><button class="mbtn" id="mRec">기록</button><button class="mbtn" id="mProf">모험가</button><button class="mbtn" id="mHow">도움말</button></div>
+  <div class="mrow"><button class="mbtn" id="mShop">${mi('dmg')}<span class="ml">마도 훈련</span></button><button class="mbtn" id="mRec">${mi('relic')}<span class="ml">기록</span></button><button class="mbtn" id="mProf">${mi('gold')}<span class="ml">모험가</span></button><button class="mbtn" id="mHow">${mi('xp')}<span class="ml">도움말</span></button></div>
  </div>
- <div class="keys">스페이스 일시정지 · 1/2/3 속도 · ESC 숨기기</div></div></div>${pv}`;
+ <div class="keys">스페이스 일시정지 · 1/2/3 속도 · B 토벌 · ESC 숨기기</div></div></div><div class="ver">v1.0</div>${pv}`;
  const diff=k=>{S.di=(S.di+k+DIF.length)%DIF.length;save();title()};
  $('#dPrev').onclick=()=>diff(-1);$('#dNext').onclick=()=>diff(1);
  $('#mShop').onclick=()=>title('shop');$('#mProf').onclick=()=>title('prof');$('#mHow').onclick=()=>title('how');$('#mRec').onclick=()=>title('rec');
@@ -3025,7 +3114,7 @@ function title(view,tab){
  scr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=META.find(x=>x.k===b.dataset.m),c=cost(m);if(S.gold>=c){S.gold-=c;S.up[m.k]=(S.up[m.k]||0)+1;save();sfx('levelup');title('shop')}});
  if(view==='prof')bindProfile();
  if(run)$('#bCont').onclick=resume;
- let sure=!run;$('#bStart').onclick=e=>{if(sure)return start();sure=true;e.currentTarget.textContent='저장된 판이 지워져요. 한 번 더!'};
+ let sure=!run;$('#bStart').onclick=e=>{if(sure)return start();sure=true;e.currentTarget.querySelector('.ml').textContent='저장된 판이 지워져요. 한 번 더!'};
 }
 // ---------- titles, challenges, toasts ----------
 const toastBox=document.createElement('div');toastBox.id='toast';document.body.appendChild(toastBox);
