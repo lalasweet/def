@@ -1,10 +1,11 @@
 # Cuts a 3x3 card-art sheet into nine images under art/.
-# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-17>
+# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-20>
+# Sheets 18-20: the fifth spell of each element and its awakenings; slot 9 is a second take (titan_2, frostcore_2, prism_2).
 # Sheets 13-17: nature/light spells, unlock passives, boss relics (r_*), nature/light awakenings; slot 9 of 16-17 is a second take of a seal.
 # Sheets 7-12: awakening branches (<spell>_a/_b); slot 9 of sheets 10-12 is a second take of a new passive (exec_2 etc). Sheet 6 holds three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
 param(
   [Parameter(Mandatory)][string]$Image,
-  [Parameter(Mandatory)][ValidateRange(1,17)][int]$Sheet,
+  [Parameter(Mandatory)][ValidateRange(1,20)][int]$Sheet,
   [int]$OutW = 256, [int]$OutH = 256
 )
 Add-Type -AssemblyName System.Drawing
@@ -27,6 +28,9 @@ $sheets = @{
   15 = 'r_tome','r_heart','r_mirror','r_skull','r_wall','r_star','r_prism','r_root','r_fang'
   16 = 'thorn_a','thorn_b','vines_a','vines_b','bloom_a','bloom_b','grove_a','grove_b','seallight_2'
   17 = 'ray_a','ray_b','halo_a','halo_b','smite_a','smite_b','sanct_a','sanct_b','sealnature_2'
+  18 = 'beacon','frostcore','mark','terror','vacuum','titan','flytrap','prism','titan_2'
+  19 = 'beacon_a','beacon_b','frostcore_a','frostcore_b','mark_a','mark_b','terror_a','terror_b','frostcore_2'
+  20 = 'vacuum_a','vacuum_b','titan_a','titan_b','flytrap_a','flytrap_b','prism_a','prism_b','prism_2'
 }
 $ratio = $OutW / $OutH
 $ids = $sheets[$Sheet]

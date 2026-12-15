@@ -483,6 +483,15 @@ const SP={
  halo:{n:'후광',el:'light',cd:7,d:'트랙 전체에 성스러운 빛을 퍼뜨려 보호막을 벗기고 투명한 적을 드러내요.',v:'언데드에게 피해 3배'},
  smite:{n:'심판의 빛',el:'light',cd:4,d:'체력이 가장 많은 적에게 하늘에서 빛기둥을 내리꽂아요.',v:'주변에도 충격 피해'},
  sanct:{n:'성역',el:'light',cd:12,d:'잠깐 동안 모든 주문의 피해가 늘어나요.',v:'피해 +25% → +40%'},
+ // fifth spell per element (2026-12-15): each fills a gap of its element
+ beacon:{n:'봉화',el:'fire',cd:12,d:'잠깐 동안 화상 걸린 적이 받는 모든 피해가 늘어나요.',v:'피해 +15% → +25%'},
+ frostcore:{n:'서리 핵',el:'frost',cd:6,d:'체력이 가장 많은 적에게 얼음 핵을 박아, 받은 냉기 피해를 모았다가 터뜨려요.',v:'보스에게 폭발 2배'},
+ mark:{n:'전류 표식',el:'bolt',cd:4,d:'적에게 표식을 남겨요. 번개에 맞을 때마다 충전되고, 5번 쌓이면 크게 방전해요.',v:'보스는 충전 2배'},
+ terror:{n:'공포',el:'dark',cd:9,d:'가장 앞선 적들이 겁에 질려 트랙을 거꾸로 달아나요.',v:'대상 5명 → 8명'},
+ vacuum:{n:'진공',el:'wind',cd:8,d:'적이 몰린 곳으로 주변 적을 빨아들여 잠깐 붙잡아요. 비행 적도 끌려와요.',v:'범위 1.5배'},
+ titan:{n:'거신의 주먹',el:'earth',cd:10,d:'체력이 가장 많은 적에게 거대한 바위 주먹을 내리꽂아요. 석화돼도 쿨타임이 돌아요.',v:'주변에 충격파'},
+ flytrap:{n:'식인꽃',el:'nature',cd:10,d:'트랙 옆에 식인꽃을 심어요. 지나가는 적을 물고, 독이 많이 쌓인 적은 삼켜요.',v:'꽃 2송이'},
+ prism:{n:'프리즘',el:'light',cd:4,d:'적이 몰린 곳에 프리즘을 띄워 빛을 여러 갈래로 쪼개 쏴요.',v:'갈래 +3'},
  meteor:{n:'메테오',el:'fire',cd:3,evo:1,d:'거대한 운석이 떨어져 폭발하고 불 장판을 남겨요.'},
  judgement:{n:'뇌신의 심판',el:'bolt',cd:1.8,evo:1,d:'7번 튕기고, 튕길 때마다 벼락이 함께 떨어져요.'},
  iceage:{n:'빙하기',el:'frost',cd:5,evo:1,d:'모든 적에게 큰 피해를 주고 얼려버려요.'},
@@ -571,6 +580,14 @@ const INFO={
  halo:{tr:'빛. 광역. 정화.',f:'"후광 아래에선 가면도 벗겨진다."',t:(lv,L)=>`트랙 위 모든 적에게 피해 ${n0(7*L)}, 보호막을 벗기고 투명한 적을 드러내요.${lv>=5?' 언데드에게 3배.':''}`},
  smite:{tr:'빛. 단일. 처단.',f:'"가장 큰 죄에 가장 큰 빛을."',t:(lv,L)=>`체력이 가장 많은 적에게 빛기둥을 내려 피해 ${n0(40*L)}.${lv>=5?` 주변 적에게도 피해 ${n0(14*L)}.`:''}`},
  sanct:{tr:'빛. 보조.',f:'"이 원 안에서 마법은 더 밝게 탄다."',t:(lv,L)=>`4초 동안 모든 피해 +${lv>=5?40:25}%.`},
+ beacon:{tr:'화염. 보조. 약화.',f:'"불이 오르면, 모두가 그곳을 본다."',t:(lv,L)=>`6초 동안 화상 걸린 적이 받는 모든 속성 피해 +${lv>=5?25:15}%.`},
+ frostcore:{tr:'냉기. 단일. 누적.',f:'"차가움은 쌓이고, 언젠가 깨진다."',t:(lv,L)=>`체력이 가장 많은 적에게 얼음 핵(피해 ${n0(12*L)}). 4초 동안 그 적이 받은 냉기 피해의 50%와 ${n0(25*L)}을 더해 터져요.${lv>=5?' 보스에게 폭발 2배.':''}`},
+ mark:{tr:'번개. 표식. 충전.',f:'"번개는 같은 곳에 두 번 떨어진다. 다섯 번도."',t:(lv,L)=>`앞선 적(보스·정예 먼저)에게 8초 표식, 피해 ${n0(10*L)}. 번개에 맞을 때마다 충전, 5번이면 방전 피해 ${n0(45*L)}.${lv>=5?' 보스는 충전 2배.':''}`},
+ terror:{tr:'암흑. 제어.',f:'"도망치는 발소리가 제일 크다."',t:(lv,L)=>`가장 앞선 적 ${lv>=5?8:5}명에게 피해 ${n0(6*L)}, 2초 동안 겁에 질려 트랙을 거꾸로 달아나요. 보스는 안 걸려요.`},
+ vacuum:{tr:'바람. 제어. 모으기.',f:'"바람이 숨을 들이켰다."',t:(lv,L)=>`적이 몰린 곳 주변 ${lv>=5?'넓은 범위의 ':''}적을 한 점으로 빨아들여 피해 ${n0(8*L)}, 2초 동안 붙잡아요. 보스는 끌려오지 않아요.`},
+ titan:{tr:'대지. 단일. 기절.',f:'"산이 주먹을 쥐었다."',t:(lv,L)=>`체력이 가장 많은 적(보스 먼저)에게 바위 주먹으로 피해 ${n0(75*L)}, 1초 기절.${lv>=5?` 주변에 충격파 피해 ${n0(18*L)}.`:''} 석화돼도 쿨타임이 돌아요.`},
+ flytrap:{tr:'자연. 설치. 처형.',f:'"배가 고픈 꽃도 있다."',t:(lv,L)=>`트랙 옆에 식인꽃 ${lv>=5?2:1}송이를 10초 동안 심어요. 0.6초마다 가까운 적을 물어 피해 ${n0(16*L)}, 독 6중첩 이상인 적은 삼켜요(정예·보스·묵직한 적 제외).`},
+ prism:{tr:'빛. 광역. 갈래.',f:'"한 줄기 빛에도 일곱 색이 숨어 있다."',t:(lv,L)=>`적이 몰린 곳에 프리즘을 띄워 빛을 ${lv>=5?8:5}갈래로 쪼개 쏴요. 갈래마다 피해 ${n0(20*L)}.`},
 };
 // short stat line for the side slots: [label, value]
 const STAT={
@@ -612,6 +629,14 @@ const STAT={
  halo:(lv,L)=>[['피해',n0(7*L)]],
  smite:(lv,L)=>[['피해',n0(40*L)]],
  sanct:(lv,L)=>[['피해',lv>=5?'+40%':'+25%'],['지속','4초']],
+ beacon:(lv,L)=>[['받는 피해',lv>=5?'+25%':'+15%'],['지속','6초']],
+ frostcore:(lv,L)=>[['피해',n0(12*L)],['폭발',n0(25*L)+'+50%']],
+ mark:(lv,L)=>[['피해',n0(10*L)],['방전',n0(45*L)]],
+ terror:(lv,L)=>[['대상',lv>=5?8:5],['공포','2초']],
+ vacuum:(lv,L)=>[['피해',n0(8*L)],['붙잡기','2초']],
+ titan:(lv,L)=>[['피해',n0(75*L)],['기절','1초']],
+ flytrap:(lv,L)=>[['피해',n0(16*L)],['꽃',lv>=5?2:1],['지속','10초']],
+ prism:(lv,L)=>[['피해',n0(20*L)],['갈래',lv>=5?8:5]],
 };
 // awakening (각성): at Lv.5 a spell picks one of two branches; every branch also gets +15% damage (see L)
 const AW={
@@ -647,6 +672,14 @@ const AW={
  halo:{a:['이중 후광','0.6초 뒤 한 번 더'],b:['정화의 빛','피해 2.5배, 체력 40% 이하 언데드 즉사']},
  smite:{a:['연속 심판','빛기둥 +2번 (체력 많은 순)'],b:['천상의 철퇴','피해 2배, 넓은 충격파, 1초 기절']},
  sanct:{a:['영원한 성역','지속 4초 → 8초'],b:['찬란한 성역','피해 증가량 2배']},
+ beacon:{a:['대화재','켤 때 트랙 위 모든 적에게 화상 2중첩'],b:['불사조','봉화가 끝날 때 불사조가 트랙을 한 바퀴 돌며 불태움']},
+ frostcore:{a:['절대영도','핵이 터질 때 주변 적 2초 빙결'],b:['쌍핵','핵이 2개 (두 번째로 체력 많은 적에게도)']},
+ mark:{a:['연쇄 방전','방전이 주변 3명에게 튐 (피해 50%)'],b:['영구 전도체','방전해도 표식이 사라지지 않음']},
+ terror:{a:['광기','공포 걸린 적이 0.5초마다 주변 적에게 피해'],b:['악몽','공포가 끝난 적은 3초 둔화 + 저주']},
+ vacuum:{a:['폭풍의 눈','다 모으면 터져서 피해 + 밀쳐내기'],b:['진공 칼날','붙잡힌 동안 받는 피해 +20%']},
+ titan:{a:['산맥 붕괴','3번 연속으로 내리침 (한 번 피해 70%)'],b:['거신의 낙인','맞은 적은 6초 동안 대지 피해 +30%']},
+ flytrap:{a:['거대 식인꽃','꽃이 커지고 보스에게 피해 2배'],b:['꽃밭','작은 꽃 4송이 (한 송이 피해 60%)']},
+ prism:{a:['무지개','갈래마다 화상·둔화·독 중 하나를 남김'],b:['집광','빛을 모아 트랙 1/4을 꿰뚫는 큰 빛 (피해 2.2배)']},
 };
 const awName=s=>s.aw&&AW[s.id]?AW[s.id][s.aw][0]:'';
 const PINFO={
@@ -916,7 +949,7 @@ const soulMul=()=>1+G.souls*.00025;
 
 // ---------- run ----------
 function newRun(di){
- G={di,D:DIF[di],wave:0,waveT:0,spawnQ:[],spawnT:0,spawnI:1,en:[],pr:[],fx:[],zones:[],walls:[],movers:[],tailT:0,tailF:0,dl:[],orbA:-Math.PI/2,dir:1,spells:[],pas:{},
+ G={di,D:DIF[di],wave:0,waveT:0,spawnQ:[],spawnT:0,spawnI:1,en:[],pr:[],fx:[],zones:[],walls:[],movers:[],traps:[],beaconT:0,phx:0,tailT:0,tailF:0,dl:[],orbA:-Math.PI/2,dir:1,spells:[],pas:{},
   relics:[],relicP:0,groveT:0,sanctT:0,sanctF:0,flags:{},
   lvl:1,xp:0,need:need(1),pending:S.up.start||0,startPick:true,rerolls:DIF[di].hell?0:1+(S.up.reroll||0),souls:0,gem:0,oc:0,boltT:12,bossT:0,boss:null,bossKills:0,limPen:0,
   stopT:0,stopUsed:false,kills:0,t:0,nextT:-1,lastEl:'fire',over:false,paused:false,cast:0};
@@ -985,6 +1018,8 @@ function hit(e,a,el,o={}){
  if(cursed)m*=e.curX&&e.curT>0?1.5:1.25;
  if(st.cnt.frost>=3&&e.frzT>0)m*=1.3;
  if(e.vuln>0)m*=1.2;
+ if(el==='earth'&&e.titanT>0)m*=1.3;
+ if(G.beaconT>0&&e.burn>0)m*=1+G.beaconF;
  if(el==='bolt'&&cursed&&st.pair.storm)m*=1.2;
  if(e.stnT>0&&st.cnt.earth>=2)m*=st.cnt.earth>=5?1.6:1.25;
  if(el==='earth'&&e.frzT>0&&st.pair.permafrost)m*=2;
@@ -1035,6 +1070,8 @@ function hit(e,a,el,o={}){
   if(el==='light'&&st.pair.solar)addBurn(e,2);
   if(G.rl.r_fang&&rnd()<.05)addVenom(e,2);
  }
+ if(e.core&&el==='frost'&&!o.core)e.core.acc+=d;
+ if(e.mk&&el==='bolt'&&!o.mkd&&e.hp>0)markCharge(e);
  if(e.hp<=0)return kill(e,o.depth||0);
  if(!e.boss&&!EN[e.type].heavy){
   const thr=(st.cnt.dark>=5?.15:st.cnt.dark>=4?.08:0)+(st.pair.winter&&e.frzT>0?.15:0)+(st.pair.grave&&e.stnT>0?.12:0);
@@ -1156,9 +1193,9 @@ const CAST={
  tailwind(s){G.tailT=(awA(s)?7:4)*G.st.dur;G.tailF=s.lv>=5?(awB(s)?1:.6):.3;txt(C,C-70,'순풍!',EL.wind.c,16);sfx('tail')},
  stone(s,L){const st=G.st,big=awB(s),m=big?2:1,rr=big?1.6:1;sfx('throw');for(const t of fronts(1+st.extra+(awA(s)?2:0)))shoot(t,'earth',(x,y,tg)=>{anim('rockHit',x,y,{d:.5,s:st.area*rr});shake(big?2:1,.1);sfx('crack');if(tg){hit(tg,30*L*m*(tg.boss||tg.elite?2:1),'earth',{proj:1});stun(tg,big?1.5:.5)}aoe(x,y,35*st.area*rr,10*L*m,'earth',tg);
   if(s.lv>=5)for(const o of nearest(x,y,3,90*st.area,tg)){line([[x,y],[o.x,o.y]],EL.earth.c,.14,EARTH4);anim('dust',o.x,o.y+4,{d:.35,s:.6});hit(o,12*L,'earth')}},big?9:7,'stone')},
- quake(s,L){const big=awB(s),hitAll=m=>{shake(big?4:3,.45);sfx(big?'quakeBig':'rumble');for(const e of G.en)if(!e.dead&&(big||!e.fly)){anim(big?'rockHit':'dust',e.x,e.y+4,{d:.4,s:big?.6:1,delay:hash(e.id,1)*.15});hit(e,12*L*m,'earth');stun(e,s.lv>=5?1.2:.6)}G.fx.push({k:'quake',t:0,d:.7,seed:G.t*10|0,big:big?1:0})};
+ quake(s,L){const big=awB(s),hitAll=m=>{shake(big?4:3,.45);sfx(big?'quakeBig':'rumble');for(const e of G.en)if(!e.dead&&(big||!e.fly)){anim(big?'rockHit':'dust',e.x,e.y+4,{d:.4,s:big?.6:1,delay:hash(e.id,1)*.15});hit(e,12*L*m,'earth');stun(e,s.lv>=5?1.2:.6)}G.fx.push({k:'quake',t:0,d:1.1,seed:G.t*10|0,big:big?1:0})};
   hitAll(big?1.5:1);if(awA(s))G.dl.push({t:1,f:()=>hitAll(.6)})},
- cataclysm(s,L){shake(4,.55);sfx('quakeBig');for(const e of G.en)if(!e.dead){anim('rockHit',e.x,e.y,{d:.5,s:.6,delay:hash(e.id,1)*.2});hit(e,15*L,'earth');stun(e,1.2)}G.fx.push({k:'quake',t:0,d:.9,seed:G.t*10|0,big:1})},
+ cataclysm(s,L){shake(4,.55);sfx('quakeBig');for(const e of G.en)if(!e.dead){anim('rockHit',e.x,e.y,{d:.5,s:.6,delay:hash(e.id,1)*.2});hit(e,15*L,'earth');stun(e,1.2)}G.fx.push({k:'quake',t:0,d:1.2,seed:G.t*10|0,big:1})},
  spikes(s,L){const n=(s.lv>=5?2:1)+(awA(s)?2:0);for(let i=0;i<n;i++){const t=i?targets()[rnd()*targets().length|0]:densest();if(!t)return;zone(t.a+G.dir*.05,'earth',45,4,9*L*(awB(s)?1.8:1),{slow:awB(s)?.5:.25})}sfx('spikes')},
  boulder(s,L){const n=(s.lv>=5?2:1)+(awA(s)?2:0),big=awB(s),t=fronts(1)[0];if(!t)return;for(let i=0;i<n;i++)G.movers.push({k:'bld',a:t.a+i*TAU/n,v:2.2,t:TAU/2.2,max:TAU/2.2,r:24*(big?1.6:1),dmg:14*L*(big?2:1),el:'earth',hit:{}});sfx('roll')},
  // ---- nature: venom stacks and roots ----
@@ -1180,7 +1217,50 @@ const CAST={
    hit(t,40*L*(b?2:1),'light',{pierce:1});if(b)stun(t,1);
    if(s.lv>=5||b)for(const o of nearest(t.x,t.y,99,(b?90:55)*G.st.area,t)){hit(o,14*L,'light');if(b)stun(o,1)}}}))},
  sanct(s){G.sanctT=(awA(s)?8:4)*G.st.dur;G.sanctF=(s.lv>=5?.4:.25)*(awB(s)?2:1);txt(C,C-70,'성역!',EL.light.c,16);sfx('halo')},
+ // ---- fifth spells (2026-12-15) ----
+ // beacon: burning enemies take more from everything; B sends a phoenix round the track when it ends
+ beacon(s,L){G.beaconT=6*G.st.dur;G.beaconF=s.lv>=5?.25:.15;G.phx=awB(s)?20*L:0;txt(C,C-70,'봉화!',EL.fire.c,16);sfx('pillar');
+  if(awA(s))for(const e of G.en)if(!e.dead){addBurn(e,2);anim('flameS',e.x,e.y-6,{d:.4,delay:hash(e.id,3)*.2})}},
+ // frost core: stores the frost damage its target takes, then bursts (see hit() and coreBoom)
+ frostcore(s,L){const n=awB(s)?2:1,l=targets().filter(e=>!e.core).sort((p,q)=>(q.boss?1e9:q.hp)-(p.boss?1e9:p.hp)).slice(0,n);sfx('icecast');
+  for(const e of l){e.core={t:4,acc:0,base:25*L,bm:s.lv>=5?2:1,fz:awA(s)};anim('frost',e.x,e.y,{d:.35,s:.8});hit(e,12*L,'frost')}},
+ // lightning mark: every bolt hit charges it, 5 charges discharge (markCharge)
+ mark(s,L){const l=targets().filter(e=>!e.mk),t=l.find(e=>e.boss)||l.filter(e=>e.elite).sort((p,q)=>q.dist-p.dist)[0]||l.sort((p,q)=>q.dist-p.dist)[0];if(!t)return;
+  t.mk={n:0,t:8,dmg:45*L,b2:s.lv>=5,arc:awA(s),keep:awB(s)};line([[C,C-34],[t.x,t.y]],EL.bolt.c,.2);anim('zap',t.x,t.y,{d:.3});sfx('chain',1);hit(t,10*L,'bolt')},
+ // terror: the front runners turn round for a while (bosses are not scared)
+ terror(s,L){sfx('curse');const n=(s.lv>=5?8:5)+G.st.extra;for(const e of fronts(n+3).filter(e=>!e.boss).slice(0,n)){e.fearT=2*G.st.dd;e.fearA=awA(s)?6*L:0;e.fearB=awB(s);anim('dark',e.x,e.y,{d:.35,s:.6});hit(e,6*L,'dark')}},
+ // vacuum: pulls everything near the densest spot into one point and holds it there
+ vacuum(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a),r=110*G.st.area*(s.lv>=5?1.5:1),hold=2*G.st.dd;sfx('tornado');
+  for(const e of G.en){if(e.dead||(e.x-x)**2+(e.y-y)**2>r*r)continue;
+   if(!e.boss){const da=angDiff(a,e.a)*.85;e.a+=da;e.dist=Math.max(0,e.dist+da*G.dir*R);setPos(e);e.vacT=Math.max(e.vacT||0,hold);if(awB(s))e.vuln=Math.max(e.vuln||0,hold)}
+   else e.vacT=Math.max(e.vacT||0,.5);
+   hit(e,8*L,'wind')}
+  anim('windHit',x,y,{d:.6,s:1.6});G.fx.push({k:'boom',x,y,r,c:EL.wind.c,t:0,d:.4,thin:1});
+  if(awA(s))G.dl.push({t:hold*.6,f:()=>{sfx('gust');anim('windHitT',x,y,{d:.45,s:1.5});for(const e of nearest(x,y,99,65*G.st.area)){hit(e,20*L,'wind');knock(e,40)}}})},
+ // titan's fist: a slow, heavy single hit on the biggest enemy (boss first); its cooldown runs through petrify
+ titan(s,L){const t=G.boss&&!G.boss.dead?G.boss:targets().sort((p,q)=>q.hp-p.hp)[0];if(!t)return;const n=awA(s)?3:1,m=awA(s)?.7:1;
+  for(let i=0;i<n;i++){G.fx.push({k:'fist',x:t.x,y:t.y,t:-i*.35,d:.4});G.dl.push({t:.4+i*.35,f:()=>{if(t.dead)return;sfx('quakeBig');shake(3,.3);anim('rockHit',t.x,t.y,{d:.55,s:1.6});G.fx.push({k:'crack',x:t.x,y:t.y,t:0,d:1,seed:rnd()*1e4|0});
+   hit(t,75*L*m,'earth');stun(t,1);if(awB(s))t.titanT=6;
+   if(s.lv>=5)for(const o of nearest(t.x,t.y,99,70*G.st.area,t)){hit(o,18*L*m,'earth');anim('dust',o.x,o.y+4,{d:.35,s:.6})}}})}},
+ // flytrap: a plant beside the track that bites the closest enemy and swallows badly poisoned ones
+ flytrap(s,L){const n=awB(s)?4:s.lv>=5?2:1,big=awA(s),d=10*G.st.dur;sfx('nature');
+  for(let i=0;i<n;i++){const t=i?targets()[rnd()*targets().length|0]:densest();if(!t)return;const a=t.a+G.dir*.08*(i%2?-1:1),[x,y]=ptA(a,R-24);
+   G.traps.push({x,y,t:d,max:d,bt:.3,bite:0,r:(big?60:awB(s)?35:45)*G.st.area,dmg:16*L*(awB(s)?.6:1),bm:big?2:1,s:big?1.4:awB(s)?.8:1})}},
+ // prism: splits a beam into several rays from the densest spot; B focuses it into one big piercing light
+ prism(s,L){const t=densest();if(!t)return;const a=t.a,[x,y]=ptA(a,R-30);G.fx.push({k:'prism',x,y,t:0,d:.7});sfx('light');
+  G.dl.push({t:.25,f:()=>{
+   if(awB(s)){const w=Math.PI/4;for(const e of G.en)if(!e.dead&&Math.abs(angDiff(e.a,a))<w/2+.4){hit(e,20*L*2.2,'light',{pierce:1});anim('lightHit',e.x,e.y,{d:.3,s:.8})}
+    G.fx.push({k:'beam',x:t.x,y:t.y,t:0,d:.45,w:3,seed:rnd()*1e4|0});sfx('smite');return}
+   const n=(s.lv>=5?8:5)+G.st.extra;for(const e of nearest(x,y,n,130*G.st.area)){line([[x,y],[e.x,e.y]],EL.light.c,.2,LIGHT4,0,1);hit(e,20*L,'light',{pierce:1});anim('lightHit',e.x,e.y,{d:.3,s:.6});
+    if(awA(s)){const r=rnd()*3|0;if(r===0)addBurn(e,2);else if(r===1)slow(e,.4,2);else addVenom(e,2)}}}})},
 };
+// frost core burst: half of the frost damage stored plus its own hit; A freezes those around
+function coreBoom(e){const c=e.core;e.core=null;if(e.dead)return;sfx('shatter');anim('frostS',e.x,e.y,{d:.45,s:1.3});
+ hit(e,(c.acc*.5+c.base)*(e.boss?c.bm:1),'frost',{raw:1,np:1,core:1});if(c.fz)for(const o of nearest(e.x,e.y,99,70*G.st.area,e))freeze(o,2)}
+// lightning mark: charges on bolt hits (bosses twice at Lv.5), 5 charges discharge
+function markCharge(e){const k=e.mk;k.n+=e.boss&&k.b2?2:1;if(k.n<5)return;k.n=0;if(!k.keep)e.mk=null;
+ G.fx.push({k:'strike',x:e.x,y:e.y,r:50,t:0,d:.4,c:EL.bolt.c,w:1,seed:rnd()*1e4|0});sfx('thunder');hit(e,k.dmg,'bolt',{mkd:1});
+ if(k.arc)for(const o of nearest(e.x,e.y,3,130*G.st.area,e)){line([[e.x,e.y],[o.x,o.y]],EL.bolt.c);hit(o,k.dmg*.5,'bolt',{mkd:1})}}
 const L=s=>s.evo?3.2:(1+.3*(s.lv-1))*(s.aw?1.15+.05*(S.up.awk||0):1);
 const cdOf=s=>SP[s.id].cd*G.st.cdm*(1-.04*(s.lv-1))*(s.id==='overcharge'&&s.aw==='a'?.6:1)*(SP[s.id].el==='wind'&&G.st.pair.aurora?.85:1)*(SP[s.id].el==='wind'&&G.st.cnt.wind>=5?.75:1);
 function castSpell(s){
@@ -1354,6 +1434,13 @@ function step(dt){
   if(e.dead)continue;
   if(e.rtT>0)e.rtT-=dt;
   if(e.slowT>0)e.slowT-=dt;if(e.frzT>0)e.frzT-=dt;if(e.stnT>0)e.stnT-=dt;if(e.curT>0)e.curT-=dt;if(e.brT>0)e.brT-=dt;if(e.buf>0)e.buf-=dt;if(e.vuln>0)e.vuln-=dt;
+  if(e.titanT>0)e.titanT-=dt;if(e.vacT>0)e.vacT-=dt;
+  // terror: A bumps the enemies around now and then, B slows and curses when the fear wears off
+  if(e.fearT>0){e.fearT-=dt;if(e.fearA){e.fearH=(e.fearH||0)-dt;if(e.fearH<=0){e.fearH=.5;for(const o of nearest(e.x,e.y,3,30,e))hit(o,e.fearA,'dark',{np:1})}}
+   if(e.fearT<=0&&e.fearB){slow(e,.5,3);e.curT=Math.max(e.curT,3*st.dd)}}
+  if(e.core){e.core.t-=dt;if(e.core.t<=0)coreBoom(e)}
+  if(e.mk&&!e.mk.keep){e.mk.t-=dt;if(e.mk.t<=0)e.mk=null}
+  if(e.dead)continue;
   const T=e.boss?null:EN[e.type];
   if(T){
    if(T.regen)e.hp=Math.min(e.max,e.hp+e.max*T.regen*dt);
@@ -1372,8 +1459,10 @@ function step(dt){
   if(e.boss)spd*=bossTick(e,dt);
   if(e.dead)continue;
   if(G.stopT>0)spd=0;
-  spd*=(e.slowT>0?1-e.slowF:1)*(e.frzT>0||e.stnT>0||e.rtT>0?0:1)*(e.buf>0?1.3:1)*st.espd;
+  spd*=(e.slowT>0?1-e.slowF:1)*(e.frzT>0||e.stnT>0||e.rtT>0||e.vacT>0?0:1)*(e.buf>0?1.3:1)*st.espd;
   const da=spd*dt/R*G.dir;let na=e.a+da;
+  // scared enemies run back the way they came (never behind the portal)
+  if(e.fearT>0&&!e.boss){const back=Math.min(Math.abs(da)*.8,e.dist/R);e.a-=G.dir*back;e.dist-=back*R;setPos(e);continue}
   if(!e.fly)for(const w of G.walls){const d0=angDiff(e.a,w.a),d1=angDiff(na,w.a);if(Math.abs(d0)<.4&&(d0===0||Math.sign(d0)!==Math.sign(d1))){if(e.boss){w.t=0;break}na=w.a+(Math.sign(d0)||-G.dir)*.025;break}}
   e.dist+=Math.abs(na-e.a)*R;e.a=na;setPos(e);
  }
@@ -1381,11 +1470,13 @@ function step(dt){
  if(G.tailT>0)G.tailT-=dt;
  if(G.groveT>0)G.groveT-=dt;
  if(G.sanctT>0)G.sanctT-=dt;
+ // beacon B: when the beacon goes out, a phoenix flies once round the track against the flow
+ if(G.beaconT>0){G.beaconT-=dt;if(G.beaconT<=0&&G.phx){const f=fronts(1)[0];G.movers.push({k:'phx',a:f?f.a:-Math.PI/2,v:2.6,t:TAU/2.6,max:TAU/2.6,r:30,dmg:G.phx,el:'fire',hit:{}});sfx('flamewave');G.phx=0}}
  if(spd<3)G.flags.slow=1;
  const tick=dt*(G.tailT>0?1+G.tailF:1);
  for(const s of G.spells){
   if(s.id==='orb')continue;
-  if(s.seal>0){s.seal-=dt;continue}
+  if(s.seal>0){s.seal-=dt;if(s.id==='titan')s.t=Math.max(0,s.t-tick);continue}
   s.t-=tick;if(s.t<=0){if(castSpell(s))s.t=cdOf(s);else s.t=0}
  }
  // tornadoes and boulders run against the flow of the track
@@ -1393,7 +1484,12 @@ function step(dt){
   m.a-=G.dir*m.v*dt;const[x,y]=ptA(m.a);
   for(const e of G.en){if(e.dead||(e.x-x)**2+(e.y-y)**2>(m.r+e.r)**2)continue;
    if(m.k==='tor'){if((m.hit[e.id]||0)>G.t)continue;m.hit[e.id]=G.t+.5;hit(e,m.dmg,'wind');knock(e,8)}
+   else if(m.k==='phx'){if(m.hit[e.id])continue;m.hit[e.id]=1;hit(e,m.dmg,'fire');addBurn(e,2);anim('fireHit',e.x,e.y,{d:.3,s:.6})}
    else{if(e.fly||m.hit[e.id])continue;m.hit[e.id]=1;hit(e,m.dmg,'earth');stun(e,.4);anim('dust',e.x,e.y+4,{d:.35,s:.7})}}}
+ // flytraps: bite the closest enemy every 0.6s; badly poisoned small fry get swallowed whole
+ for(let i=G.traps.length-1;i>=0;i--){const p=G.traps[i];p.t-=dt;p.bt-=dt;if(p.bite>0)p.bite-=dt;if(p.t<=0){G.traps.splice(i,1);continue}
+  if(p.bt<=0){const e=nearest(p.x,p.y,1,p.r)[0];if(!e){p.bt=.1;continue}p.bt=.6;p.bite=.25;anim('leafHit',e.x,e.y,{d:.3,s:.7});
+   if(!e.boss&&!e.elite&&!EN[e.type].heavy&&e.vn>=6){txt(e.x,e.y-16,'꿀꺽','#7ccf5a',12);kill(e,0)}else hit(e,p.dmg*(e.boss?p.bm:1),'nature')}}
  if(st.cnt.bolt>=4){G.boltT-=dt;if(G.boltT<=0){G.boltT=12;for(const s of G.spells)if(SP[s.id].el==='bolt')s.t=0;txt(C,C-70,'번개 재충전!',EL.bolt.c,16)}}
  const orb=spl('orb');
  if(orb){const n=(orb.lv>=5?2:1)+(orb.aw==='a'?1:0),big=orb.aw==='b';G.orbA-=G.dir*1.5*dt;
@@ -1729,6 +1825,37 @@ FXS.stone=Array.from({length:4},(_,f)=>sprO(27,15,(x,y)=>rockPx(x-20,y-7,5.4,f*M
  if(x<15&&hash(x>>1,y,f+40)<.03)return EP[2]}));
 // rolling boulder: 8 natively drawn turns so it stays crisp (21x21)
 const BOULDERF=Array.from({length:8},(_,f)=>sprO(21,21,(x,y)=>rockPx(x-10,y-10,8.6,f*TAU/8,52),EP[0]));
+// titan's fist (18x24): a stone forearm with a cracked cuff, a clenched fist punching straight down,
+// the thumb wrapped across the front and four knuckles at the bottom; light from the top left
+const FIST=GR([
+ '....4.433.22....',
+ '....44433322....',
+ '....44431322....',
+ '....44433122....',
+ '....44431322....',
+ '...5444433322...',
+ '...1111111111...',
+ '.54444433333222.',
+ '.44444333333222.',
+ '.44443333332221.',
+ '.55554444332221.',
+ '.44444443312221.',
+ '.11111111132221.',
+ '.44314431433132.',
+ '.44314431433132.',
+ '.43314331333132.',
+ '.33213321332122.',
+ '.221.221.221.2..'],{1:EP[1],2:EP[2],3:EP[3],4:EP[4],5:EP[5]});// ground cracks: a dark rim round each crack, a two-pixel glowing core that cools from white-hot to dark red
+// ground cracks: solid black gashes with a brown lip on the lower right. w: 3 main, 2 branch, 1 twig
+const CRK_O={3:[[0,-1],[-1,0],[0,0],[1,0],[0,1],[1,1]],2:[[0,0],[1,0],[0,1],[1,1]],1:[[0,0]]};
+function crackPath(pts,w){const o=CRK_O[w],L=w===3?2:1;bx.fillStyle=EP[1];for(let j=1;j<pts.length;j++)seg(pts[j-1][0]+L,pts[j-1][1]+L,pts[j][0]+L,pts[j][1]+L);
+ bx.fillStyle='#1b1424';for(const[ox,oy]of o)for(let j=1;j<pts.length;j++)seg(pts[j-1][0]+ox,pts[j-1][1]+oy,pts[j][0]+ox,pts[j][1]+oy)}
+// a crack that forks: main gash, a branch off each joint on alternating sides, a twig off each branch
+function crackTree(x,y,a,len,seed,sy=1){const P=(x0,y0,aa,l,n,s)=>{const p=[[x0,y0]];for(let j=1;j<=n;j++){const ja=aa+(hash(s,j,seed)-.5)*.6,r=l*j/n;p.push([x0+Math.cos(ja)*r,y0+Math.sin(ja)*r*sy])}return p};
+ const m=P(x,y,a,len,4,1);
+ for(let j=1;j<=3;j++){const side=(j+seed)%2?1:-1,ba=a+side*(.55+hash(j,seed,3)*.5),bl=len*(.32+hash(j,seed,4)*.2),b=P(m[j][0],m[j][1],ba,bl,2,j+10);
+  const tw=b[1],ta=ba-side*(.6+hash(j,seed,6)*.3);crackPath([tw,[tw[0]+Math.cos(ta)*bl*.45,tw[1]+Math.sin(ta)*bl*.45*sy]],1);crackPath(b,2)}
+ crackPath(m,3)}
 // rock spike for the spike field: lit left face, dark right face, bright ridge
 function rockSpike(w,h){return sprO(w,h,(x,y)=>{const c=(w-1)/2,t=y/(h-1),half=c*(t*.92+.08),d=x-c;if(Math.abs(d)>half+.3)return;
  if(y===h-1)return EP[1];return Math.abs(d)<.6&&t<.9?EP[5]:d<0?EP[4]:t>.8?EP[1]:EP[2]},EP[0])}
@@ -1865,6 +1992,11 @@ const VINE=bakeGrid(['..vv...','.v..v..','.v.....','..v..ll','..v.lL.','..vv...'
 const VINE_S=bakeGrid(['.v..','v.v.','..vl','.vL.','ll..','.v..','vvv.'],{v:'#3f8a2e',l:'#7ccf5a',L:'#c4f08a'});
 const BUD=bakeGrid(['..p..','.pPp.','pPWPp','.pPp.','..g..','.gg..','..g..'],{p:'#a0306a',P:'#ff9ac8',W:'#ffd6ea',g:'#3f8a2e'});
 const CROSS=bakeGrid(['.y.','yWy','.y.','.y.'],{y:'#ffe066',W:'#ffffff'});
+// flytrap (open / biting) and the prism crystal
+const TRAP_P={g:'#2f6b24',G:'#7ccf5a',L:'#c4f08a',R:'#c8304a',r:'#ff7a8a',W:'#fff6c8',l:'#4f9a34'};
+const TRAP_O=bakeGrid(['.G.....G.','GLG...GLG','GrRG.GRrG','.GRRGRRG.','.WGRRRGW.','..GGRGG..','...gGg...','....g....','.ll.g.ll.','l..lgl..l','....g....'],TRAP_P);
+const TRAP_C=bakeGrid(['.........','..GGGGG..','.GLLLLLG.','.GWRWRWG.','..GRRRG..','...GGG...','...gGg...','....g....','.ll.g.ll.','l..lgl..l','....g....'],TRAP_P);
+const PRISM=bakeGrid(['...w...','..wYw..','.wYyyw.','wYyyyyw','.wyyyw.','..wyw..','...w...'],{w:'#a0801c',y:'#ffe066',Y:'#ffffff'});
 // approved fireball art (flight 27x15 x4, impact 51x51 x8)
 // black pixel outline around the solid part of a frame; see-through soft pixels (smoke, glow) stay bare
 function olFrame(c){if(!c||!c.getContext||!c.width)return;const q=c.getContext('2d'),w=c.width,h=c.height,d=q.getImageData(0,0,w,h),a=d.data,sol=new Uint8Array(w*h);
@@ -1950,6 +2082,11 @@ function drawEnemy(e,t){
  if(e.vn>0){bx.fillStyle='#b4f05a';const n=Math.min(3,1+(e.vn>>2));for(let i=0;i<n;i++){const u=(t*1.6+i/n+e.id*.31)%1;bx.fillRect(dx+w-1-i*2,Math.round(top+2+u*6),1,u<.6?2:1)}}
  if(e.plT>0){bx.fillStyle='#9be15d';for(let i=0;i<3;i++){const u=(t*1.3+i/3+e.id*.17)%1;bx.fillRect(x-4+i*4,Math.round(y-u*9),u<.5?2:1,u<.5?2:1)}}
  if(e.brT>0)stamp(MARK,x+(w>>1),top);
+ // fear: a purple "!", frost core: a pulsing ice diamond, lightning mark: one yellow pip per charge, vacuum: mint swirl
+ if(e.fearT>0){bx.fillStyle='#b07cff';const fx=x-(w>>1)-2;bx.fillRect(fx,top-1,1,3);bx.fillRect(fx,top+3,1,1)}
+ if(e.core){const p=(t*6|0)%2,cy=top-4;bx.fillStyle='#1b1424';bx.fillRect(x-2,cy-2,5,5);bx.fillStyle=p?'#eafaff':'#5cc8ff';bx.fillRect(x-1,cy-1,3,3);bx.fillRect(x,cy-2,1,5);bx.fillRect(x-2,cy,5,1)}
+ if(e.mk){const n=e.mk.n;for(let i=0;i<5;i++){bx.fillStyle=i<n?'#ffd84a':'#5a4a10';bx.fillRect(dx+i*2,dy+h+2,1,1)}}
+ if(e.vacT>0){bx.fillStyle='#8ff0c8';for(let i=0;i<3;i++){const a=t*9+i*TAU/3;bx.fillRect(Math.round(x+Math.cos(a)*(w/2+1)),Math.round(y+Math.sin(a)*3),1,1)}}
  if(e.stnT>0)for(let i=0;i<3;i++){const a=t*7+i*TAU/3;if(Math.sin(a)>-.2||i===0)stamp(STAR,x+Math.cos(a)*5,top-3+Math.sin(a)*1.5)}
  if(e.sh>0){bx.fillStyle='#9ad7ff';bx.fillRect(dx-1,dy-2,w+2,1);bx.fillRect(dx-2,dy-1,1,h+2);bx.fillRect(dx+w+1,dy-1,1,h+2)}
  if(!e.boss&&(e.hp<e.max||e.elite)){const bw=Math.max(8,w-2);bx.fillStyle=OL;bx.fillRect(x-(bw>>1),top-3,bw,2);bx.fillStyle=e.elite?'#ffd166':'#e0344a';bx.fillRect(x-(bw>>1),top-3,Math.max(1,Math.round(bw*e.hp/e.max)),1)}
@@ -1978,6 +2115,7 @@ function draw(t){
    for(const[x,y,im]of parts.sort((p,q)=>p[1]-q[1]))stamp(im,x,y-im.height/2+3);
    bx.globalAlpha=1}
  }
+ if(G)for(const p of G.traps){bx.globalAlpha=Math.min(1,p.t/.3,(p.max-p.t)/.2);const im=p.bite>0?TRAP_C:TRAP_O,sw=Math.sin(t*3+p.x)*.5;stamp(im,p.x/PS+sw,p.y/PS-im.height*p.s/2+2,p.s);bx.globalAlpha=1}
  if(G){const ord=G.en.slice().sort((a,b)=>(a.fly-b.fly)||(a.y-b.y));for(const e of ord)drawEnemy(e,t);
   const orb=spl('orb');if(orb){const n=(orb.lv>=5?2:1)+(orb.aw==='a'?1:0);for(let i=0;i<n;i++){const a=G.orbA+i*TAU/n,x=BC+Math.cos(a)*BR,y=BC+Math.sin(a)*BR;
    for(let k=3;k;k--){const q=a+k*.07*G.dir;bx.globalAlpha=.5-k*.13;disc(BC+Math.cos(q)*BR,BC+Math.sin(q)*BR,4-k*.7,[EL.bolt.c],fr)}bx.globalAlpha=1;
@@ -1985,12 +2123,15 @@ function draw(t){
   for(const m of G.movers){const x=BC+Math.cos(m.a)*BR,y=BC+Math.sin(m.a)*BR,fade=Math.min(1,m.t/.3,(m.max-m.t)/.2);bx.globalAlpha=fade;
    bx.fillStyle='rgba(0,0,0,.3)';bx.fillRect(Math.round(x-5),Math.round(y+3),10,2);
    if(m.k==='tor'){const F=FXS.tornado,sc=m.r/34;stamp(F[(t*12|0)%F.length],x,y-F[0].height*sc/2+4,sc)}
+   else if(m.k==='phx'){const F=FXS.fireball;stamp(F[(t*16|0)%F.length],x,y-10,1.6,m.a-G.dir*Math.PI/2)}
    else{const turn=-G.dir*(m.max-m.t)*m.v*BR/9,i=((Math.round(turn/(TAU/8))%8)+8)%8;stamp(BOULDERF[i],x,y-7)}
    bx.globalAlpha=1}}
  drawMage(t);
  if(G&&G.tailT>0)stamp(FXS.tail[(t*12|0)%6],BC,BC-6,1,0,Math.min(1,G.tailT/.4));
  // sanctuary: a ring of holy crosses; grove: leaves circling the mage
  if(G&&G.sanctT>0){bx.globalAlpha=Math.min(1,G.sanctT/.4);ellRing(BC,BC+3,16+Math.sin(t*4),LIGHT4);for(let i=0;i<6;i++){const a=t*1.5+i*TAU/6;stamp(CROSS,BC+Math.cos(a)*17,BC-4+Math.sin(a)*8)}bx.globalAlpha=1}
+ // beacon: small flames dancing round the mage while it burns
+ if(G&&G.beaconT>0){bx.globalAlpha=Math.min(1,G.beaconT/.4);const F=FXS.flameS;for(let i=0;i<5;i++){const a=t*1.2+i*TAU/5;stamp(F[(t*14+i|0)%F.length],BC+Math.cos(a)*18,BC-4+Math.sin(a)*9-F[0].height/2,.7)}bx.globalAlpha=1}
  if(G&&G.groveT>0){bx.globalAlpha=Math.min(1,G.groveT/.4);for(let i=0;i<8;i++){const a=-t*2+i*TAU/8,x=BC+Math.cos(a)*14,y=BC-6+Math.sin(a)*9;bx.fillStyle=i%2?'#7ccf5a':'#c4f08a';bx.fillRect(Math.round(x),Math.round(y),2,1);bx.fillStyle='#3f8a2e';bx.fillRect(Math.round(x),Math.round(y)+1,1,1)}bx.globalAlpha=1}
  if(!G)return blit();
  if(G.oc){for(let i=0;i<3;i++){const a=t*5+i*TAU/3;stamp(FXS.zap[(t*20+i|0)%3],BC+Math.cos(a)*13,BC-6+Math.sin(a)*7,.55)}}
@@ -2014,6 +2155,13 @@ function draw(t){
    const x=f.x/PS,y=f.y/PS,w=Math.max(0,Math.round(f.w*(1-k*1.3)));bx.globalAlpha=k<.5?1:(1-k)/.5;
    boltDraw([[x,y-95],[x,y]],w,LIGHT4,f.seed,0);ellRing(x,y,4+k*14,LIGHT4);
    if(k<.25){bx.fillStyle='#ffffff';bx.fillRect(Math.round(x)-3,Math.round(y)-1,7,3)}}
+  else if(f.k==='fist'){// titan's fist: punches down from above with dust streaks behind, its shadow grows on the ground
+   const x=f.x/PS,gy=f.y/PS,y=gy-14-58*(1-k*k);
+   bx.fillStyle=EP[3];bx.globalAlpha=.55;for(let i=0;i<5;i++){const len=Math.round(6+hash(i,7)*8+10*(1-k));bx.fillRect(Math.round(x-6+i*3),Math.round(y-16-len),1,len)}
+   bx.globalAlpha=.25+.35*k;bx.fillStyle='#1a0e06';const sw=Math.round(6+10*k);bx.fillRect(Math.round(x-sw/2),Math.round(gy+2),sw,2);
+   bx.globalAlpha=1;stamp(FIST,x,y,1.4)}
+  else if(f.k==='prism'){// a crystal floats up over the densest spot and glints
+   const x=f.x/PS,y=f.y/PS-6-Math.sin(k*Math.PI)*4;bx.globalAlpha=k<.7?1:(1-k)/.3;stamp(PRISM,x,y,1.4+.3*Math.sin(t*20));if(k<.45)ellRing(x,y+8,3+k*16,LIGHT4)}
   else if(f.k==='strike'){// a bolt drops from the sky, then a flat shock ring spreads on the ground
    const x=f.x/PS,y=f.y/PS,pal=f.pal||BOLT4,sd=(t*25|0)*17+f.seed;
    if(k<.6){bx.globalAlpha=k<.35?1:(.6-k)/.25;boltDraw(boltPath([x+(hash(f.seed,1)-.5)*10,y-72],[x,y],sd,2.6,7),f.w||0,pal,sd,2)}
@@ -2024,14 +2172,18 @@ function draw(t){
    if(f.ice){bx.globalAlpha=Math.min(1,(1-k)*1.8);const big=f.ice>1,n=big?36:28;for(let i=0;i<n;i++){const a=i/n*TAU,im=big&&i%2?SPIKE:SPIKE_S;stamp(im,BC+Math.cos(a)*r,BC+Math.sin(a)*r-im.height/2+2)}}
    if(f.holy){bx.globalAlpha=Math.min(1,(1-k)*1.8);for(let i=0;i<24;i++){const a=i/24*TAU+k;stamp(i%2?CROSS:STAR,BC+Math.cos(a)*r,BC+Math.sin(a)*r)}}
    if(f.flash&&k<.4){bx.globalAlpha=.55*(1-k/.4);bx.fillStyle='#e6fbff';bx.fillRect(0,0,BW,BW)}}
-  else if(f.k==='quake'){const n=f.big?40:30,reach=Math.min(1,k*3);
-   for(let i=0;i<n;i++){const a=i/n*TAU+hash(i,f.seed)*.15,len=(5+hash(i,f.seed,2)*7)*reach;let px=BC+Math.cos(a)*(BR-len),py=BC+Math.sin(a)*(BR-len);
-    const pts=[[px,py]];for(let j=1;j<=3;j++){const rr=BR-len+len*2*j/3,ja=a+(hash(i,j,f.seed)-.5)*.06;pts.push([BC+Math.cos(ja)*rr,BC+Math.sin(ja)*rr])}
-    bx.fillStyle='#2a160a';for(let j=1;j<pts.length;j++){seg(pts[j-1][0]+1,pts[j-1][1],pts[j][0]+1,pts[j][1]);seg(pts[j-1][0],pts[j-1][1]+1,pts[j][0],pts[j][1]+1)}
-    bx.fillStyle=k<.35?'#ffe080':k<.6?'#ffb040':'#8a3a10';for(let j=1;j<pts.length;j++)seg(pts[j-1][0],pts[j-1][1],pts[j][0],pts[j][1])}
-   if(f.big)for(let i=0;i<10;i++){const a=i/10*TAU+f.seed,r1=30,r2=30+(BR-40)*reach;bx.fillStyle='#5a3416';seg(BC+Math.cos(a)*r1,BC+Math.sin(a)*r1,BC+Math.cos(a+.08)*r2,BC+Math.sin(a+.08)*r2)}
-   bx.globalAlpha*=.6;ring(BC,BC,BR-10+k*4,'#c08a4a');ring(BC,BC,BR+10-k*4,'#c08a4a')}
-  else if(f.k==='meteor'){const x=f.x/PS+26*(1-k),y=f.y/PS-84*(1-k),rot=Math.atan2(84,-26);bx.globalAlpha=1;
+  else if(f.k==='quake'){// black cracks fork open across the track, dust kicked up, then fade
+   const n=f.big?22:16,reach=Math.min(1,k*4);bx.globalAlpha=k<.65?1:Math.max(0,(1-k)/.35);
+   for(let i=0;i<n;i++){const a=i/n*TAU+hash(i,f.seed)*.15,side=i%2?1:-1,len=(20+hash(i,f.seed,2)*12)*reach,r0=BR-side*(len*.12);
+    // each crack runs mostly along the track, tilted across it, so its branches spread both ways
+    const x0=BC+Math.cos(a)*r0,y0=BC+Math.sin(a)*r0,ta=a+Math.PI/2*side+(hash(i,f.seed,7)<.5?1:-1)*(.35+hash(i,f.seed,3)*.35);
+    crackTree(x0-Math.cos(ta)*len/2,y0-Math.sin(ta)*len/2,ta,len,(f.seed+i*7)|0);
+    if(i%3===0&&k<.8){bx.fillStyle=k<.4?EP[4]:EP[3];const dy=k*10;for(let d=0;d<3;d++)bx.fillRect(Math.round(x0+d-1),Math.round(y0-2-dy-d),1,1)}}
+   if(f.big)for(let i=0;i<10;i++){const a=i/10*TAU+f.seed;crackTree(BC+Math.cos(a)*30,BC+Math.sin(a)*30,a,(BR-46)*reach,(f.seed+i*13)|0)}
+   bx.globalAlpha*=.85;ring(BC,BC,BR-12+k*4,'#e0a050');ring(BC,BC,BR+12-k*4,'#e0a050')}
+  else if(f.k==='crack'){// titan's fist landing: forked black cracks splay out from the impact, flattened for the ground
+   const x=f.x/PS,y=f.y/PS+3,reach=Math.min(1,k*5);bx.globalAlpha=k<.65?1:Math.max(0,(1-k)/.35);
+   for(let i=0;i<7;i++){const a=i/7*TAU+hash(i,f.seed)*.5;crackTree(x,y,a,(10+hash(i,f.seed,2)*9)*reach,(f.seed+i*5)|0,.5)}}  else if(f.k==='meteor'){const x=f.x/PS+26*(1-k),y=f.y/PS-84*(1-k),rot=Math.atan2(84,-26);bx.globalAlpha=1;
    bx.globalAlpha=.6;ring(f.x/PS,f.y/PS,30*(1.4-.4*k),'#ff6b3d');bx.globalAlpha=1;
    stamp(FXS.fireball[(t*16|0)%4],x-Math.cos(rot)*13,y-Math.sin(rot)*13,2,rot);stamp(ROCK,x,y,1,t*9)}
   bx.globalAlpha=1}
@@ -2108,7 +2260,7 @@ function newSetsFor(c){
  const before=G.st.act,after=activeSets(counts(sp,pa));return after.filter(k=>!before.includes(k));
 }
 function genCards(){
- if(G.startPick)return shuffle(['fireball','icespear','chain','thunder','flamewave','gust','stone','thorn','ray']).slice(0,3).map(id=>({t:'new',id}));
+ if(G.startPick)return shuffle(['fireball','icespear','chain','thunder','flamewave','harvest','gust','stone','thorn','ray']).slice(0,3).map(id=>({t:'new',id}));
  const st=G.st,opts=[],res=[],cap=CAP();
  if(G.spells.length<cap.sp)for(const id of BASE){if(has(id))continue;opts.push({t:'new',id,w:1+(st.cnt[SP[id].el]>0?1.5:0)})}
  for(const s of G.spells)if(!SP[s.id].evo&&s.lv<5)opts.push({t:'up',id:s.id,w:1.5});

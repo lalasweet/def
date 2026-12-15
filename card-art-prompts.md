@@ -410,6 +410,72 @@ Icon 9 (bottom right): a green seal with a leaf emblem seen at an angle, small v
 
 ---
 
+## 시트 18~20: 다섯 번째 주문 8개 + 각성 16개 + 확장 수련 (2026-12-15)
+속성마다 새로 넣은 다섯 번째 주문이에요. 시트 18은 기본 주문 8개, 시트 19·20은 각성 A·B예요. 9번 칸은 두 번째 버전(`titan_2`·`frostcore_2`·`prism_2`)이라 마음에 드는 쪽을 원래 이름으로 바꾸면 돼요.
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 18` (18~20)
+시트 18은 시트 1과 같은 머리말(앞 세 줄), 시트 19·20은 **각성 머리말**(시트 7~12 공통 머리말 네 줄)을 먼저 붙여요.
+
+### 시트 18: 새 주문 8 · 거신의 주먹 (버전 2)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 봉화 (화염) | 2 | 서리 핵 (냉기) | 3 | 전류 표식 (번개) |
+| 4 | 공포 (암흑) | 5 | 진공 (바람) | 6 | 거신의 주먹 (대지) |
+| 7 | 식인꽃 (자연) | 8 | 프리즘 (빛) | 9 | 거신의 주먹 (버전 2) |
+```
+(시트 1 머리말 세 줄을 여기에 붙이기)
+Each icon uses the colors of its own element on a dark background: fire is orange and red on dark crimson, frost is ice blue and white on deep navy, lightning is yellow and white on dark indigo, dark is violet and purple on near black, wind is mint and pale teal on dark teal, earth is ochre and brown on dark umber, nature is leaf green and lime on deep forest green, light is gold and white on deep navy.
+Icon 1 (top left): a tall signal bonfire blazing on a stone brazier, sparks spiraling upward and a warm glow spreading around it.
+Icon 2 (top middle): a glowing diamond-shaped core of ice lodged in a dark shape, cracks of frost spreading out from it, about to burst.
+Icon 3 (top right): a glowing lightning sigil mark with five small charge dots around it, electric sparks jumping between them.
+Icon 4 (middle left): a pair of wide terrified glowing eyes in purple shadow, dark wisps fleeing away from them.
+Icon 5 (center): a spiral vortex of wind sucking leaves and dust inward to one bright point in the middle.
+Icon 6 (middle right): a giant fist made of rock and stone smashing down from above, cracks and rubble bursting below it.
+Icon 7 (bottom left): a carnivorous plant with a wide open red mouth full of thorny teeth, curling green leaves and vines.
+Icon 8 (bottom middle): a floating golden crystal prism splitting one beam of light into many bright rays fanning outward.
+Icon 9 (bottom right): a giant stone fist punching down onto a glowing ochre crater, drawn a little differently from icon 6.
+```
+
+### 시트 19: 화염·냉기·번개·암흑 각성 (새 주문)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 봉화 A 대화재 | 2 | 봉화 B 불사조 | 3 | 서리 핵 A 절대영도 |
+| 4 | 서리 핵 B 쌍핵 | 5 | 전류 표식 A 연쇄 방전 | 6 | 전류 표식 B 영구 전도체 |
+| 7 | 공포 A 광기 | 8 | 공포 B 악몽 | 9 | 서리 핵 (버전 2) |
+```
+(각성 머리말 = 시트 7~12의 공통 머리말 네 줄을 여기에 붙이기)
+Icons 1 and 2 use fire colors on dark crimson, 3 and 4 frost colors on deep navy, 5 and 6 lightning yellow on dark indigo, 7 and 8 violet on near black, icon 9 ice blue and white on deep navy.
+Icon 1 (top left): a whole ring of wildfire burning all around a circle, flames leaping high everywhere.
+Icon 2 (top middle): a blazing phoenix with spread wings made of fire, flying in a curve and leaving a burning trail.
+Icon 3 (top right): an ice core shattering in a huge burst that freezes everything around it into sharp crystals.
+Icon 4 (middle left): two glowing ice cores side by side, linked by a thin line of frost.
+Icon 5 (center): a lightning sigil releasing a huge discharge that forks into three bolts in different directions.
+Icon 6 (middle right): a lightning sigil engraved permanently into metal, crackling forever inside a closed circuit ring.
+Icon 7 (bottom left): many crazed glowing purple eyes in darkness clashing into each other with sharp violet sparks.
+Icon 8 (bottom middle): a nightmare face of dark smoke with a curse rune on its forehead, chains of shadow trailing behind.
+Icon 9 (bottom right): a glowing ice core crystal pulsing with stored cold, frost cracks radiating, drawn a little differently from sheet 18.
+```
+
+### 시트 20: 바람·대지·자연·빛 각성 (새 주문)
+| 칸 | 아이콘 | 칸 | 아이콘 | 칸 | 아이콘 |
+|---|---|---|---|---|---|
+| 1 | 진공 A 폭풍의 눈 | 2 | 진공 B 진공 칼날 | 3 | 거신의 주먹 A 산맥 붕괴 |
+| 4 | 거신의 주먹 B 거신의 낙인 | 5 | 식인꽃 A 거대 식인꽃 | 6 | 식인꽃 B 꽃밭 |
+| 7 | 프리즘 A 무지개 | 8 | 프리즘 B 집광 | 9 | 프리즘 (버전 2) |
+```
+(각성 머리말 = 시트 7~12의 공통 머리말 네 줄을 여기에 붙이기)
+Icons 1 and 2 use mint and teal on dark teal, 3 and 4 ochre and brown on dark umber, 5 and 6 leaf green and red on deep forest green, 7 to 9 gold and white on deep navy with rainbow accents only in icon 7.
+Icon 1 (top left): a calm bright eye at the center of a vortex that explodes outward in a ring of wind blades.
+Icon 2 (top middle): a vortex holding trapped dark shapes while thin razor wind blades slice across it.
+Icon 3 (top right): three huge rock fists slamming down one after another, a mountain range crumbling below.
+Icon 4 (middle left): a glowing ochre brand mark stamped into cracked ground by a giant stone fist.
+Icon 5 (center): an enormous carnivorous plant towering up with a huge red mouth wide open, thick thorny vines.
+Icon 6 (middle right): a garden of four small carnivorous plants with snapping red mouths among flowers.
+Icon 7 (bottom left): a crystal prism splitting light into a fan of rainbow-colored rays: red, blue and green.
+Icon 8 (bottom middle): a crystal prism focusing all light into one single blinding white-gold beam shooting forward.
+Icon 9 (bottom right): a floating golden crystal prism spraying many bright rays, drawn a little differently from sheet 18.
+```
+
+---
 ## 시트가 잘 안 나올 때 (같은 대화에서 이어서 말하기)
 - **칸이 9개가 아니거나 아이콘이 섞이면**: `Redo it as a strict 3x3 grid with exactly nine equal square icons and black gutters.`
 - **사람이나 캐릭터가 나오면**: `Remove all characters. Show only the magic effect itself.`
