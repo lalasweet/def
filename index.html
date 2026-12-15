@@ -427,7 +427,66 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 .dpse>b{margin-right:8px}.dpse .mvp{margin:6px 0;padding:5px 8px;background:rgba(255,215,120,.15);border:1px solid #b8860b}.dpse .mvp em{font-style:normal;color:#b8860b;font-weight:bold;margin-left:4px}
 .dpse .dpr{display:grid;grid-template-columns:minmax(120px,1.3fr) 1fr 48px minmax(80px,auto);gap:8px;align-items:center;margin-top:3px}
 .dpse .dpr i{display:block;height:7px;background:rgba(0,0,0,.25)}.dpse .dpr u{display:block;height:100%}.dpse .dpr span:nth-child(3){text-align:right;font-weight:bold}
-@media (max-width:600px){.dpse .dpr{grid-template-columns:1fr 60px 40px;font-size:11px}.dpse .dpr span.note{display:none}}</style>
+@media (max-width:600px){.dpse .dpr{grid-template-columns:1fr 60px 40px;font-size:11px}.dpse .dpr span.note{display:none}}
+/* ===== spellbook tray (2026-12-15): a parchment page on the leather cover, inked frames, wax-seal levels ===== */
+.tray{gap:14px;padding:17px 18px 8px;outline:2px solid #9a6a3a;outline-offset:-10px;background-color:#e6cf9c;
+ background-image:radial-gradient(circle at 12% 30%,rgba(120,70,20,.10) 0 2px,transparent 3px),radial-gradient(circle at 63% 72%,rgba(120,70,20,.09) 0 3px,transparent 4px),radial-gradient(circle at 87% 22%,rgba(120,70,20,.08) 0 2px,transparent 3px),
+  repeating-linear-gradient(0deg,rgba(110,70,30,.07) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 50% 45%,#f6e8c4 0%,#ead3a2 55%,#cba76a 100%);
+ box-shadow:inset 0 0 0 5px #5a3420,inset 0 0 0 7px var(--brassD),inset 0 0 26px 10px rgba(110,60,15,.42),0 0 0 2px var(--brass),0 0 0 4px var(--brassD),0 0 0 7px var(--line),0 8px 0 4px #0c0705}
+.tray .slots{position:relative;gap:4px}
+.tray .slots::before{content:attr(data-l);position:absolute;left:2px;top:-14px;font-size:10px;line-height:12px;color:#7a4e22;letter-spacing:1px;white-space:nowrap}
+.tray #slBd,.tray #slPa,.tray #slSe{padding-left:12px;border-left:2px solid rgba(122,78,34,.35)}
+.tray #slBd .slots::before,.tray #slBd::before,.tray #slPa::before,.tray #slSe::before{left:14px}
+.tray .slot,.tray .slot:not(.empty){background:#1a100a;border:3px solid #2a170b;box-shadow:0 0 0 2px #c9a046,0 0 0 4px #5a3a1c,0 4px 0 4px rgba(90,50,15,.3),inset 0 0 0 2px var(--ec,#000)}
+.tray .slot.empty{background:rgba(130,85,35,.12);border:2px dashed #a37a45;box-shadow:inset 0 0 12px rgba(110,60,15,.35)}
+.tray #slSp .slot.empty::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid rgba(140,90,40,.32);box-shadow:inset 0 0 0 5px rgba(140,90,40,.08)}
+.tray #slSe .slot.empty::after,.tray #slBd .slot.empty::after{color:#8a6234}
+.tray .slot em{background:#8e1c1c;color:#ffe9c0;border:0;box-shadow:inset 1px 1px 0 #c8453a,inset -1px -1px 0 #4e0c0c;padding:0 4px}
+.nm2{color:#3b2412;text-shadow:none}
+/* Lv.5: thick gold rim that breathes, a bright sweep and bigger twinkles */
+.tray .slot.max{border-color:#ffd166!important;animation:maxglow 1.2s ease-in-out infinite}
+.tray .slot.max::after{border-width:4px;background:linear-gradient(115deg,#ffd16600 32%,#fff6c8 45%,#ffffff 50%,#fff6c8 55%,#ffd16600 68%) border-box,linear-gradient(#ffe48a,#d9a83a) border-box;background-size:260% 100%,100% 100%;animation:glint 1.3s linear infinite}
+.tray .slot.max::before{width:4px;height:4px;box-shadow:4px 0 #fff8,-4px 0 #fff8,0 4px #fff8,0 -4px #fff8,calc(var(--sz,64px) - 18px) calc(var(--sz,64px) - 24px) #fff,calc(var(--sz,64px) - 21px) calc(var(--sz,64px) - 24px) #fff8,calc(var(--sz,64px) - 18px) calc(var(--sz,64px) - 27px) #fff8}
+@keyframes maxglow{0%,100%{box-shadow:0 0 0 2px #e0b04a,0 0 0 4px #5a3a1c,0 0 8px 3px rgba(255,209,102,.55)}50%{box-shadow:0 0 0 2px #fff3b0,0 0 0 4px #8a6a1c,0 0 18px 8px rgba(255,214,110,.95)}}
+/* awakened: a spinning prism rim in the spell's colour, a coloured halo and sparks rising through the icon */
+@property --aw{syntax:'<angle>';inherits:false;initial-value:0deg}
+.tray .slot.awk{border-color:#f4d8ff!important;animation:awglow 1.6s ease-in-out infinite}
+.tray .slot.awk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:4px solid transparent;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);background:conic-gradient(from var(--aw),var(--ec),#ffffff 7%,#ff6ad5 17%,var(--ec) 30%,#8a5cff 46%,#ffffff 54%,#5cf0ff 66%,var(--ec) 80%,#ffffff 90%,var(--ec)) border-box;background-size:auto;animation:awspin 2.2s linear infinite}
+.tray .slot.awk::before{content:"";position:absolute;z-index:4;pointer-events:none;left:10px;top:auto;bottom:6px;width:3px;height:3px;background:#fff;box-shadow:12px 5px var(--ec),24px -2px #fff,33px 8px var(--ec),18px 14px #ffd0f4,6px 12px var(--ec);animation:awrise 1.5s linear infinite}
+@keyframes awspin{to{--aw:360deg}}
+@keyframes awglow{0%,100%{box-shadow:0 0 0 2px #d9a8ff,0 0 0 4px #3a1a5a,0 0 8px 3px color-mix(in srgb,var(--ec) 60%,transparent)}50%{box-shadow:0 0 0 2px #ffffff,0 0 0 4px #6a2a9a,0 0 20px 9px var(--ec)}}
+@keyframes awrise{0%{transform:translateY(4px);opacity:0}25%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+/* binding: a spell slot of its own, right after the spells, pulsing magenta while a binding is on */
+.tray #slBd .slot{width:64px;height:64px}
+.tray #slBd .cell{width:78px}
+.tray #slBd .slot.bd{border-color:#ffd0ee!important;animation:bdglow 1.4s ease-in-out infinite}
+.tray.wide #slBd .slot{width:56px;height:56px}.tray.wide #slBd .cell{width:68px}
+@keyframes bdglow{0%,100%{box-shadow:0 0 0 2px #ff5ccf,0 0 0 4px #4a0a3a,0 0 8px 3px rgba(255,47,179,.5)}50%{box-shadow:0 0 0 2px #ffd0ee,0 0 0 4px #7a1a5a,0 0 18px 8px rgba(255,47,179,.95)}}
+#sets .on.rs,.card .set.rs{background:linear-gradient(var(--brassL),var(--brass));color:#2a1608;border:2px solid var(--line);box-shadow:0 0 0 1px var(--brassD),0 0 8px 1px rgba(255,214,110,.6)}
+/* phones: spells fill the first row, binding + passives + seals share the second */
+@media(max-width:600px){
+ .tray{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:end;column-gap:8px;row-gap:16px;padding:17px 8px 6px}
+ .tray #slSp{grid-column:1/-1;justify-content:center}
+ .tray #slSp::before{left:50%;transform:translateX(-50%)}
+ .tray #slBd,.tray #slPa,.tray #slSe{padding-left:6px;border-left:2px solid rgba(122,78,34,.3)}
+ .tray #slBd{padding-left:0;border-left:0}
+ .tray #slBd::before,.tray #slPa::before,.tray #slSe::before{left:6px}.tray #slBd::before{left:2px}
+ .tray #slBd .slot{width:40px;height:40px}.tray #slBd .cell{width:50px}
+ .tray #slPa .slot,.tray #slSe .slot{width:34px;height:34px}.tray #slPa .cell,.tray #slSe .cell{width:44px}
+ .tray #slPa .slot.max,.tray #slSe .slot.max{--sz:34px}
+}
+/* bounty board */
+#ovBnt{position:fixed;inset:0;z-index:50}
+#ovBnt .pframe{max-width:560px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:600px){#ovBnt .pframe{padding:14px 12px}#ovBnt .mt{font-size:26px}.bnt{grid-template-columns:44px minmax(0,1fr);gap:6px 10px}.bnt button{grid-column:1/-1}.bnt canvas{width:44px;height:44px}}
+.bnts{display:grid;gap:10px;margin:12px 0}
+.bnt{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:#efdcb0;color:#3b2412;border:3px solid var(--line);box-shadow:0 0 0 2px var(--brassD);padding:8px 10px}
+.bnt canvas{width:52px;height:52px;image-rendering:pixelated;background:#2a170b;border:2px solid var(--line)}
+.bnt b{display:block;font-size:15px}.bnt small{display:block;color:#6b4a2e;font-size:12px;line-height:1.35}
+.bnt .rw{color:#8a5a10}
+.bnt.done{opacity:.55}
+#ctl #bBnt.on{background:linear-gradient(#ff8a6a,#c0402a);color:#fff}
+</style>
 </head>
 <body>
 <div id="app">
@@ -437,7 +496,7 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
     <div class="bar danger" id="hDanger" title="트랙 위 적 수"><i id="hEnI"></i><span id="hEn">위험도 0 / 100</span></div>
     <div id="ctl">
       <button id="bS1" class="on" title="1">×1</button><button id="bS2" title="2">×2</button><button id="bS3" title="3">×3</button>
-      <button id="bDps" title="D: 주문별 피해">DPS</button><button id="bPause" title="스페이스">정지</button><button id="bSnd" title="M">소리</button><button id="bHide" title="ESC">숨기기</button>
+      <button id="bDps" title="D: 주문별 피해">DPS</button><button id="bPause" title="스페이스">정지</button><button id="bSnd" title="M">소리</button><button id="bBnt" title="B: 토벌 의뢰">토벌</button>
     </div>
   </div>
   <div id="field">
@@ -447,11 +506,12 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
     <div id="bossbar"><b id="bbN"></b><div class="bar"><i id="bbI"></i><span id="bbT"></span></div></div>
     <div class="ov" id="ovCard"><div><div class="mt" id="cTitle">레벨 업!</div><div class="cards" id="cards"></div><div class="row" style="justify-content:center;margin-top:12px"><button id="bReroll">다시 뽑기</button></div></div></div>
     <div class="ov" id="ovPause"><div class="pframe" style="text-align:center"><div class="mt">일시정지</div><div class="row" style="justify-content:center"><button class="big" id="bResume">계속하기</button><button id="bSave">저장하고 나가기</button><button id="bQuit">포기하기</button></div><div id="pbuild"></div><p class="note">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · ESC: 업무 화면으로 숨기기</p></div></div>
+    <div class="ov" id="ovBnt"><div class="pframe" style="text-align:center"><div class="mt">토벌 의뢰</div><p class="note">의뢰를 받으면 토벌 대상이 트랙에 나와 다른 적과 함께 돌아요. 잡으면 마력석을 바로 받아요. 한 판에 세 개, 한 번에 하나씩.</p><div class="bnts" id="bnts"></div><button class="big" id="bBntX">닫기</button></div></div>
   </div>
   </div>
   <div id="hot">
     <div id="sets"></div>
-    <div class="tray"><div class="slots" id="slSp"></div><div class="slots" id="slPa"></div><div class="slots" id="slSe" title="인장 칸 (최대 2개)"></div><div class="slots" id="slBd" title="결속 칸: 두 속성의 개수 합이 6 이상이면 결속 주문이 생겨요"></div></div>
+    <div class="tray"><div class="slots" id="slSp" data-l="주문"></div><div class="slots" id="slBd" data-l="결속" title="결속 칸: 두 속성의 개수 합이 6 이상이면 결속 주문이 생겨요"></div><div class="slots" id="slPa" data-l="패시브"></div><div class="slots" id="slSe" data-l="인장" title="인장 칸 (최대 2개)"></div></div>
   </div>
 </div>
 <div id="tip"></div>
@@ -973,7 +1033,20 @@ const WAVE_XP=w=>BAL.wx*need(Math.round(1+BAL.wx*(w-.5)));
 const mult=w=>1+.16*w+.007*w*w;
 const need=l=>Math.round(4+3*l+BAL.xq*l*l);
 const WAVE_N=20,RESIST=.5;
-const hpm=()=>mult(G.wave)*(1+(G.D.hp-1)*Math.min(1,G.wave/15))*(1+Math.max(0,G.wave-30)*BAL.late*(G.D.late??1));
+const hpmAt=w=>mult(w)*(1+(G.D.hp-1)*Math.min(1,w/15))*(1+Math.max(0,w-30)*BAL.late*(G.D.late??1));
+const hpm=()=>hpmAt(G.wave);
+// bounty board (2026-12-15): three hunt targets per run, each a little tougher than the wave 10/20/30 boss
+// (health = that boss at its wave x1.15, whenever it is called). One on the track at a time; the kill pays mana stones.
+const BNT=[{k:'werewolf',n:'피에 굶주린 늑대 우두머리',w:10,g:40,f:'빠르게 달리고, 체력이 반 아래면 광폭해짐'},
+ {k:'mummy',n:'모래 무덤의 미라 왕',w:20,g:90,f:'느리지만 단단함. 화염에 약함'},
+ {k:'dknight',n:'망국의 죽음의 기사',w:30,g:160,f:'받는 피해 -25%, 밀쳐내기·속박 절반'}];
+const bntGold=b=>Math.round(b.g*G.D.rw*(1+.08*(S.up.gold||0)));
+function bountyGo(i){const b=BNT[i];if(!G||G.over||G.bnt[i]||G.en.some(x=>x.bounty&&!x.dead))return false;
+ const hp=BOSS[b.w].hp*hpmAt(b.w)*1.15,e=mk(b.k,-Math.PI/2-G.dir*.05,hpmAt(b.w));
+ Object.assign(e,{hp,max:hp,elite:1,bounty:i+1,xp:0,r:e.r*1.4,name:b.n});G.bnt[i]=1;
+ txt(C,C-110,'토벌 대상: '+b.n,'#ff8a6a',22);shake(2,.3);sfx('boss');return true}
+function bountyDone(e){const i=e.bounty-1,b=BNT[i],g=bntGold(b);G.bnt[i]=2;S.gold+=g;S.tot.gold+=g;G.bntG=(G.bntG||0)+g;save();
+ shake(3,.4);anim('blast',e.x,e.y,{d:.6});sfx('bosskill');txt(C,C-110,'토벌 완료! 마력석 +'+g,'#ffd166',24)}
 let G=null,uid=0;
 const has=id=>G.spells.some(s=>s.id===id);
 const spl=id=>G.spells.find(s=>s.id===id);
@@ -1024,7 +1097,7 @@ const soulMul=()=>1+G.souls*.00025;
 // ---------- run ----------
 function newRun(di){
  G={di,D:DIF[di],wave:0,waveT:0,spawnQ:[],spawnT:0,spawnI:1,en:[],pr:[],fx:[],zones:[],walls:[],movers:[],traps:[],beaconT:0,phx:0,dmg:{},dmgF:{},dmgH:[],dmgHT:0,tailT:0,tailF:0,dl:[],orbA:-Math.PI/2,dir:1,spells:[],pas:{},
-  relics:[],relicP:0,groveT:0,sanctT:0,sanctF:0,flags:{},bo:[],bindS:null,eclT:0,sandT:0,
+  relics:[],relicP:0,bnt:[0,0,0],bntG:0,groveT:0,sanctT:0,sanctF:0,flags:{},bo:[],bindS:null,eclT:0,sandT:0,
   lvl:1,xp:0,need:need(1),pending:S.up.start||0,startPick:true,rerolls:DIF[di].hell?0:1+(S.up.reroll||0),souls:0,gem:0,oc:0,boltT:12,bossT:0,boss:null,bossKills:0,limPen:0,
   stopT:0,stopUsed:false,kills:0,t:0,nextT:-1,lastEl:'fire',over:false,paused:false,cast:0};
  compute();nextWave();
@@ -1035,25 +1108,31 @@ function nextWave(){
  const w=G.wave,m=hpm();
  if(w%10===0){
   const b=BOSS[w];spawnBoss(b,m);
-  G.spawnQ=Array.from({length:6},()=>pickType(w));G.spawnI=.5;G.spawnT=1;G.waveK=1;
+  const et=waveType(w);G.spawnQ=Array.from({length:6},()=>et);G.spawnI=.5;G.spawnT=1;G.waveK=1;
   // boss wave: half the wave xp on the boss, half spread over its six escorts
   G.boss.xp=WAVE_XP(w)*.5;G.waveXK=WAVE_XP(w)*.5/G.spawnQ.reduce((a,ty)=>a+EN[ty].xp*(EN[ty].pack||1),0);
  }else{
   // every wave is WAVE_N bodies (a rat pack counts as 3); the wave's old total health (6+0.9w groups,
   // more on harder difficulties) is spread over them through waveK, so the difficulty curve stays the same
-  const q=[];let c=0;while(c<WAVE_N){let ty=pickType(w);for(let i=0;i<12&&c+(EN[ty].pack||1)>WAVE_N;i++)ty=pickType(w);const pk=Math.min(EN[ty].pack||1,WAVE_N-c);q.push(pk<(EN[ty].pack||1)?ty+':'+pk:ty);c+=pk}
+  // one monster kind per wave (2026-12-15) so the track reads clearly; packs still come in threes
+  const ty=waveType(w),pk0=EN[ty].pack||1,q=[];let c=0;while(c<WAVE_N){const pk=Math.min(pk0,WAVE_N-c);q.push(pk<pk0?ty+':'+pk:ty);c+=pk}
   const pool=Object.values(EN).filter(v=>v.f&&v.w<=w&&w<=(v.u||99)),fs=pool.reduce((a,v)=>a+v.f,0),avg=pool.reduce((a,v)=>a+v.f*(v.pack||1),0)/fs;
-  G.waveK=(6+w*.9)*G.D.cnt*avg/c;
+  // a tanky kind still has more health than a weak one, but only by the square root, so no wave is a wall
+  const eh=pool.reduce((a,v)=>a+v.f*(v.pack||1)*v.hp,0)/pool.reduce((a,v)=>a+v.f*(v.pack||1),0);
+  G.waveK=(6+w*.9)*G.D.cnt*avg/c*Math.sqrt(eh/EN[ty].hp);
   G.waveXK=WAVE_XP(w)/q.reduce((a,s)=>{const[ty,pk]=s.split(':');return a+EN[ty].xp*(+pk||EN[ty].pack||1)},0);
   G.spawnQ=q;G.spawnI=10/q.length;G.spawnT=0;
  }
- G.eliteLeft=w%6===0?G.D.eN:0;
+ // elites: a random wave (about one in five, never a boss wave or the first two) brings the difficulty's elite count
+ G.eliteLeft=w>2&&w%10&&rnd()<.22?G.D.eN:0;
  if((G.pas.haste||0)>=5)for(const s of G.spells)s.t=0;
  // awkW remembers the last awakening wave handed out, so resuming a saved wave doesn't give it twice
  if(AWK_WAVES.includes(w)&&w>(G.awkW||0)){G.awkW=w;G.awkP=(G.awkP||0)+1}
  if(G.flags.edge)award('t_edge');
  txt(C,C-80,'웨이브 '+w,'#fff',26);sfx(w%10===0?'boss':'wave');
 }
+// the wave's one kind, not the same as last wave when there is a choice
+function waveType(w){let ty=pickType(w);for(let i=0;i<6&&ty===G.lastTy;i++)ty=pickType(w);G.lastTy=ty;return ty}
 function pickType(w){const l=Object.entries(EN).filter(([k,v])=>v.f&&v.w<=w&&w<=(v.u||99));let t=l.reduce((a,[k,v])=>a+v.f,0)*rnd();for(const[k,v]of l){t-=v.f;if(t<=0)return k}return'rat'}
 function mk(type,a,m){
  const t=EN[type];
@@ -1174,7 +1253,8 @@ function kill(e,depth){
  }
  if(G.rl.r_skull&&rnd()<.01){G.gem++;compute();txt(e.x,e.y-20,'마력 결정!','#ffd166',14)}
  // abyss: some of the fallen rise again as shades with half health
- if(G.D.abyss&&!e.boss&&!e.shade&&EN[e.type].w<999&&rnd()<.1){const n=mk(e.type,e.a,e.m*.5);n.dist=e.dist;n.shade=1;n.imm=e.imm}
+ if(e.bounty)bountyDone(e);
+ if(G.D.abyss&&!e.boss&&!e.bounty&&!e.shade&&EN[e.type].w<999&&rnd()<.1){const n=mk(e.type,e.a,e.m*.5);n.dist=e.dist;n.shade=1;n.imm=e.imm}
  puff(e.x,e.y,e.boss?'#fff':'#e9e3ff',e.boss?40:12);
  {const T=EN[e.type];
   if(T.split&&!e.boss)for(let i=0;i<T.split[1];i++){const n=mk(T.split[0],e.a+(i-(T.split[1]-1)/2)*.02,e.m);n.dist=e.dist}
@@ -2280,6 +2360,8 @@ function drawEnemy(e,t){
  const flip=-Math.sin(e.a)*G.dir<0&&!e.boss;
  bx.save();if(e.inv>0)bx.globalAlpha=.3;
  if(flip){bx.translate(dx+w,dy);bx.scale(-1,1)}else bx.translate(dx,dy);
+ // bounty target: a pulsing red-orange rim two pixels thick
+ if(e.bounty){const g=S.bt||(S.bt=tinted(s,'#ff4a2a'));bx.globalAlpha=.75+.25*Math.sin(t*6);for(const[ox,oy]of[[2,0],[-2,0],[0,2],[0,-2],[1,1],[-1,1],[1,-1],[-1,-1]])bx.drawImage(g,ox,oy);bx.globalAlpha=e.inv>0?.3:1}
  if(e.elite)for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])bx.drawImage(S.o,ox,oy);
  // the manticore glows in the colour of the element it is immune to right now
  if(e.bk==='manticore'){S.el=S.el||{};const g=S.el[e.imm]||(S.el[e.imm]=tinted(s,EL[e.imm].c,.9));bx.globalAlpha=.6+.3*Math.sin(t*5);for(const[ox,oy]of[[1,0],[-1,0],[0,1],[0,-1]])bx.drawImage(g,ox,oy);bx.globalAlpha=e.inv>0?.3:1}
@@ -2304,7 +2386,9 @@ function drawEnemy(e,t){
  if(e.vacT>0){bx.fillStyle='#8ff0c8';for(let i=0;i<3;i++){const a=t*9+i*TAU/3;bx.fillRect(Math.round(x+Math.cos(a)*(w/2+1)),Math.round(y+Math.sin(a)*3),1,1)}}
  if(e.stnT>0)for(let i=0;i<3;i++){const a=t*7+i*TAU/3;if(Math.sin(a)>-.2||i===0)stamp(STAR,x+Math.cos(a)*5,top-3+Math.sin(a)*1.5)}
  if(e.sh>0){bx.fillStyle='#9ad7ff';bx.fillRect(dx-1,dy-2,w+2,1);bx.fillRect(dx-2,dy-1,1,h+2);bx.fillRect(dx+w+1,dy-1,1,h+2)}
- if(!e.boss&&(e.hp<e.max||e.elite)){const bw=Math.max(8,w-2);bx.fillStyle=OL;bx.fillRect(x-(bw>>1),top-3,bw,2);bx.fillStyle=e.elite?'#ffd166':'#e0344a';bx.fillRect(x-(bw>>1),top-3,Math.max(1,Math.round(bw*e.hp/e.max)),1)}
+ // bounty crest: a small red skull banner bobbing over the head
+ if(e.bounty){const cy=top-12+((t*3|0)%2);bx.fillStyle=OL;bx.fillRect(x-4,cy-1,9,7);bx.fillStyle='#c0302a';bx.fillRect(x-3,cy,7,5);bx.fillStyle='#ffe9c0';bx.fillRect(x-2,cy+1,5,2);bx.fillRect(x-1,cy+3,3,1);bx.fillStyle='#c0302a';bx.fillRect(x-1,cy+1,1,1);bx.fillRect(x+1,cy+1,1,1)}
+ if(!e.boss&&(e.hp<e.max||e.elite)){const bw=e.bounty?Math.max(20,w+4):Math.max(8,w-2);bx.fillStyle=OL;bx.fillRect(x-(bw>>1),top-3,bw,2);bx.fillStyle=e.elite?'#ffd166':'#e0344a';bx.fillRect(x-(bw>>1),top-3,Math.max(1,Math.round(bw*e.hp/e.max)),1)}
 }
 // ---------- binding spells (2026-12-15): casts, lingering objects in G.bo, and their pixels ----------
 const VOIDB4=['#2a0a40','#7a3ab0','#c890ff','#f4e8ff'],DIA4=['#2a6a9a','#80e0ff','#e8fbff','#ffffff'],SOLAR4=['#a04a10','#ff9a30','#ffe060','#ffffff'],SOUL4=['#3a2a6a','#7a7ad0','#bfefff','#ffffff'],HELL4=['#2a0a20','#8a2a6a','#ff6a3d','#ffd0b0'];
@@ -2666,6 +2750,7 @@ function comboIcon(k){
  return cmbCache[k]=c.toDataURL();
 }
 const isSpecial=k=>k.startsWith('reson')||!!BD[k];
+const isRes=k=>k.startsWith('reson');
 const cmbImg=k=>`<img class="ci" alt="" src="${comboIcon(k)}">`;
 const elChip=el=>`<span class="chip" style="background:${EL[el].c}">${EL[el].n}</span>`;
 function spellCard(id,lv,evo){
@@ -2686,7 +2771,7 @@ function cardData(c){
 function cardHTML(d,i,ns){
  return`<button class="card" data-i="${i}" style="--fc:${d.fc};--i:${i}"><span class="lvb">${d.lvb}</span><div class="nm">${d.n}</div>
  <div class="art"><img alt="" src="art/${d.art}.png" onerror="this.onerror=null;this.className='ico';this.src='${iconURL(d.ico)}'"></div>
- <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.map(k=>`<div class="set${isSpecial(k)?' sp':''}">${cmbImg(k)}<span>발동: ${setName(k)}</span></div>`).join('')}<div class="fl">${d.f}</div></div></button>`;
+ <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.map(k=>`<div class="set${BD[k]?' sp':isRes(k)?' rs':''}">${cmbImg(k)}<span>${BD[k]?'결속 주문 생성: '+BD[k].n:'발동: '+setName(k)}</span></div>`).join('')}<div class="fl">${d.f}</div></div></button>`;
 }
 function newSetsFor(c){
  const sp=G.spells.map(s=>({id:s.id})),pa=Object.assign({},G.pas);
@@ -2752,7 +2837,7 @@ function renderSide(){
  if(sig!==sideSig){sideSig=sig;const cap=CAP();
   $('.tray').classList.toggle('wide',cap.sp+cap.pa+cap.se>12);$('#slSe').title='인장 칸 (최대 '+cap.se+'개)';
   let h='';for(let i=0;i<cap.sp;i++){const s=G.spells[i];if(!s){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const d=SP[s.id];
-   h+=`<div class="cell"><div class="slot${s.lv>=5||s.evo?' max':''}" data-tip="${tipOf(d.n+(s.evo?' (진화)':s.aw?' · 각성: '+awName(s):' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s))+(s.aw?'<br>✦ '+AW[s.id][s.aw][1]:''),spellStats(s))}" style="--ec:${EL[d.el].c}">${s.aw?icon(s.id+'_'+s.aw,d.el,s.id):icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.aw?s.lv+'★':s.lv}</em></div><span class="nm2">${d.n}</span></div>`}
+   h+=`<div class="cell"><div class="slot${s.lv>=5||s.evo?' max':''}${s.aw?' awk':''}" data-tip="${tipOf(d.n+(s.evo?' (진화)':s.aw?' · 각성: '+awName(s):' Lv.'+s.lv),INFO[s.id].t(s.lv,L(s))+(s.aw?'<br>✦ '+AW[s.id][s.aw][1]:''),spellStats(s))}" style="--ec:${EL[d.el].c}">${s.aw?icon(s.id+'_'+s.aw,d.el,s.id):icon(s.id,d.el)}<i class="cd"></i><em>${s.evo?'★':s.aw?s.lv+'★':s.lv}</em></div><span class="nm2">${d.n}</span></div>`}
   $('#slSp').innerHTML=h;
   const pasCells=(ids,n)=>{let h='';for(let i=0;i<n;i++){const id=ids[i];if(!id){h+='<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>';continue}const p=PA[id];
    h+=`<div class="cell"><div class="slot${G.pas[id]>=5?' max':''}" data-tip="${tipOf(p.n+' Lv.'+G.pas[id],PINFO[id].t(G.pas[id]),'Lv.5: '+p.v)}" style="--ec:${p.el?EL[p.el].c:'#c8b6ff'}">${icon(id,p.el||'rune')}<em>${G.pas[id]}</em></div><span class="nm2">${p.n}</span></div>`}return h};
@@ -2764,7 +2849,8 @@ function renderSide(){
  // one box per element; hovering lists every tier and which ones are on
  let h=ELS.filter(e=>c[e]>=2).map(e=>{const n=c[e],list=SETS[e].map((d,i)=>n>=SETN(i)?`<i class="got">✔ ${SETN(i)}개: ${d}</i>`:'').join('');
   return`<span class="cm${n>=2?' on':n?'':' none'}" style="--ec:${EL[e].c}" data-tip="${tipOf(EL[e].n+' 콤보 ('+n+'개)',list)}">${cmbImg(e+0)}${EL[e].n} ${n}</span>`}).join('');
- h+=G.st.act.filter(isSpecial).map(k=>{const sn=setName(k),ci=sn.indexOf(': '),n=sn.slice(0,ci),d=sn.slice(ci+2);return`<span class="on sp" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
+ // the binding has its own slot, so the row only shows the resonance tier
+ h+=G.st.act.filter(isRes).map(k=>{const sn=setName(k),ci=sn.indexOf(': '),n=sn.slice(0,ci),d=sn.slice(ci+2);return`<span class="on rs" data-tip="${tipOf(n,d||'')}">${cmbImg(k)}${n}</span>`}).join('');
  if(G.souls)h+=`<span>영혼 ${G.souls} · 피해 +${Math.round((soulMul()-1)*100)}%</span>`;
  if(G.relics.length)h+=`<span class="on" data-tip="${tipOf('보스 유물 '+G.relics.length+'개',G.relics.map(k=>'<i class="got">◆ '+RELIC[k][0]+': '+RELIC[k][1]+'</i>').join(''))}"><img class="ci" alt="" src="${iconURL('gem')}">유물 ${G.relics.length}</span>`;
  if(G.sanctT>0)h+=`<span class="on" style="--ec:${EL.light.c}">성역 +${Math.round(G.sanctF*100)}%</span>`;
@@ -2794,6 +2880,7 @@ function renderHud(){
  if(p>.8&&!G.paused&&G.t>(G.warnAt||0)){G.warnAt=G.t+1.6;sfx('warn')}
  $('#hDanger').classList.toggle('hot',p>.8);$('#stage').classList.toggle('hot',p>.8);
  $('#hXpI').style.width=(G.xp/G.need*100)+'%';$('#hXp').textContent='Lv.'+G.lvl;
+ $('#bBnt').classList.toggle('on',G.en.some(x=>x.bounty&&!x.dead));
  const b=G.boss;$('#bossbar').style.display=b?'block':'none';
  if(b){$('#bbN').textContent=b.name+(b.imm?' · '+EL[b.imm].n+' 저항':'');$('#bbI').style.width=Math.max(0,b.hp/b.max*100)+'%';$('#bbT').textContent='남은 시간 '+Math.ceil(G.bossT)+'초'}
 }
@@ -2808,19 +2895,21 @@ function setRun(r){if(me()){me().run=r;storeP()}else guestRun=r}
 function snapshot(){
  if(!G||G.over)return;
  const between=!G.boss&&G.nextT>0&&G.wave%10===0;
- setRun({di:G.di,wave:Math.min(50,G.wave+(between?1:0)),lvl:G.lvl,xp:G.xp,pending:G.pending,startPick:G.startPick?1:0,rerolls:G.rerolls,souls:G.souls,gem:G.gem,kills:G.kills,bossKills:G.bossKills,limPen:G.limPen,stopUsed:G.stopUsed?1:0,awkP:G.awkP||0,awkW:G.awkW||0,relics:G.relics.slice(),relicP:G.relicP||0,flags:Object.assign({},G.flags),
+ setRun({di:G.di,wave:Math.min(50,G.wave+(between?1:0)),lvl:G.lvl,xp:G.xp,pending:G.pending,startPick:G.startPick?1:0,rerolls:G.rerolls,souls:G.souls,gem:G.gem,kills:G.kills,bossKills:G.bossKills,limPen:G.limPen,stopUsed:G.stopUsed?1:0,awkP:G.awkP||0,awkW:G.awkW||0,relics:G.relics.slice(),relicP:G.relicP||0,bnt:G.bnt.map(v=>v===2?2:0),flags:Object.assign({},G.flags),
   spells:G.spells.map(s=>[s.id,s.lv,s.evo?1:0,s.aw||0]),pas:Object.assign({},G.pas)});
 }
 function resume(){
  const r=getRun();if(!r)return;
- scr.classList.remove('show');sideSig=setSig='';$('#stage').classList.remove('hot');
+ scr.classList.remove('show');sideSig='';setSig=null;$('#stage').classList.remove('hot');
  newRun(r.di);
  Object.assign(G,{lvl:r.lvl,xp:r.xp,need:need(r.lvl),pending:r.pending,startPick:!!r.startPick,rerolls:r.rerolls,souls:r.souls,gem:r.gem,kills:r.kills,bossKills:r.bossKills,limPen:r.limPen,stopUsed:!!r.stopUsed,
   spells:r.spells.map(([id,lv,evo,aw])=>Object.assign({id,lv,t:0},evo?{evo:1}:{},aw==='a'||aw==='b'?{aw}:{})),pas:Object.assign({},r.pas)});
  // saves from before wave awakenings get the awakenings they already passed
  if(r.awkW==null){const past=AWK_WAVES.filter(w=>w<r.wave);G.awkW=past.length?past[past.length-1]:0;G.awkP=Math.max(0,past.length-G.spells.filter(s=>s.aw).length)}
  else{G.awkW=r.awkW;G.awkP=r.awkP||0}
- G.relics=(r.relics||[]).filter(k=>RELIC[k]);G.relicP=r.relicP||0;G.flags=Object.assign({},r.flags);
+ G.relics=(r.relics||[]).filter(k=>RELIC[k]);G.relicP=r.relicP||0;
+ // a bounty that was still running comes back to the board (the track starts empty)
+ G.bnt=[0,1,2].map(i=>Array.isArray(r.bnt)&&r.bnt[i]===2?2:0);G.flags=Object.assign({},r.flags);
  compute();
  Object.assign(G,{en:[],spawnQ:[],fx:[],boss:null,bossT:0,wave:r.wave-1});nextWave();
  renderSide();renderHud();
@@ -2912,7 +3001,7 @@ function title(view,tab){
   if(t==='awk')body=`<p class="note">한 번이라도 고른 갈래에 ✔가 붙어요. ${nA} / ${nAll}</p>`+ELS.map(e=>`<h4 class="elh" style="--ec:${EL[e].c}">${EL[e].n}</h4><div class="codex">${BASE.filter(id=>SP[id].el===e&&AW[id]).map(id=>['a','b'].map(b=>{const k=id+'_'+b,seen=S.awkSeen[k];return`<div class="cx${seen?' seen':''}" style="--ec:${EL[e].c}"><span class="cxa"><img alt="" src="art/${k}.png" onerror="this.onerror=null;this.src='${iconURL(e)}';this.className='ico'"></span><div><b>${seen?'✔ ':''}${AW[id][b][0]}</b><small>${SP[id].n} ${b.toUpperCase()}</small><span>${AW[id][b][1]}</span></div></div>`}).join('')).join('')}</div>`).join('');
   if(t==='wd')body=`<p class="note">도전 과제로 연 색상을 마법사에게 입혀요. 색상을 고르면 입고 있던 스킨은 벗어요.</p><div class="wd">${Object.entries(COLORS).map(([k,c])=>`<button class="wdi${S.color===k?' on':''}" data-col="${k}" ${colorOK(k)?'':'disabled'}><i style="background:${c.h};box-shadow:inset -6px -6px 0 ${c.j},inset 0 0 0 3px ${c.y}"></i>${colorOK(k)?c.n:'🔒 '+(CH.find(x=>x.rw[1]===k)||{}).n}</button>`).join('')}</div>`;
   pv=panel('기록',tabs([['ch','도전 과제'],['tt','칭호'],['awk','각성 도감'],['wd','옷장']],t,'data-rt')+body)}
- if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 5개를 모두 모으고 그 속성 인장을 Lv.5까지 올리면 6콤보가 열려요.</div><div><b>원소 공명</b>서로 다른 속성을 4·5·6개 모으면 모든 속성 피해가 10·20·30% 늘어요.</div><div><b>결속</b>두 속성의 개수 합이 6 이상이면(인장 Lv.5는 1개로 쳐요) 두 속성을 합친 결속 주문이 결속 칸에 생겨요. 짝마다 달라서 28가지예요. 두 속성 주문의 레벨이 높을수록 강해지고, 어느 속성이 많은지에 따라 효과가 달라져요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>화염</b>화상을 쌓아 적이 계속 타들어가게 해요. 장판과 폭발로 넓게 태워요.</div><div><b>냉기</b>둔화와 빙결로 적을 늦추고, 얼어붙은 적을 깨뜨려요.</div><div><b>번개</b>적 사이를 튕기는 빠른 연타와 치명타. 쌓인 표식을 크게 방전시켜요.</div><div><b>암흑</b>저주로 받는 피해를 늘리고 약해진 적을 즉사시켜요. 영혼을 모아 판 내내 강해져요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>정예</b>6웨이브마다 정예 몬스터가 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
+ if(view==='how')pv=panel('도움말',`<div class="how" style="margin:0"><div><b>자동 전투</b>주문은 쿨타임마다 알아서 나가요. 손은 카드 고를 때만 쓰면 돼요.</div><div><b>패배 조건</b>트랙 위 적이 한도를 넘거나, 보스를 제한 시간 안에 못 잡으면 끝나요.</div><div><b>콤보 효과</b>같은 속성 2·3·4개를 모으면 강력한 효과가 붙어요. 한 속성 주문 5개를 모두 모으고 그 속성 인장을 Lv.5까지 올리면 6콤보가 열려요.</div><div><b>원소 공명</b>서로 다른 속성을 4·5·6개 모으면 모든 속성 피해가 10·20·30% 늘어요.</div><div><b>결속</b>두 속성의 개수 합이 6 이상이면(인장 Lv.5는 1개로 쳐요) 두 속성을 합친 결속 주문이 결속 칸에 생겨요. 짝마다 달라서 28가지예요. 두 속성 주문의 레벨이 높을수록 강해지고, 어느 속성이 많은지에 따라 효과가 달라져요.</div><div><b>각성</b>웨이브 15·25·35가 시작될 때 주문 하나를 각성시켜요. 주문마다 두 갈래 중 하나를 골라요.</div><div><b>화염</b>화상을 쌓아 적이 계속 타들어가게 해요. 장판과 폭발로 넓게 태워요.</div><div><b>냉기</b>둔화와 빙결로 적을 늦추고, 얼어붙은 적을 깨뜨려요.</div><div><b>번개</b>적 사이를 튕기는 빠른 연타와 치명타. 쌓인 표식을 크게 방전시켜요.</div><div><b>암흑</b>저주로 받는 피해를 늘리고 약해진 적을 즉사시켜요. 영혼을 모아 판 내내 강해져요.</div><div><b>바람</b>적을 뒤로 밀쳐내고, 주문을 더 빨리 돌려요.</div><div><b>대지</b>무거운 한 방과 기절로 적의 발을 묶어요.</div><div><b>자연</b>독을 쌓고 덩굴로 적을 묶어요.</div><div><b>빛</b>투명한 적도 맞히고 보호막을 벗겨요. 해골·망령 같은 언데드에게 특히 강해요.</div><div><b>보스 유물</b>웨이브 20·40 보스를 잡으면 유물 3개 중 하나를 골라요. 그 판 내내 효과가 남아요.</div><div><b>웨이브</b>웨이브마다 한 종류의 몬스터만 나와요.</div><div><b>정예</b>가끔 아무 웨이브에나 정예 몬스터가 섞여 나와요. 난이도가 높을수록 더 많이 나와요.</div><div><b>토벌 의뢰</b>위쪽 「토벌」 버튼으로 토벌 대상을 불러낼 수 있어요. 트랙을 함께 도는 강한 정예를 잡으면 마력석을 더 받아요. 의뢰는 한 판에 세 개, 한 번에 하나씩이에요.</div><div><b>기록</b>도전 과제를 깨면 새 패시브, 마법사 색상, 마력석을 받아요. 패시브 4번째 칸은 마도 훈련에서 열어요. 칭호는 조건이 숨겨져 있어요.</div></div>
   <p class="note" style="margin-top:12px">스페이스: 일시정지 · 1/2/3: 속도 · M: 소리 · R: 다시 뽑기 · ESC: 업무 화면으로 숨기기</p>`);
  scr.innerHTML=`<div class="menu"><div class="mleft"><canvas id="heroCv" width="720" height="720"></canvas></div>
  <div class="mright"><h1 class="logo">소서러<br>디펜스</h1><div class="sub">마법진을 도는 몬스터를 50웨이브 동안 막아내세요.</div>
@@ -2945,7 +3034,7 @@ function award(k,quiet){if(S.titles[k])return false;const t=ttOf(k);if(!t)return
  if(!quiet)toast(`<b>칭호 획득!</b> 「${t.n}」 <small>${t.d} · 마력석 +${t.g}</small>`);return true}
 function runRecord(win,why){const sp=G.spells;return{win,w:win?50:G.wave,di:G.di,sp,els:[...new Set(sp.map(s=>SP[s.id].el))],kills:G.kills,boss:G.bossKills,
  awk:sp.filter(s=>s.aw).length,pas5:Object.entries(G.pas).filter(([k,v])=>!isSeal(k)&&v>=5).length,relics:G.relics.length,f:G.flags,quit:why==='포기했어요',timeout:/제한 시간/.test(why||'')}}
-function start(){scr.classList.remove('show');$('#dps').style.display='none';sideSig=setSig='';$('#stage').classList.remove('hot');newRun(S.di);renderSide();openCards()}
+function start(){scr.classList.remove('show');$('#dps').style.display='none';sideSig='';setSig=null;$('#stage').classList.remove('hot');newRun(S.di);renderSide();openCards()}
 function end(win,why){
  if(G.over)return;G.over=true;setRun(null);sfx(win?'win':'lose');
  const w=win?50:Math.max(0,G.wave-1);
@@ -2956,12 +3045,13 @@ function end(win,why){
  for(const c of newCh){S.unl[c.k]=1;if(c.rw[0]==='gold'){S.gold+=c.rw[1];S.tot.gold+=c.rw[1]}}for(const t of newT)award(t.k,1);save();
  const got=newCh.map(c=>`<div class="gotx">🏆 도전 과제 「${c.n}」 달성 → ${rwText(c.rw)}</div>`).join('')+newT.map(t=>`<div class="gotx">🎖 칭호 「${t.n}」 획득 · ${t.d} · 마력석 +${t.g}</div>`).join('');
  const g=G;
- $('#ovCard').classList.remove('show');$('#ovPause').classList.remove('show');
+ $('#ovCard').classList.remove('show');$('#ovPause').classList.remove('show');$('#ovBnt').classList.remove('show');
  scr.classList.add('show');
  scr.innerHTML=`<div class="endp"><div class="box">
  <h1 style="color:${win?'#b8860b':'var(--pink)'}">${win?'50웨이브 돌파!':'마법진이 무너졌어요'}</h1>
  <p class="note">${win?g.D.n+' 난이도 클리어':why}</p>
  <div class="stats"><div><b>${g.wave>50?50:g.wave}</b>도달 웨이브</div><div><b>${g.kills}</b>처치한 적</div><div><b>Lv.${g.lvl}</b>마법사 레벨</div><div><b class="gold">+${earn}</b>마력석</div></div>
+ ${g.bntG?`<p class="note">토벌 의뢰 보상으로 마력석 +${g.bntG}을 이미 받았어요.</p>`:''}
  ${got?`<div class="gots">${got}</div>`:''}
  <div class="bld"><b>이번 판 빌드</b><br>${g.spells.map(s=>elChip(SP[s.id].el)+SP[s.id].n+(s.evo?' (진화)':s.aw?' · '+awName(s):' Lv.'+s.lv)).join('<br>')}<div class="note" style="margin-top:6px">${Object.keys(g.pas).map(k=>PA[k].n+' Lv.'+g.pas[k]).join(' · ')}</div>${g.relics.length?`<div class="note">유물: ${g.relics.map(k=>RELIC[k][0]).join(' · ')}</div>`:''}</div>
  ${dpsEnd(g)}
@@ -2996,8 +3086,16 @@ function toggleSheet(){hidden=!hidden;sheet.classList.toggle('show',hidden);
  if(ac)hidden?ac.suspend():ac.resume();if(silentLoop)iosPlayback();
  if(hidden){S.tot.hide++;save();if(S.tot.hide>=10)award('t_worker',1);realTitle=document.title;document.title='상반기_실적_정리.xlsx';if(G&&!G.over){wasPaused=G.paused;G.paused=true}}
  else{document.title=realTitle;if(G&&!G.over){setPause(true)}}}
-$('#bHide').onclick=toggleSheet;
 $('#bSnd').onclick=()=>setSnd(!S.snd);setSnd(S.snd);
+// ---------- bounty board ----------
+function renderBnt(){const act=G.en.some(x=>x.bounty&&!x.dead);
+ $('#bnts').innerHTML=BNT.map((b,i)=>{const st=G.bnt[i];return`<div class="bnt${st===2?' done':''}"><canvas data-k="${b.k}"></canvas><div><b>${b.n}</b><small>${EN[b.k].n} · 웨이브 ${b.w} 보스보다 조금 강함</small><small>${b.f}</small><small class="rw">보상 · 마력석 ${bntGold(b)}</small></div><button data-bn="${i}" ${st||act?'disabled':''}>${st===2?'완료':st===1?'진행 중':act?'다른 의뢰 중':'의뢰 받기'}</button></div>`}).join('');
+ $('#bnts').querySelectorAll('canvas').forEach(c=>{const s=SPR[c.dataset.k].n;c.width=s.width+2;c.height=s.height+2;c.getContext('2d').drawImage(s,1,1)});
+ $('#bnts').querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{if(bountyGo(+b.dataset.bn))closeBnt()})}
+function openBnt(){if(!G||G.over||$('#ovCard').classList.contains('show'))return;$('#ovPause').classList.remove('show');G.paused=true;renderBnt();$('#ovBnt').classList.add('show')}
+function closeBnt(){$('#ovBnt').classList.remove('show');if(G&&!G.over)G.paused=false}
+$('#bBnt').onclick=()=>$('#ovBnt').classList.contains('show')?closeBnt():openBnt();
+$('#bBntX').onclick=closeBnt;
 // ---------- DPS window: damage by spell, live (last 10 seconds, share of the run, run average) ----------
 const DOTN={fire:'화상',nature:'독',dark:'역병·저주',frost:'냉기',bolt:'번개',wind:'바람',earth:'대지',light:'빛'};
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'m':v>=1e4?(v/1e3).toFixed(1)+'k':Math.round(v)+'';
@@ -3023,6 +3121,8 @@ addEventListener('keydown',e=>{
  if(hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code==='KeyM'){setSnd(!S.snd);return}
  if(e.code==='KeyD'){toggleDps();return}
+ if(e.code==='KeyB'){$('#bBnt').click();return}
+ if($('#ovBnt').classList.contains('show')){if(e.key===' '){e.preventDefault();closeBnt()}return}
  if($('#ovCard').classList.contains('show')){const n=+e.key;if(n>=1&&n<=curCards.length)choose(n-1);if(e.key==='r'||e.key==='R')$('#bReroll').click();return}
  if(e.key===' '&&G&&!G.over){e.preventDefault();setPause(!G.paused)}
  if(['1','2','3'].includes(e.key))setSpd(+e.key);
