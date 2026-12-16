@@ -409,7 +409,8 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 .sk i{font-style:normal;font-size:11px;color:#9a7a5a}
 .sk .skp{width:72px;height:72px;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--ec) 45%,#1a100a) 0,#1a100a 70%);box-shadow:inset 0 0 0 2px #3b2716}
 .sk .skp img{width:64px;height:64px;image-rendering:pixelated}
-.sk button{margin-top:auto;font-size:13px;width:100%}
+.sk button{margin-top:auto;font-size:13px;width:100%}.sk button+button{margin-top:4px}
+.sk .skst{color:#c8962a;font-size:14px;letter-spacing:2px;line-height:1}.sk .skmax{margin-top:4px;font-size:12px;color:#c8962a}
 .sk.on{box-shadow:inset 0 0 0 3px var(--ec),0 0 0 2px #c8962a}.wd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .wdi{display:flex;align-items:center;gap:8px;font-size:13px;min-height:48px}
 .wdi i{flex:none;width:28px;height:28px}
@@ -976,9 +977,9 @@ const DIF=[
  {n:'보통',hp:1,lim:100,bt:90,eN:1,late:.7,rw:1,cnt:1,d:'기본 밸런스'},
  {n:'어려움',hp:1.6,lim:90,bt:90,eN:2,rw:1.8,cnt:1.1,aff:2,d:'정예 2마리, 접두어 2개'},
  {n:'악몽',hp:2.5,lim:80,bt:75,eN:2,rw:3,cnt:1.2,aff:2,nm:1,d:'보스가 부하를 계속 소환'},
- {n:'지옥',hp:4,lim:70,bt:60,eN:3,rw:5,cnt:1.3,aff:2,nm:1,hell:1,d:'다시 뽑기 불가, 카드 2장, 정예 3마리'},
- {n:'깊은 악몽',hp:6,lim:65,bt:65,eN:5,rw:7.5,cnt:1.4,aff:3,nm:1,hell:1,sp:1.1,d:'정예 5마리, 접두어 3개, 적이 10% 빨라요'},
- {n:'심연',hp:9,lim:60,bt:60,eN:7,rw:11,cnt:1.5,aff:3,nm:1,hell:1,sp:1.15,abyss:1,d:'정예 7마리, 쓰러진 적이 10% 확률로 그림자로 다시 일어나요'},
+ {n:'지옥',hp:4,lim:70,bt:60,eN:3,rw:5,cnt:1.3,aff:2,nm:1,hell:1,c2:1,d:'다시 뽑기 불가, 카드 2장, 정예 3마리'},
+ {n:'깊은 악몽',hp:6,lim:65,bt:65,eN:5,rw:7.5,cnt:1.4,aff:3,nm:1,hell:1,sp:1.1,d:'다시 뽑기 불가, 정예 5마리, 접두어 3개, 적이 10% 빨라요'},
+ {n:'심연',hp:9,lim:60,bt:60,eN:7,rw:11,cnt:1.5,aff:3,nm:1,hell:1,sp:1.15,abyss:1,d:'다시 뽑기 불가, 정예 7마리, 쓰러진 적이 10% 확률로 그림자로 다시 일어나요'},
 ];
 const META=[
  {k:'dmg',n:'기본 마력',d:'모든 피해 +5%',max:10,c:20,t:l=>`피해 +${5*l}%`},
@@ -1179,8 +1180,8 @@ function compute(){
  st.crit=.05+.05*(p.crit||0)+(c.bolt>=2?.15:0)+(c.light>=3?.1:0)+(rl.r_lens?.1:0)+.02*(u.crit||0);st.critD=1.5+.1*(p.crit||0)+(c.light>=3?.3:0);
  st.xp=1+.1*(p.tome||0)+.05*(u.xp||0);
  st.lim=Math.max(20,G.D.lim+10*(p.barrier||0)+5*(u.lim||0)+(c.earth>=3?15:0)+(rl.r_wall?15:0)-(rl.r_tome?10:0)-G.limPen);
- st.cards=G.D.hell?2:3+((p.luck||0)>=5?1:0)+(u.card||0);
- st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=6?1.3:1);if(c.light>=4)st.elD.light*=1.15;if(S.skin&&SKINS[S.skin])st.elD[S.skin]*=1+SKIN_B;
+ st.cards=G.D.c2?2:3+((p.luck||0)>=5?1:0)+(u.card||0);
+ st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=6?1.3:1);if(c.light>=4)st.elD.light*=1.15;if(S.skin&&SKINS[S.skin])st.elD[S.skin]*=1+SKIN_LV[skinLv(S.skin)];
  st.resT=resT(c);if(st.resT)for(const e of ELS)st.elD[e]*=1+.1*st.resT;
  st.binds=bindsOf(c);st.bind=st.binds[0]||null;
  st.burnCap=c.fire>=4?999:5+((p.duration||0)>=5?3:0);
@@ -1449,7 +1450,7 @@ const CAST={
  ray(s,L){const st=G.st,b=awB(s),n=(s.lv>=5?2:1)+st.extra+(awA(s)?2:0),all=G.en.filter(e=>!e.dead).sort((p,q)=>q.dist-p.dist);sfx('light');
   // A (분광): each ray splits into a colour of the rainbow
   let ri=0;for(const t of all.slice(0,n)){const hitL=[t];if(b){for(const o of nearest(t.x,t.y,3,90,t))hitL.push(o)}
-   line([[C,C-34],[hitL[hitL.length-1].x,hitL[hitL.length-1].y]],EL.light.c,.22,awA(s)?PRISMP[ri++%6]:LIGHT4,b?1:0,1);for(const o of hitL){hit(o,15*L*(b?2:1),'light',{pierce:1});anim('lightHit',o.x,o.y,{d:.3,s:.7})}}},
+   line([[C,C-34],[hitL[hitL.length-1].x,hitL[hitL.length-1].y]],EL.light.c,.22,awA(s)?WHITE4:LIGHT4,b?1:0,1);if(awA(s))G.fx[G.fx.length-1].rb=ri++;for(const o of hitL){hit(o,15*L*(b?2:1),'light',{pierce:1});anim('lightHit',o.x,o.y,{d:.3,s:.7})}}},
  halo(s,L){const m=awB(s)?2.5:1,ud=s.lv>=5?3:1;const wave=()=>{sfx('halo');for(const e of G.en)if(!e.dead){e.sh=0;if(e.inv>0)e.inv=0;
    if(awB(s)&&UNDEAD.has(e.type)&&!e.boss&&e.hp<e.max*.4){anim('lightHit',e.x,e.y,{d:.35});kill(e,0);continue}
    hit(e,7*L*m*(UNDEAD.has(e.type)?ud:1),'light',{pierce:1})}G.fx.push({k:'wave',t:0,d:.6,c:EL.light.c,holy:1})};
@@ -2212,6 +2213,12 @@ function holyHit(S,n){const P=PALS.light,c=S>>1,R=S/2-2;return Array.from({lengt
   if(f>=1&&Math.abs(r-(2+u*R*.9))<.75&&hash(x,y,f)<.85-u*.5)return hexA(P[3],.95-u*.35);
   if(f>=2)for(let i=0;i<6;i++){const a=i/6*TAU+.5,d=R*(.3+u*.55),qx=c+Math.cos(a)*d,qy=c+Math.sin(a)*d-u*4;if(Math.abs(x-qx)+Math.abs(y-qy)<=(f<n-2?1:0))return P[i%2?5:4]}})})}
 // prism: every split ray gets its own colour of the spectrum
+// 분광 (2026-12-16): a white beam, rainbow glitter drifting off it
+const WHITE4=['#8a7ac8','#e6e2ff','#ffffff','#ffffff'];WHITE4.holy=1;
+function rbGlitter(a,b,k,t,seed){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,ga=bx.globalAlpha,reach=Math.min(1,k/.1);
+ for(let i=0;i<40;i++){const h1=hsh(seed+i*13),h2=hsh(seed+i*29+7),u=h1*reach;if(u<.04)continue;const side=h2<.5?-1:1,off=side*(2+h2*5+k*12),x=Math.round(a[0]+dx*u-uy*off),y=Math.round(a[1]+dy*u+ux*off-k*8*h1),col=PRISMP[i%6][(i>>2)%2?1:0],tw=((t*12+i*3)|0)%3;
+  bx.globalAlpha=Math.max(0,1-k*k);bx.fillStyle=col;if(tw===0&&k<.85){bx.fillRect(x-2,y,5,1);bx.fillRect(x,y-2,1,5);bx.fillStyle=PRISMP[i%6][2];bx.fillRect(x-1,y,3,1);bx.fillRect(x,y-1,1,3);bx.fillStyle='#ffffff';bx.fillRect(x,y,1,1)}else if(tw===1){bx.fillRect(x,y,2,2);bx.fillStyle=PRISMP[i%6][2];bx.fillRect(x,y,1,1)}else bx.fillRect(x,y,1,1)}bx.globalAlpha=ga}
+const hsh=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
 const PRISMP=[['#a02040','#ff6a8a','#ffd6e0','#ffffff'],['#a05010','#ffa040','#ffe2b8','#ffffff'],['#9a7a10','#ffe040','#fff6c4','#ffffff'],['#1f7040','#5fe08f','#d2ffe2','#ffffff'],['#2050a8','#62b4ff','#d4ecff','#ffffff'],['#6030a8','#b484ff','#eee2ff','#ffffff']].map(p=>(p.holy=1,p));
 // lightning hit: white diamond flash (held), jagged arms crawl out, a shock ring, sparks die off (S x S)
 function sparkHit(S,seed,n,pal){const c=S>>1,R=S/2-2;return Array.from({length:n},(_,f)=>{const m=new Map(),u=f/(n-1),put=(x,y,L)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=S||y>=S)return;const k=x+y*S;if(!(m.get(k)>=L))m.set(k,L)};
@@ -2549,14 +2556,59 @@ function drawTail(t,al){const ga=bx.globalAlpha,W=WP;
  for(let i=0;i<4;i++){const a=t*4.5+i*1.9,x=BC+Math.cos(a)*(17+i),y=BC-4+Math.sin(a)*6-((t*.7+i*.27)%1)*16;bx.globalAlpha=al*(Math.sin(a)<0?.5:1);
   const flip=Math.sin(t*9+i)>0;bx.fillStyle=flip?'#c4f08a':'#7ccf5a';P(x,y);P(x+(flip?1:0),y+(flip?0:1));bx.fillStyle='#3f8a2e';P(x-1,y+1)}
  bx.globalAlpha=ga}
-function drawMage(t){
+// skin upgrades (2026-12-16): S.skins[k] is the skin's level (buying = Lv.1). Lv.1/2/3 give +10/15/20% damage of its element.
+// From Lv.1 a glow sits under the mage; Lv.2 adds an element aura, Lv.3 a bigger one. Back half before the mage, front half after.
+const SKIN_LV=[0,.1,.15,.2],SKIN_UP=[0,0,2500,4000];   // SKIN_UP[next level] in mana stones
+const skinLv=k=>Math.min(3,S.skins?(S.skins[k]|0):0);
+const SKAC={fire:['#a02a10','#ff6b3d','#ffb040','#fff3a0'],frost:['#2a6aa8','#5cc8ff','#bfeaff','#ffffff'],bolt:['#3a4ad0','#ffd84a','#fff6a0','#ffffff'],dark:['#3a1a6a','#8a4ad0','#c99aff','#f0e0ff'],
+ wind:['#1f7a64','#5fe0b8','#c8ffee','#ffffff'],earth:['#5a3a1a','#b07a3a','#e0b070','#fff0c8'],nature:['#2a6a1a','#7ccf5a','#c4f08a','#fff6c8'],light:['#b08020','#ffd166','#fff0b0','#ffffff']};
+const SKFX={
+ fire(t,f,lv,cx,fy,dot,A){const n=lv>2?10:6;for(let i=0;i<n;i++){const a=i/n*TAU+t*.6,z=Math.sin(a);if((z>0)!==f)continue;const p=(t*.9+i*.37)%1,x=cx+Math.cos(a)*(9+p*2)+Math.sin(t*6+i)*.8,y=fy+z*3-p*(18+lv*3),col=p<.25?A[3]:p<.5?A[2]:p<.8?A[1]:A[0];dot(x,y,col,(1-p)*.75,p<.5?2:1,p<.5?3:2)}
+  if(lv>2)for(let i=0;i<14;i++){const a=i/14*TAU,z=Math.sin(a);if((z>0)!==f)continue;const h=3+3*Math.abs(Math.sin(t*9+i*1.3)),x=cx+Math.cos(a)*13,y=fy+z*4;for(let j=0;j<h;j++)dot(x,y-j,j>h-2?A[3]:j>h/2?A[2]:A[1],.5*(1-j/h/1.5))}},
+ frost(t,f,lv,cx,fy,dot,A){const n=lv>2?9:6;for(let i=0;i<n;i++){const a=t*1.2+i/n*TAU,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*13,y=fy-6-((i*7)%13)+z*4+Math.sin(t*2+i)*1.5,al=.55+.25*z;dot(x-1,y,A[2],al,3,1);dot(x,y-1,A[2],al,1,3);dot(x,y,A[3],al)}
+  for(let i=0;i<8;i++){if((Math.cos(i*2.3)>0)!==f)continue;const p=(t*.4+i/8)%1;dot(cx+Math.sin(i*2.3)*10,fy-p*20,A[1],(1-p)*.3,2,2)}
+  if(lv>2)for(let i=0;i<4;i++){const a=-t*.9+i*TAU/4,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*17,y=fy-12+z*5;dot(x-1,y-2,A[0],.5,3,4);dot(x,y-3,A[3],.85);dot(x-1,y-2,A[2],.8,3,3);dot(x,y-2,A[3],.8,1,2);dot(x,y+1,A[1],.8)}},
+ bolt(t,f,lv,cx,fy,dot,A){const sd=t*14|0,n=lv>2?4:2;for(let i=0;i<n;i++){const a=hsh(sd*7+i)*TAU,z=Math.sin(a);if((z>0)!==f)continue;let x=cx+Math.cos(a)*10,y=fy-4-hsh(sd*3+i*5)*16;const dv=Math.cos(a)*1.2;
+   for(let j=0;j<7;j++){dot(x-.5,y-.5,A[0],.45,2,2);dot(x,y,j<2?A[3]:A[2],.95);x+=dv+(hsh(sd+i*31+j)-.5)*3;y-=1.5}}
+  for(let i=0;i<6;i++){const a=t*3+i/6*TAU,z=Math.sin(a);if((z>0)!==f||((t*20|0)+i)%3)continue;dot(cx+Math.cos(a)*12,fy-8+z*4-i*2,A[3],.9)}
+  if(lv>2)for(let i=0;i<24;i++){const a=i/24*TAU,z=Math.sin(a);if((z>0)!==f)continue;const j=(hsh(sd*11+i)-.5)*2.5;dot(cx+Math.cos(a)*(14+j),fy+z*(4+j*.3),i%2?A[2]:A[1],.75)}},
+ dark(t,f,lv,cx,fy,dot,A){const n=lv>2?12:8;for(let i=0;i<n;i++){const p=(t*.5+i/n)%1,a=i*2.4+t*.5,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*(8+p*4)+Math.sin(t*2+i)*2,y=fy+z*3-p*24,s=p<.5?3:2;dot(x,y,p<.3?A[2]:A[1],(1-p)*.7,s,s);dot(x+1,y+1,A[0],(1-p)*.5)}
+  if(lv>2)for(let i=0;i<6;i++){const a=i/6*TAU+t*.3,z=Math.sin(a);if((z>0)!==f)continue;const x0=cx+Math.cos(a)*12,y0=fy+z*4;for(let j=0;j<11;j++)dot(x0+Math.sin(t*3+i+j*.5)*2.5*(j/11),y0-j,j>8?A[2]:j>4?A[1]:A[0],.6*(1-j/14))}},
+ wind(t,f,lv,cx,fy,dot,A){const bands=lv>2?2:1;for(let b=0;b<bands;b++)for(let j=0;j<34;j++){const a=t*5+j*.32+b*Math.PI,z=Math.sin(a);if((z>0)!==f)continue;dot(cx+Math.cos(a)*(13-j*.12),fy+z*3-j*.75,j%9<2?A[3]:A[2],(.3+.4*(1-j/34))*(z>0?1:.6))}
+  if(lv>2)for(let i=0;i<5;i++){const a=t*2.2+i/5*TAU,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*16,y=fy-8+z*4-((t*8+i*5)%16),fl=Math.sin(t*10+i)>0;dot(x,y,'#7ccf5a',.85,2,1);dot(x+(fl?1:0),y+1,'#c4f08a',.85)}},
+ earth(t,f,lv,cx,fy,dot,A){const n=lv>2?7:4;for(let i=0;i<n;i++){const a=t*.7+i/n*TAU,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*15,y=fy-8+z*4+Math.sin(t*2+i*1.7)*2,s=i%2?2:3;dot(x-1,y-2,A[0],.9,s+2,s+2);dot(x,y-1,A[1],.95,s,s);dot(x,y-1,A[2],.95,s-1,1)}
+  for(let i=0;i<8;i++){const a=i*2.1,z=Math.sin(a);if((z>0)!==f)continue;const p=(t*.6+i/8)%1;dot(cx+Math.cos(a)*(10+p*6),fy+z*3-p*5,A[2],(1-p)*.35,2,1)}
+  if(lv>2)for(let i=0;i<20;i++){const a=i/20*TAU,z=Math.sin(a);if((z>0)!==f)continue;const h=1+(i*7%3);dot(cx+Math.cos(a)*17,fy+z*5-h+1,A[i%3?1:0],.65,2,h)}},
+ nature(t,f,lv,cx,fy,dot,A){const n=lv>2?9:6;for(let i=0;i<n;i++){const a=t*1.1+i/n*TAU,z=Math.sin(a);if((z>0)!==f)continue;const x=cx+Math.cos(a)*13,y=fy-4+z*4-((t*5+i*4)%20),fl=Math.sin(t*8+i)>0;dot(x,y,A[1],.85,2,1);dot(x+(fl?1:0),y+(fl?-1:1),A[2],.85);dot(x+1,y+1,A[0],.6)}
+  if(lv>2){for(let i=0;i<7;i++){const a=i*1.9,z=Math.cos(a);if((z>0)!==f)continue;const p=(t*.35+i/7)%1,x=cx+Math.sin(a)*14+Math.sin(t*2+i)*3,y=fy-26+p*30;dot(x,y,'#ff9ac8',(1-p)*.85,2,1);dot(x,y+1,'#ffd6e8',(1-p)*.85)}
+   for(let i=0;i<20;i++){const a=i/20*TAU,z=Math.sin(a);if((z>0)!==f)continue;const h=(2+((i*5)%3)+Math.sin(t*3+i))|0,x=cx+Math.cos(a)*15,y=fy+z*4;dot(x,y-h,A[0],.65,1,h);if(i%4===0)dot(x-1,y-h-1,'#ffd166',.85,2,2)}}},
+ light(t,f,lv,cx,fy,dot,A){if(!f&&lv>2)for(let i=0;i<12;i++){const a=i/12*TAU+t*.3,R=16+4*Math.sin(t*3+i);for(let j=6;j<R;j+=2)dot(cx+Math.cos(a)*j,fy-11+Math.sin(a)*j,A[2],.25*(1-j/R))}
+  const hy=fy-27+Math.sin(t*2);for(let i=0;i<20;i++){const a=i/20*TAU,z=Math.sin(a);if((z>0)!==f)continue;dot(cx+Math.cos(a)*6,hy+z*1.8,i%5===((t*8|0)%5)?A[3]:A[1],.9)}
+  for(let i=0;i<8;i++){const a=i*2.5,z=Math.cos(a);if((z>0)!==f)continue;const p=(t*.5+i/8)%1,x=cx+Math.sin(a)*12,y=fy-p*26;dot(x,y,A[3],(1-p)*.8);if(((t*10|0)+i)%4===0){dot(x-1,y,A[2],(1-p)*.6,3,1);dot(x,y-1,A[2],(1-p)*.6,1,3)}}}};
+// a glowing rim round the mage's silhouette (r px wide, outer colour o, inner i), cached on the sprite
+function mageGlow(s,r,o,i){const key=r+o+i;s._gl=s._gl||{};if(s._gl[key])return s._gl[key];const w=s.width,h=s.height,W=w+r*2,H=h+r*2,src=s.getContext?s:null;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),t0=document.createElement('canvas');t0.width=w;t0.height=h;const tq=t0.getContext('2d');tq.drawImage(s,0,0);const d=tq.getImageData(0,0,w,h).data,on=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>100;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const sx=x-r,sy=y-r;if(on(sx,sy))continue;let m=99;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const dd=Math.max(Math.abs(dx),Math.abs(dy))+(Math.abs(dx)===Math.abs(dy)&&dx?1:0);if(dd<m&&on(sx+dx,sy+dy))m=dd}
+  if(m<=r){q.globalAlpha=m===1?1:Math.max(.25,1-(m-1)/r);q.fillStyle=m===1?i:o;if(m===1||(x+y)&1||m<r)q.fillRect(x,y,1,1)}}
+ return s._gl[key]=c}
+function skinAura(t,front){const k=S.skin;if(!k||!SKINS[k])return;const lv=skinLv(k);if(lv<1)return;
+ const ga=bx.globalAlpha,cx=BC,fy=BC+5,A=SKAC[k],dot=(x,y,col,a,w=1,h=1)=>{if(a<=0)return;bx.globalAlpha=Math.min(1,a);bx.fillStyle=col;bx.fillRect(Math.round(x),Math.round(y),w,h)};
+ if(!front){const pu=.85+.15*Math.sin(t*2.5);
+  // dithered glow under the feet, brighter at higher levels
+  for(let y=-4;y<=4;y++)for(let x=-15;x<=15;x++){const d=x*x/225+y*y/16;if(d<=1&&((x+y)&1||d<.4))dot(cx+x,fy+y,d<.4?A[2]:A[1],(1-d)*(.2+.1*lv)*pu)}
+  // translucent body aura from Lv.2
+  if(lv>=2)for(let y=-17;y<=17;y++)for(let x=-12;x<=12;x++){const d=x*x/144+y*y/289;if(d<=1&&d>.25&&!((x+y+(t*6|0))&1))dot(cx+x,fy-11+y,A[1],(1-d)*(lv>2?.32:.22)*pu)}
+  // glowing rim round the mage: 1px at Lv.1, 2px at Lv.2, 3px at Lv.3, breathing
+  const sp=SPR.mage.n,g=mageGlow(sp,lv,A[1],A[2]);bx.globalAlpha=(.35+.15*lv)*(.75+.25*Math.sin(t*3.2));bx.drawImage(g,BC-(sp.width>>1)-lv,BC-sp.height+5-(G&&G.cast>0?1:0)-lv)}
+ if(lv>=2)SKFX[k](t,!!front,lv,cx,fy,dot,A);
+ bx.globalAlpha=ga}function drawMage(t){
  const s=SPR.mage.n,dx=BC-(s.width>>1),dy=BC-s.height+5-(G&&G.cast>0?1:0);
  const ec=EL[G?G.lastEl:'fire'].c;
  bx.fillStyle=ec;bx.globalAlpha=.6;for(let i=0;i<10;i++){const a=t*.8+i*TAU/10;P(BC+Math.cos(a)*29,BC+Math.sin(a)*29)}bx.globalAlpha=1;
  bx.fillStyle='rgba(0,0,0,.35)';bx.fillRect(dx+3,dy+s.height-2,s.width-6,2);
- const orbs=mageOrbs(t);for(const o of orbs)if(o.back)drawOrb(o,t);
+ skinAura(t,0);const orbs=mageOrbs(t);for(const o of orbs)if(o.back)drawOrb(o,t);
  bx.drawImage(s,dx,dy);
- for(const o of orbs)if(!o.back)drawOrb(o,t);
+ skinAura(t,1);for(const o of orbs)if(!o.back)drawOrb(o,t);
  const ox=dx+16,oy=dy+6,big=G&&G.cast>0;
  bx.globalAlpha=.35;disc(ox,oy,big?5:3.5,[ec],7);bx.globalAlpha=1;
  bx.fillStyle=ec;bx.fillRect(ox-1,oy-1,3,3);bx.fillStyle='#ffffff';bx.fillRect(ox,oy,1,1);
@@ -2940,9 +2992,9 @@ function draw(t){
   bx.globalAlpha=Math.max(0,1-k);
   if(f.k==='boom'){const r=f.r/PS*(.4+.6*k);if(!f.thin){bx.globalAlpha*=.5;disc(f.x/PS,f.y/PS,r,[f.c,'#ffffff'],fr,.5);bx.globalAlpha=1-k}ring(f.x/PS,f.y/PS,r,f.c)}
   else if(f.k==='line'){// layered bolt, reshaped 20 times a second so it flickers; holds full strength, then fades
-   const pts=f.pts.map(p=>[p[0]/PS,p[1]/PS]),sd=(t*20|0)*31+f.seed,earth=f.pal===EARTH4,pal=PRISMP.includes(f.pal)?f.pal:fst&&fst.pal4||f.pal,holy=f.straight&&(f.pal===LIGHT4||f.pal.holy);
+   const pts=f.pts.map(p=>[p[0]/PS,p[1]/PS]),sd=(t*20|0)*31+f.seed,earth=f.pal===EARTH4,pal=PRISMP.includes(f.pal)||f.rb!==undefined?f.pal:fst&&fst.pal4||f.pal,holy=f.straight&&(f.pal===LIGHT4||f.pal.holy);
    // light (2026-12-16): a smooth beam with a soft glow that narrows away, not a zig-zag
-   if(holy){bx.globalAlpha=1;for(let i=1;i<pts.length;i++)holyRay(pts[i-1],pts[i],f.w+(fst?1:0),k,pal,f.seed+i,i===1)}
+   if(holy){bx.globalAlpha=1;for(let i=1;i<pts.length;i++)holyRay(pts[i-1],pts[i],f.w+(fst?1:0),k,pal,f.seed+i,i===1);if(f.rb!==undefined)rbGlitter(pts[0],pts[pts.length-1],k,t,f.seed)}
    else{bx.globalAlpha=k<.55?1:Math.max(0,(1-k)/.45);
     for(let i=1;i<pts.length;i++){boltDraw(f.straight?[pts[i-1],pts[i]]:boltPath(pts[i-1],pts[i],sd+i*7,earth?1.5:4,earth?9:7),f.w+(fst?1:0),pal,sd+i,earth||f.straight?0:1);
      // lightning: a thin second strand crackles beside the main one, and every hit point sparks
@@ -3067,7 +3119,7 @@ function cardData(c){
  if(c.t==='new')return Object.assign(spellCard(c.id,1),{lvb:'새',ty:'새 주문 · '+EL[SP[c.id].el].n});
  if(c.t==='up'){const o=spl(c.id);return Object.assign(spellCard(c.id,o.lv+1),{lvb:'Lv.'+(o.lv+1),ty:'강화 Lv.'+o.lv+' → '+(o.lv+1)})}
  if(c.t==='evo')return Object.assign(spellCard(c.to,5,1),{fc:'#ffffff',lvb:'진화',ty:'진화 · '+SP[c.id].n+' →'});
- if(c.t==='awk'){const s=SP[c.id],w=AW[c.id][c.b],o=AW[c.id][c.b==='a'?'b':'a'];return{fc:EL[s.el].c,ico:s.el,art:c.id+'_'+c.b,lvb:'각성',ty:'각성 · '+s.n,n:w[0],tr:INFO[c.id].tr,d:w[1]+'. 피해 +15%.',v:'다른 갈래: '+o[0],f:'"'+s.n+'의 길은 둘로 갈라진다."'}}
+ if(c.t==='awk'){const s=SP[c.id],w=AW[c.id][c.b],o=AW[c.id][c.b==='a'?'b':'a'];return{fc:EL[s.el].c,ico:s.el,art:c.id+'_'+c.b,lvb:'각성',ty:'각성 · '+s.n,n:w[0],tr:INFO[c.id].tr,d:w[1]+'. 피해 +'+(15+5*(S.up.awk||0))+'%.',v:'다른 갈래: '+o[0],f:'"'+s.n+'의 길은 둘로 갈라진다."'}}
  const p=PA[c.id],I=PINFO[c.id],lv=(G.pas[c.id]||0)+1;
  return{fc:p.el?EL[p.el].c:'#c8b6ff',ico:p.el||'rune',art:c.id,lvb:'Lv.'+lv,ty:c.t==='pnew'?'새 패시브':'패시브 Lv.'+(lv-1)+' → '+lv,n:p.n,tr:I.tr,d:I.t(lv),f:I.f,v:lv<5?'Lv.5: '+p.v:'Lv.5 달성: '+p.v};
 }
@@ -3301,8 +3353,8 @@ function title(view,tab){
  const panel=(name,body)=>`<div class="panel" id="pnl"><div class="box"><h2>${name}<button id="bClose">← 돌아가기</button></h2>${body}</div></div>`;
  let pv='';
  const tabs=(list,cur,attr)=>`<div class="tabs">${list.map(([k,n])=>`<button ${attr}="${k}" class="${k===cur?'on':''}">${n}</button>`).join('')}</div>`;
- if(view==='shop'&&tab==='skin')pv=panel('마도 훈련',tabs([['train','훈련'],['skin','스킨 상점']],tab,'data-st')+`<p class="note" style="margin-bottom:10px">스킨은 한 벌만 입을 수 있어요. 입고 있는 동안 그 속성 주문 피해가 +${SKIN_B*100}% 올라요. 지금 <b class="gold">마력석 ${S.gold}개</b></p>
-  <div class="skins">${ELS.map(k=>{const s=SKINS[k],own=S.skins[k],on=S.skin===k;return`<div class="sk${on?' on':''}" style="--ec:${EL[k].c}"><span class="skp"><img alt="" src="${skinImg(k)}"></span><b>${s.n}</b><span class="note">${EL[k].n} 속성 주문 피해 +${SKIN_B*100}%</span><i>${s.f}</i><button data-sk="${k}" ${!own&&S.gold<SKIN_COST?'disabled':''}>${on?'입고 있음 · 벗기':own?'입기':'구매 · 마력석 '+SKIN_COST}</button></div>`}).join('')}</div>`);
+ if(view==='shop'&&tab==='skin')pv=panel('마도 훈련',tabs([['train','훈련'],['skin','스킨 상점']],tab,'data-st')+`<p class="note" style="margin-bottom:10px">스킨은 한 벌만 입을 수 있어요. 입고 있는 동안 그 속성 주문 피해가 올라요. 산 스킨은 3단계까지 강화할 수 있어요(+10% → 15% → 20%). 강화할 때마다 마법사 둘레에 그 속성 오라가 더해져요. 지금 <b class="gold">마력석 ${S.gold}개</b></p>
+  <div class="skins">${ELS.map(k=>{const s=SKINS[k],own=S.skins[k],on=S.skin===k;return`<div class="sk${on?' on':''}" style="--ec:${EL[k].c}"><span class="skp"><img alt="" src="${skinImg(k)}"></span><b>${s.n}</b><span class="skst">${own?[1,2,3].map(i=>i<=skinLv(k)?'★':'☆').join(''):'&nbsp;'}</span><span class="note">${EL[k].n} 속성 주문 피해 +${SKIN_LV[own?skinLv(k):1]*100}%</span><i>${s.f}</i><button data-sk="${k}" ${!own&&S.gold<SKIN_COST?'disabled':''}>${on?'입고 있음 · 벗기':own?'입기':'구매 · 마력석 '+SKIN_COST}</button>${own?skinLv(k)<3?`<button class="big" data-sku="${k}" ${S.gold<SKIN_UP[skinLv(k)+1]?'disabled':''}>강화 → +${SKIN_LV[skinLv(k)+1]*100}% · 마력석 ${SKIN_UP[skinLv(k)+1]}</button>`:'<span class="skmax">최대 강화</span>':''}</div>`}).join('')}</div>`);
  else if(view==='shop')pv=panel('마도 훈련',tabs([['train','훈련'],['skin','스킨 상점']],'train','data-st')+`<p class="note" style="margin-bottom:10px">판이 끝날 때마다 도달한 웨이브와 잡은 보스만큼 마력석을 받아요. 지금 <b class="gold">마력석 ${S.gold}개</b></p>
   <div class="shop">${META.map(m=>{const lv=S.up[m.k]||0,c=cost(m),mx=lv>=m.max;return`<div class="it${mx?' mx':''}"><div class="mh"><span class="mico"><img alt="" src="${metaIcon(m.k)}"></span><div><b>${m.n}</b><span class="gold" style="font-size:13px">${lv?'현재 '+m.t(lv):'미강화'}</span></div></div><span class="note">${m.d}</span><div class="pips">${Array.from({length:m.max},(_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div><button data-m="${m.k}" ${mx||S.gold<c?'disabled':''}>${mx?'최대':'강화 · 마력석 '+c}</button></div>`}).join('')}</div>`);
  if(view==='prof')pv=panel('모험가',profileHTML());
@@ -3334,6 +3386,7 @@ function title(view,tab){
  scr.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>title('rec',b.dataset.rt));
  scr.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{S.title=S.title===b.dataset.tt?'':b.dataset.tt;save();title('rec','tt')});
  scr.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{if(!colorOK(b.dataset.col))return;S.color=b.dataset.col;S.skin='';save();applyColor();title('rec','wd')});
+ scr.querySelectorAll('[data-sku]').forEach(b=>b.onclick=()=>{const k=b.dataset.sku,l=skinLv(k);if(!S.skins[k]||l>=3||S.gold<SKIN_UP[l+1])return;S.gold-=SKIN_UP[l+1];S.skins[k]=l+1;S.skin=k;sfx('levelup');save();applyColor();title('shop','skin')});
  scr.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;if(!S.skins[k]){if(S.gold<SKIN_COST)return;S.gold-=SKIN_COST;S.skins[k]=1;S.skin=k;sfx('levelup')}else S.skin=S.skin===k?'':k;save();applyColor();title('shop','skin')});
  if(pv){$('#bClose').onclick=()=>title();$('#pnl').onclick=e=>{if(e.target.id==='pnl')title()}}
  scr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=META.find(x=>x.k===b.dataset.m),c=cost(m);if(S.gold>=c){S.gold-=c;S.up[m.k]=(S.up[m.k]||0)+1;save();sfx('levelup');title('shop')}});
@@ -3464,7 +3517,7 @@ function frame(now){
 // ---------- auto update (2026-12-16): the home-screen app looks for a newer index.html and reloads into it ----------
 // BUILD has to change with every release (see CLAUDE.md). Checked at start, whenever the app comes back to the front, and every 5 minutes.
 // On the title screen it reloads at once; during a run it only shows a banner (tap: the run is saved, then it updates).
-const BUILD='2026-12-16b';let updWait=null;
+const BUILD='2026-12-16c';let updWait=null;
 async function checkUpdate(){if(location.protocol==='file:'||updWait)return;
  try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;updWait=m[1];applyUpdate()}catch(e){}}
 function goUpdate(){snapshot();location.replace(location.pathname+'?v='+encodeURIComponent(updWait))}
