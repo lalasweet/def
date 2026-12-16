@@ -533,7 +533,7 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 .tsky .emb i:nth-child(3n){background:#c8a0ff;box-shadow:0 0 6px 2px rgba(170,120,255,.6)}
 @keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-100vh);opacity:0}}
 .menu,.ver{position:relative;z-index:1}
-.ver{position:fixed;right:12px;bottom:8px;font-size:11px;color:#8a7a9a}
+.ver{position:fixed;right:12px;bottom:8px;font:inherit;font-size:11px;color:#8a7a9a;background:none;border:0;padding:4px;cursor:pointer}
 /* music mode toggle under the menu: a small text button */
 .mixbtn{margin-top:12px;background:rgba(20,12,34,.6);border:2px solid #4a3a6a;color:#c8b8e8;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
 .mixbtn b{color:#ffd166}
@@ -623,6 +623,8 @@ const $=s=>document.querySelector(s);
 const cv=$('#cv'),cx=cv.getContext('2d');
 const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
+// release id for auto update: CHANGE IT ON EVERY RELEASE (checkUpdate() compares it with the server's copy)
+const BUILD='2026-12-16e';let updWait=null;
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
@@ -977,7 +979,7 @@ const DIF=[
  {n:'보통',hp:1,lim:100,bt:90,eN:1,late:.7,rw:1,cnt:1,d:'기본 밸런스'},
  {n:'어려움',hp:1.6,lim:90,bt:90,eN:2,rw:1.8,cnt:1.1,aff:2,d:'정예 2마리, 접두어 2개'},
  {n:'악몽',hp:2.5,lim:80,bt:75,eN:2,rw:3,cnt:1.2,aff:2,nm:1,d:'보스가 부하를 계속 소환'},
- {n:'지옥',hp:4,lim:70,bt:60,eN:3,rw:5,cnt:1.3,aff:2,nm:1,hell:1,c2:1,d:'다시 뽑기 불가, 카드 2장, 정예 3마리'},
+ {n:'지옥',hp:4,lim:70,bt:60,eN:3,rw:5,cnt:1.3,aff:2,nm:1,hell:1,d:'다시 뽑기 불가, 정예 3마리'},
  {n:'깊은 악몽',hp:6,lim:65,bt:65,eN:5,rw:7.5,cnt:1.4,aff:3,nm:1,hell:1,sp:1.1,d:'다시 뽑기 불가, 정예 5마리, 접두어 3개, 적이 10% 빨라요'},
  {n:'심연',hp:9,lim:60,bt:60,eN:7,rw:11,cnt:1.5,aff:3,nm:1,hell:1,sp:1.15,abyss:1,d:'다시 뽑기 불가, 정예 7마리, 쓰러진 적이 10% 확률로 그림자로 다시 일어나요'},
 ];
@@ -3114,7 +3116,7 @@ function spellCard(id,lv,evo){
 function cardData(c){
  if(c.t==='bind'){const b=BD[c.id],cd=(b.cd*G.st.cdm).toFixed(1);return{fc:'#ff8ad8',ico:b.a,art:c.id,lvb:'결속',ty:'결속 주문 · '+EL[b.a].n+' + '+EL[b.b].n,n:b.n,tr:'결속. 자동 시전.',d:b.d+'.',cd:cd+'초마다',
   v:(b.pa.includes('개당')?EL[b.a].n+' 주문 ':EL[b.a].n+' 주문 1개마다 ')+b.pa+' · '+(b.pb.includes('개당')?EL[b.b].n+' 주문 ':EL[b.b].n+' 주문 1개마다 ')+b.pb,f:'"두 힘이 하나로 묶인다."'}}
- if(c.t==='gem')return{fc:'#ffd166',ico:'gem',art:'gem',lvb:'+',ty:'보너스',n:'마력 결정',tr:'보너스.',d:'이번 판 모든 피해 +4%',f:'"남은 마력도 버리지 않는다."'};
+ if(c.t==='gem')return{fc:'#ffd166',ico:'gem',art:'gem',lvb:'+',ty:'보너스',n:'마력 결정',tr:'보너스.',d:'이번 판 모든 피해 +2%',f:'"남은 마력도 버리지 않는다."'};
  if(c.t==='relic'){const r=RELIC[c.id];return{fc:'#ffd166',ico:'gem',art:c.id,lvb:'유물',ty:'보스 유물',n:r[0],tr:'유물. 이번 판 내내.',d:r[1],f:r[2]}}
  if(c.t==='new')return Object.assign(spellCard(c.id,1),{lvb:'새',ty:'새 주문 · '+EL[SP[c.id].el].n});
  if(c.t==='up'){const o=spl(c.id);return Object.assign(spellCard(c.id,o.lv+1),{lvb:'Lv.'+(o.lv+1),ty:'강화 Lv.'+o.lv+' → '+(o.lv+1)})}
@@ -3160,7 +3162,10 @@ function openCards(again){
  // a binding that just formed shows its own card first (one card, read it and close)
  if(!Array.isArray(G.bindQ))G.bindQ=[];G.bindQ=G.bindQ.filter(id=>BD[id]);const bnd=!G.startPick&&G.bindQ.length>0;
  const rel=!bnd&&G.relicP>0&&!G.startPick,awk=!bnd&&!rel&&G.awkP>0&&!G.startPick;G.awkMode=awk;
- curCards=bnd?[{t:'bind',id:G.bindQ[0]}]:rel?genRelic():awk?genAwk():genCards();sfx(again?'reroll':bnd||awk||rel?'evo':G.startPick?'pick':'levelup');
+ curCards=bnd?[{t:'bind',id:G.bindQ[0]}]:rel?genRelic():awk?genAwk():genCards();
+ // 2026-12-16: once every spell and passive is maxed, level-ups only offer the mana crystal: take it automatically (+2% per level), no card
+ if(!bnd&&!rel&&!awk&&!G.startPick&&curCards.length===1&&curCards[0].t==='gem'){const n=G.pending;G.gem+=.5*n;G.pending=0;curCards=[];compute();sfx('pick');txt(C,C-70,'마력 결정 +'+2*n+'%','#ffd166',16);
+  if(G.relicP>0||G.awkP>0||G.bindQ.length)return openCards();return}sfx(again?'reroll':bnd||awk||rel?'evo':G.startPick?'pick':'levelup');
  $('#cTitle').textContent=G.startPick?'첫 주문을 고르세요':bnd?'결속 주문 생성!':rel?'보스 유물! 하나를 가져가세요':awk?'각성! 주문 하나를 각성시키세요':'레벨 업! Lv.'+G.lvl;
  $('#cards').innerHTML=curCards.map((c,i)=>cardHTML(cardData(c),i,G.startPick||bnd?[]:newSetsFor(c))).join('');
  const rb=$('#bReroll');rb.textContent=bnd?'확인':'다시 뽑기 ('+G.rerolls+')';rb.disabled=!bnd&&(G.rerolls<=0||G.startPick);rb.style.display=G.D.hell&&!bnd?'none':'';
@@ -3348,7 +3353,7 @@ function skyHTML(){if(skyCache)return skyCache;let s=7;const r=()=>(s=(s*16807)%
  const em=Array.from({length:14},()=>`<i style="left:${(r()*100).toFixed(1)}%;animation-delay:-${(r()*9).toFixed(2)}s;animation-duration:${(7+r()*5).toFixed(2)}s;--dx:${((r()-.5)*80).toFixed(0)}px"></i>`).join('');
  return skyCache=`<div class="tsky"><b class="st1" style="box-shadow:${stars(70)}"></b><b class="st2" style="box-shadow:${stars(40)}"></b><b class="moon"></b><b class="hill far"></b><b class="hill near"></b><div class="emb">${em}</div></div>`}
 function title(view,tab){
- G=null;scr.classList.add('show');$('#tip').style.display='none';if(typeof updWait!=='undefined'&&updWait)return goUpdate();
+ G=null;scr.classList.add('show');$('#tip').style.display='none';if(updWait)return goUpdate();
  const d=DIF[S.di],run=getRun();
  const panel=(name,body)=>`<div class="panel" id="pnl"><div class="box"><h2>${name}<button id="bClose">← 돌아가기</button></h2>${body}</div></div>`;
  let pv='';
@@ -3378,9 +3383,9 @@ function title(view,tab){
   <div class="mrow"><button class="mbtn" id="mShop">${mi('dmg')}<span class="ml">마도 훈련</span></button><button class="mbtn" id="mRec">${mi('relic')}<span class="ml">기록</span></button><button class="mbtn" id="mProf">${mi('gold')}<span class="ml">모험가</span></button><button class="mbtn" id="mHow">${mi('xp')}<span class="ml">도움말</span></button></div>
  </div>
  <button class="mixbtn" id="bMix">♪ 음악 같이 듣기: <b>${S.mix!==0?'켬':'끔'}</b></button>
- <div class="keys">스페이스 일시정지 · 1/2/3 속도 · B 토벌 · ESC 숨기기</div></div></div><div class="ver">v1.0</div>${pv}`;
+ <div class="keys">스페이스 일시정지 · 1/2/3 속도 · B 토벌 · ESC 숨기기</div></div></div><button class="ver" id="bVer" title="눌러서 새 버전 확인">v1.0 · ${BUILD} ⟳</button>${pv}`;
  const diff=k=>{S.di=(S.di+k+DIF.length)%DIF.length;save();title()};
- $('#bMix').onclick=()=>{S.mix=S.mix!==0?0:1;save();iosPlayback();title()};$('#dPrev').onclick=()=>diff(-1);$('#dNext').onclick=()=>diff(1);
+ $('#bVer').onclick=async e=>{const b=e.currentTarget;b.textContent='확인 중…';await checkUpdate();if(!updWait){b.textContent='최신 버전이에요 · '+BUILD;setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),600)}};$('#bMix').onclick=()=>{S.mix=S.mix!==0?0:1;save();iosPlayback();title()};$('#dPrev').onclick=()=>diff(-1);$('#dNext').onclick=()=>diff(1);
  $('#mShop').onclick=()=>title('shop');$('#mProf').onclick=()=>title('prof');$('#mHow').onclick=()=>title('how');$('#mRec').onclick=()=>title('rec');
  scr.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>title('shop',b.dataset.st));
  scr.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>title('rec',b.dataset.rt));
@@ -3517,7 +3522,6 @@ function frame(now){
 // ---------- auto update (2026-12-16): the home-screen app looks for a newer index.html and reloads into it ----------
 // BUILD has to change with every release (see CLAUDE.md). Checked at start, whenever the app comes back to the front, and every 5 minutes.
 // On the title screen it reloads at once; during a run it only shows a banner (tap: the run is saved, then it updates).
-const BUILD='2026-12-16c';let updWait=null;
 async function checkUpdate(){if(location.protocol==='file:'||updWait)return;
  try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;updWait=m[1];applyUpdate()}catch(e){}}
 function goUpdate(){snapshot();location.replace(location.pathname+'?v='+encodeURIComponent(updWait))}
