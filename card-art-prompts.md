@@ -567,6 +567,32 @@ Icon 8 (bottom middle): a lightning bird diving down with its wings folded back,
 Icon 9 (bottom right): a frozen enemy-shaped block of ice exploding in a blast of steam and orange fire, fire and frost.
 ```
 
+## 시트 25: 웨이브 이벤트 9개 (2026-12-17)
+웨이브 4·8·13·17·22·27·32·37·43·47에 고르는 **이벤트 카드** 그림이에요. 파일 이름은 `art/ev_<id>.png`예요. 위쪽 다섯 칸은 저주(붉고 불길하게), 아래 네 칸은 축복(밝고 반가운 느낌)이에요.
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 25`
+
+| 칸 | 그림 | 칸 | 그림 | 칸 | 그림 |
+|---|---|---|---|---|---|
+| 1 | 피의 달 (저주) | 2 | 대군세 (저주) | 3 | 질주의 저주 (저주) |
+| 4 | 정예의 행진 (저주) | 5 | 침묵의 안개 (저주) | 6 | 황금 쥐 (축복) |
+| 7 | 마나 폭주 (축복) | 8 | 별똥비 (축복) | 9 | 원소의 축복 (축복) |
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game event card illustrations of equal size, separated by thin solid black gutters. Never merge illustrations and keep all nine the same size.
+Style for every illustration: pixel art fantasy RPG event card, like a 64x64 pixel image scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading, strong silhouettes, high contrast, readable at small size, a subtle darker vignette at the edges. Each one shows a single dramatic scene or omen on a dark night background. Small monster silhouettes are fine, but no people, no heroes, no faces of humans.
+Do not include any text, letters, numbers, UI frames, card borders or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Illustrations 1 to 5 are curses: ominous, blood red, dark purple and sickly colors. Illustrations 6 to 9 are blessings: bright, hopeful, gold, mint and sky colors.
+Illustration 1 (top left): a huge blood red full moon over a dark hill, red mist rising, glowing red monster eyes in the shadows.
+Illustration 2 (top middle): an endless horde of small dark monster silhouettes pouring over a hill toward the viewer under a stormy sky, torches and spears.
+Illustration 3 (top right): a cursed hourglass shattering, red sand streaming out sideways, speed lines and running monster footprints glowing red.
+Illustration 4 (middle left): a tattered dark war banner with a horned skull emblem planted in the ground, golden glowing armored silhouettes marching behind it.
+Illustration 5 (center): a thick grey-violet fog swallowing a glowing spell rune, the rune fading and cracking, faint ghost wisps.
+Illustration 6 (middle right): a shiny golden rat with a sparkling tail running over a small pile of gold coins and blue mana gems, sparkles everywhere.
+Illustration 7 (bottom left): an overflowing crystal fountain of bright blue and white mana bursting upward, lightning sparks, glowing runes circling it.
+Illustration 8 (bottom middle): a shower of golden shooting stars streaking down from a starry night sky and exploding into light on the ground.
+Illustration 9 (bottom right): eight small glowing elemental orbs (fire, ice, lightning, dark, wind, earth, leaf, light) circling a bright white star in a ring.
+```
+
 ---
 
 ## 시트가 잘 안 나올 때 (같은 대화에서 이어서 말하기)
