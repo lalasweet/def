@@ -621,7 +621,8 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
  .tray{flex-direction:column;align-items:stretch;gap:22px;padding:24px 16px 10px}
  .tray .slots{display:grid;justify-content:start;row-gap:8px}
  .tray #slSp{grid-template-columns:repeat(3,auto)}
- .tray #slBd,.tray #slSe{grid-template-columns:repeat(2,auto)}
+ .tray #slBd{grid-template-columns:repeat(3,auto)}
+ .tray #slSe{grid-template-columns:repeat(2,auto)}
  .tray #slPa{grid-template-columns:repeat(4,auto)}
  .tray #slBd,.tray #slPa,.tray #slSe{padding-left:0;padding-top:14px;border-left:0;border-top:2px solid rgba(122,78,34,.35)}
  .tray #slBd::before,.tray #slPa::before,.tray #slSe::before{left:2px;top:1px}
@@ -669,7 +670,7 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
   </div>
   <div id="hot">
     <div id="sets"></div>
-    <div class="tray"><div class="slots" id="slSp" data-l="주문"></div><div class="slots" id="slBd" data-l="결속" title="결속 칸: 두 속성의 개수 합이 5 이상이면 결속 주문이 생겨요 (가장 센 짝 2개까지)"></div><div class="slots" id="slPa" data-l="패시브"></div><div class="slots" id="slSe" data-l="인장" title="인장 칸 (최대 2개)"></div></div>
+    <div class="tray"><div class="slots" id="slSp" data-l="주문"></div><div class="slots" id="slBd" data-l="결속" title="결속 칸: 두 속성의 개수 합이 5 이상이면 결속 주문이 생겨요 (최대 3개, 한번 생기면 유지되고 칸이 다 차면 더 안 생겨요. 궁극 주문은 예외로 가장 최근 결속 자리를 차지해요)"></div><div class="slots" id="slPa" data-l="패시브"></div><div class="slots" id="slSe" data-l="인장" title="인장 칸 (최대 2개)"></div></div>
   </div>
 </div>
 <div id="tip"></div>
@@ -691,7 +692,7 @@ const cv=$('#cv'),cx=cv.getContext('2d');
 const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
 // release id for auto update: CHANGE IT ON EVERY RELEASE (checkUpdate() compares it with the server's copy)
-const BUILD='2026-12-17r';let updWait=null;
+const BUILD='2026-12-17s';let updWait=null;
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
@@ -812,10 +813,15 @@ const BND=[
  {id:'k_photosyn',m:2.8,a:'light',b:'nature',n:'광합성',cd:6,d:'해바라기가 햇빛을 모아 광선을 쏨. 빛 피해와 독',pa:'광선 +1',pb:'독 +1중첩'}];
 const BD={};for(const d of BND)BD[d.id]=d;
 const bindDesc=d=>d.ult?d.d+'. 그 속성 주문의 레벨·각성만큼 강해짐':d.d+'. '+[[d.a,d.pa],[d.b,d.pb]].map(([e,s])=>EL[e].n+(/^\d/.test(s)?' ':' 1개당 ')+s).join(', ');
-// bindings (2026-12-16): two element counts summing to 5 or more form a binding; the two strongest pairs are active at once
-const BIND_N=5,BIND_MAX=2,ULT_N=7;
+// bindings (2026-12-16): two element counts summing to 5 or more form a binding; up to three are held at once (2026-12-17, see pickBinds)
+const BIND_N=5,BIND_MAX=3,ULT_N=7;
 // an element counted 7 times puts its ultimate first (2026-12-17)
-function bindsOf(c){const u=ELS.filter(e=>c[e]>=ULT_N).map(e=>BD['u_'+e]).filter(Boolean);return[...u,...BND.map((d,i)=>({d,i,s:c[d.a]&&c[d.b]?c[d.a]+c[d.b]:0})).filter(o=>o.s>=BIND_N).sort((p,q)=>q.s-p.s||p.i-q.i).map(o=>o.d)].slice(0,BIND_MAX)}
+function bindsOf(c){const u=ELS.filter(e=>c[e]>=ULT_N).map(e=>BD['u_'+e]).filter(Boolean);return[...u,...BND.map((d,i)=>({d,i,s:c[d.a]&&c[d.b]?c[d.a]+c[d.b]:0})).filter(o=>o.s>=BIND_N).sort((p,q)=>q.s-p.s||p.i-q.i).map(o=>o.d)]}
+// bindings stay once made: the ones already held keep their slots (while their pair still counts), new ones fill empty slots in order,
+// and when all slots are full nothing new comes in. An ultimate is the one exception: it takes the slot of the newest plain binding.
+function pickBinds(c,own){const all=bindsOf(c),ok=new Set(all.map(d=>d.id));own=(own||[]).filter(id=>BD[id]&&ok.has(id));
+ for(const d of all){if(own.includes(d.id))continue;if(own.length<BIND_MAX)own.push(d.id);else if(d.ult){let i=-1;own.forEach((id,j)=>{if(!BD[id].ult)i=j});if(i>=0)own[i]=d.id}}
+ return own.map(id=>BD[id]).sort((p,q)=>(q.ult?1:0)-(p.ult?1:0)).map(d=>d.id)}
 const bindOf=c=>bindsOf(c)[0]||null;
 // card text: trait line, rules text per level (L = damage multiplier), flavor
 const n0=x=>Math.round(x);
@@ -1234,7 +1240,7 @@ const resN=()=>G&&(G.pas.catalyst||0)>=5?3:4;
 const SETN=i=>i<3?i+2:6;
 // resonance tier: 4, 5 and 6 different elements give every element +10/20/30% damage
 const resT=c=>Math.max(0,Math.min(3,ELS.filter(e=>c[e]>=1).length-resN()+1));
-function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=SETN(i))out.push(e+i);const rt=resT(c);if(rt)out.push('reson'+rt);for(const b of bindsOf(c))out.push(b.id);return out}
+function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=SETN(i))out.push(e+i);const rt=resT(c);if(rt)out.push('reson'+rt);if(G)for(const id of pickBinds(c,G.bindOwn))out.push(id);return out}
 function setName(k){if(k.startsWith('reson')){const r=+k.slice(5);return'원소 공명 '+r+'단계: 서로 다른 속성 '+(resN()+r-1)+'개, 모든 속성 피해 +'+r*10+'%'}if(BD[k])return BD[k].n+(BD[k].ult?' (궁극): ':' (결속): ')+bindDesc(BD[k]);const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+SETN(i)+'콤보: '+SETS[e][i]}
 function compute(){
  const p=G.pas,u=S.up,c=counts(G.spells,p),act=activeSets(c);
@@ -1256,7 +1262,7 @@ function compute(){
  st.cards=G.D.c2?2:3+((p.luck||0)>=5?1:0)+(u.card||0);
  st.elD={};for(const e of ELS)st.elD[e]=(1+.12*(p['seal'+e]||0))*(c[e]>=6?1.3:1);if(c.light>=4)st.elD.light*=1.15;if(S.skin&&SKINS[S.skin])st.elD[S.skin]*=1+SKIN_LV[skinLv(S.skin)];
  st.resT=resT(c);if(st.resT)for(const e of ELS)st.elD[e]*=1+.1*st.resT;
- st.binds=bindsOf(c);st.bind=st.binds[0]||null;
+ G.bindOwn=pickBinds(c,G.bindOwn);st.binds=G.bindOwn.map(id=>BD[id]);st.bind=st.binds[0]||null;
  st.burnCap=c.fire>=4?999:5;
  if(G.ev){const k=G.ev.k;if(k==='ev_haste')st.espd*=1.25;if(k==='ev_fog')st.cdm*=1.25;if(k==='ev_surge')st.cdm*=.75;if(k==='ev_bless'&&G.ev.el)st.elD[G.ev.el]*=1.4}
  G.st=st;
@@ -1266,7 +1272,7 @@ const soulMul=()=>1+G.souls*.00025;
 // ---------- run ----------
 function newRun(di){
  G={di,D:DIF[di],wave:0,waveT:0,spawnQ:[],spawnT:0,spawnI:1,en:[],pr:[],fx:[],zones:[],walls:[],movers:[],traps:[],beaconT:0,phx:0,dmg:{},dmgF:{},dmgH:[],dmgHT:0,tailT:0,tailF:0,dl:[],orbA:-Math.PI/2,dir:1,spells:[],pas:{},
-  relics:[],relicP:0,bnt:[0,0,0],bntG:0,groveT:0,sanctT:0,sanctF:0,flags:{},bo:[],bindS:null,bindM:{},bindQ:[],eclT:0,sandT:0,
+  relics:[],relicP:0,bnt:[0,0,0],bntG:0,groveT:0,sanctT:0,sanctF:0,flags:{},bo:[],bindS:null,bindM:{},bindQ:[],bindOwn:[],eclT:0,sandT:0,
   lvl:1,xp:0,need:need(1),pending:S.up.start||0,startPick:true,rerolls:DIF[di].hell?0:1+(S.up.reroll||0),souls:0,gem:0,oc:0,boltT:12,bossT:0,boss:null,bossKills:0,limPen:0,
   stopT:0,stopUsed:false,kills:0,t:0,nextT:-1,lastEl:'fire',over:false,paused:false,cast:0};
  compute();nextWave();
@@ -3116,14 +3122,14 @@ const BFX={
 // which takes the first binding slot. Long cooldown, one huge screen-wide blow; damage per second about one binding.
 // Every cast opens with a cut-in (dark screen, a band in the element colours with the name, speed lines) and its own big set piece.
 const ULT=[
- {id:'u_fire',el:'fire',n:'태양 강림',cd:18,d:'작은 태양이 내려와 4초 동안 트랙 위 모든 적을 태움. 처음에 큰 화염 피해, 이후 매초 화상'},
- {id:'u_frost',el:'frost',n:'절대영도',cd:18,d:'트랙 전체를 3초 동안 얼림(보스는 둔화). 풀릴 때 모든 적이 깨지며 냉기 피해, 언 적은 1.5배'},
- {id:'u_bolt',el:'bolt',n:'뇌신 강림',cd:18,d:'5초 동안 하늘에서 낙뢰가 쏟아짐. 낙뢰마다 주변 2명에게 튕김'},
- {id:'u_dark',el:'dark',n:'종말의 문',cd:20,d:'적이 가장 많은 곳에 검은 문이 4초 동안 열려 주변 적을 끌어당김. 체력 40% 이하인 잡몹은 빨려 들어 즉사(최대 8명), 나머지는 지속 피해, 닫힐 때 폭발'},
- {id:'u_wind',el:'wind',n:'천공의 폭풍',cd:16,d:'3.5초 동안 트랙 전체를 거센 바람이 휘감아 모든 적에게 계속 피해를 주고 뒤로 밀어냄'},
- {id:'u_earth',el:'earth',n:'대륙 붕괴',cd:18,d:'하늘에서 바위가 쏟아지고 트랙 전체가 갈라져 모든 적에게 큰 대지 피해와 2초 기절'},
- {id:'u_nature',el:'nature',n:'세계수 강림',cd:20,d:'마법사 뒤로 세계수가 8초 동안 솟아 매초 모든 적을 묶고 독 2중첩과 자연 피해'},
- {id:'u_light',el:'light',n:'최후의 심판',cd:20,d:'빛나는 거대한 십자가가 떠올라 2.5초 동안 빛기둥을 연달아 퍼부음. 맞은 자리 주변에도 피해, 보스가 아닌 언데드는 즉사'}];
+ {id:'u_fire',el:'fire',n:'태양 강림',cd:14,m:12,d:'작은 태양이 내려와 4초 동안 트랙 위 모든 적을 태움. 처음에 큰 화염 피해, 이후 매초 화상'},
+ {id:'u_frost',el:'frost',n:'절대영도',cd:14,m:6,d:'트랙 전체를 3초 동안 얼림(보스는 둔화). 얼어 있는 동안 계속 냉기 피해, 풀릴 때 모든 적이 깨지며 냉기 피해, 언 적은 1.5배'},
+ {id:'u_bolt',el:'bolt',n:'뇌신 강림',cd:14,m:2,d:'5초 동안 하늘에서 낙뢰가 쏟아짐. 낙뢰마다 주변 2명에게 튕김'},
+ {id:'u_dark',el:'dark',n:'종말의 문',cd:14,m:1.4,d:'적이 가장 많은 곳에 검은 문이 4초 동안 열려 주변 적을 끌어당김. 체력 40% 이하인 잡몹은 빨려 들어 즉사(최대 8명), 나머지는 지속 피해, 닫힐 때 폭발'},
+ {id:'u_wind',el:'wind',n:'천공의 폭풍',cd:14,m:4.5,d:'3.5초 동안 트랙 전체를 거센 바람이 휘감아 모든 적에게 계속 피해를 주고 뒤로 밀어냄'},
+ {id:'u_earth',el:'earth',n:'대륙 붕괴',cd:14,m:7,d:'하늘에서 바위가 쏟아지고 트랙 전체가 갈라져 모든 적에게 큰 대지 피해와 2초 기절. 이어서 여진 5번'},
+ {id:'u_nature',el:'nature',n:'세계수 강림',cd:14,m:2.4,d:'마법사 뒤로 세계수가 8초 동안 솟아 매초 모든 적을 묶고 독 2중첩과 자연 피해'},
+ {id:'u_light',el:'light',n:'최후의 심판',cd:14,m:6,d:'빛나는 거대한 십자가가 떠올라 2.5초 동안 빛기둥을 연달아 퍼부음. 맞은 자리 주변에도 피해, 보스가 아닌 언데드는 즉사'}];
 for(const u of ULT){u.a=u.b=u.el;u.ult=1;u.pa='';BD[u.id]=u}
 // dark / main / bright colour of each element for the cut-in and the auras
 const ULC={fire:['#3a0a04','#ff6a10','#ffd040'],frost:['#0a2a4a','#5ab8ff','#e8ffff'],bolt:['#14143a','#ffe840','#ffffff'],dark:['#14061e','#b048e0','#f0c8ff'],
@@ -3182,7 +3188,7 @@ Object.assign(BCAST,{
    for(const e of targets().slice(0,24))anim('fireHit',e.x,e.y,{d:.45,s:.9});bo({k:'usun',t:4*G.st.dur,tk:.5,dps:10*x.L,rays:[]})}})},
  u_frost(x){ultOpen('frost','절대영도');sfx('icewall');sfx('blizzard');shake(3,.35);G.fx.push({k:'ufwave',t:0,d:.55});
   for(const e of G.en)if(!e.dead){freeze(e,3);slow(e,.6,3)}
-  for(const e of targets().slice(0,24))anim('frostS',e.x,e.y,{d:.35,s:.7});bo({k:'uzero',t:3,dmg:40*x.L})},
+  for(const e of targets().slice(0,24))anim('frostS',e.x,e.y,{d:.35,s:.7});bo({k:'uzero',t:3,dmg:40*x.L,tk:.3})},
  u_bolt(x){ultOpen('bolt','뇌신 강림');sfx('thunder');sfx('overcharge');G.fx.push({k:'uthor',t:0,d:.7,seed:rnd()*1e4|0});shake(5,.5);bo({k:'ustorm',t:5*G.st.dur,zt:.35,n:0,dmg:10*x.L})},
  u_dark(x){const t=densest();if(!t)return;ultOpen('dark','종말의 문');const[px,py]=ptA(t.a);sfx('vacuum');sfx('curse');shake(3,.4);
   bo({k:'ugate',a:t.a,x:px,y:py,r:120*G.st.area,t:4,tk:0,bud:8,dps:4*x.L,boom:15*x.L,eat:[]})},
@@ -3190,12 +3196,18 @@ Object.assign(BCAST,{
  u_earth(x){ultOpen('earth','대륙 붕괴');sfx('rumble');const pts=[];for(let i=0;i<10;i++)pts.push(i/10*TAU+rnd()*.3);bo({k:'uquake',t:2.1,pts,seed:rnd()*1e4|0});
   G.dl.push({t:.55,src:G.bindS,f:()=>{sfx('quakeBig');sfx('boom');shake(8,.9);G.fx.push({k:'wave',t:0,d:.7,c:EL.earth.c});
    for(let i=0;i<14;i++){const[px,py]=ptA(i/14*TAU);G.fx.push({k:'crack',x:px,y:py,t:0,d:1.4,seed:rnd()*1e4|0});anim('dust',px,py+4,{d:.45,s:1.2})}
-   for(const e of G.en.slice())if(!e.dead){hit(e,60*x.L,'earth');if(!e.dead)stun(e,2)}for(const e of targets().slice(0,24))anim('rockHit',e.x,e.y,{d:.45,s:.8})}})},
+   for(const e of G.en.slice())if(!e.dead){hit(e,60*x.L,'earth');if(!e.dead)stun(e,2)}for(const e of targets().slice(0,24))anim('rockHit',e.x,e.y,{d:.45,s:.8})}});
+  // aftershocks keep the ground shaking for two more seconds
+  for(let k=1;k<=5;k++)G.dl.push({t:.55+k*.45,src:G.bindS,f:()=>{sfx('rumble');shake(3,.25);
+   for(const e of G.en.slice())if(!e.dead){hit(e,14*x.L,'earth');if(!e.dead&&rnd()<.35)stun(e,.6)}
+   for(const e of targets().sort(()=>rnd()-.5).slice(0,6)){anim('rockHit',e.x,e.y,{d:.4,s:.6});G.fx.push({k:'crack',x:e.x,y:e.y+4,t:0,d:.9,seed:rnd()*1e4|0})}}})},
  u_nature(x){ultOpen('nature','세계수 강림');sfx('sprout');sfx('bloom');sfx('rumble');shake(3,.5);bo({k:'utree',t:8*G.st.dur,zt:.5,dmg:28*x.L,pk:-9})},
  u_light(x){ultOpen('light','최후의 심판');sfx('judge');bo({k:'ujudge',t:3.7,zt:.8,n:0,dmg:16*x.L})}
 });
 // ---- lingering objects ----
 Object.assign(BUPD,{
+ // the frozen track bites while it holds (2026-12-17: a one-shot ult lost every enemy to the faster spells)
+ uzero(o,dt){o.tk=(o.tk||0)-dt;if(o.tk>0)return;o.tk=.3;for(const e of G.en.slice())if(!e.dead){hit(e,o.dmg*.15,'frost',{dot:1});if(!e.dead&&!e.boss&&e.frzT<.4)freeze(e,.5)}},
  usun(o,dt){o.tk-=dt;if(o.tk>0)return;o.tk=.5;o.rays=targets().sort(()=>rnd()-.5).slice(0,6).map(e=>[e.x,e.y,G.t]);for(const e of G.en.slice())if(!e.dead){hit(e,o.dps*.5,'fire',{dot:1});if(!e.dead&&rnd()<.5)addBurn(e,1)}},
  ustorm(o,dt){o.zt-=dt;if(o.zt>0)return;o.zt=.16;const tg=targets();if(!tg.length)return;const e=tg[rnd()*tg.length|0];o.n++;o.fl=G.t;
   G.fx.push({k:'strike',x:e.x,y:e.y,r:55,t:0,d:.45,c:EL.bolt.c,w:2,seed:rnd()*1e4|0});if(o.n%3===0){sfx('thunder');shake(1.5,.12)}
@@ -3732,7 +3744,7 @@ function setRun(r){if(me()){me().run=r;storeP()}else guestRun=r}
 function snapshot(){
  if(!G||G.over)return;
  const between=!G.boss&&G.nextT>0&&G.wave%10===0;
- setRun({di:G.di,wave:Math.min(50,G.wave+(between?1:0)),lvl:G.lvl,xp:G.xp,pending:G.pending,startPick:G.startPick?1:0,rerolls:G.rerolls,souls:G.souls,gem:G.gem,kills:G.kills,bossKills:G.bossKills,limPen:G.limPen,stopUsed:G.stopUsed?1:0,awkP:G.awkP||0,awkW:G.awkW||0,evW:G.evW||0,relics:G.relics.slice(),relicP:G.relicP||0,bnt:G.bnt.map(v=>v===2?2:0),flags:Object.assign({},G.flags),
+ setRun({di:G.di,wave:Math.min(50,G.wave+(between?1:0)),lvl:G.lvl,xp:G.xp,pending:G.pending,startPick:G.startPick?1:0,rerolls:G.rerolls,souls:G.souls,gem:G.gem,kills:G.kills,bossKills:G.bossKills,limPen:G.limPen,stopUsed:G.stopUsed?1:0,awkP:G.awkP||0,awkW:G.awkW||0,evW:G.evW||0,relics:G.relics.slice(),relicP:G.relicP||0,bnt:G.bnt.map(v=>v===2?2:0),flags:Object.assign({},G.flags),bindOwn:(G.bindOwn||[]).slice(),
   spells:G.spells.map(s=>[s.id,s.lv,s.evo?1:0,s.aw||0]),pas:Object.assign({},G.pas)});
 }
 function resume(){
@@ -3746,7 +3758,7 @@ function resume(){
  else{G.awkW=r.awkW;G.awkP=r.awkP||0}
  G.relics=(r.relics||[]).filter(k=>RELIC[k]);G.relicP=r.relicP||0;G.evW=r.evW||0;
  // a bounty that was still running comes back to the board (the track starts empty)
- G.bnt=[0,1,2].map(i=>Array.isArray(r.bnt)&&r.bnt[i]===2?2:0);G.flags=Object.assign({},r.flags);
+ G.bnt=[0,1,2].map(i=>Array.isArray(r.bnt)&&r.bnt[i]===2?2:0);G.flags=Object.assign({},r.flags);G.bindOwn=Array.isArray(r.bindOwn)?r.bindOwn.filter(id=>BD[id]):[];
  compute();
  Object.assign(G,{en:[],spawnQ:[],fx:[],boss:null,bossT:0,wave:r.wave-1});nextWave();
  renderSide();renderHud();
