@@ -578,6 +578,9 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 .keys{color:#9a88b0}
 @media(max-width:900px){.portal{margin:30px}.logo{font-size:52px;align-items:center}.logo span:last-child{padding-left:0}.sub{display:block;text-align:center}.sub span{display:inline-block}.mright{text-align:center}.mbtns{text-align:left}}
 @media(max-width:600px){.logo{font-size:44px}.mbtn{font-size:18px}.tsky .moon{width:44px;height:44px;right:6vw}}
+/* ultimate in a binding slot */
+.tray #slBd .slot.bd.ult{border-color:#fff0a0!important;box-shadow:0 0 0 2px #ffd040,0 0 14px 4px #ffb020!important;animation:ultglow 1s ease-in-out infinite}
+@keyframes ultglow{50%{box-shadow:0 0 0 3px #fff0a0,0 0 22px 8px #ffd040}}
 /* settings (2026-12-17) */
 #ovSet{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(10,6,3,.74);padding:16px}
 #ovSet.show{display:grid}
@@ -685,7 +688,7 @@ const cv=$('#cv'),cx=cv.getContext('2d');
 const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
 // release id for auto update: CHANGE IT ON EVERY RELEASE (checkUpdate() compares it with the server's copy)
-const BUILD='2026-12-17l';let updWait=null;
+const BUILD='2026-12-17o';let updWait=null;
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
@@ -805,10 +808,11 @@ const BND=[
  {id:'k_rootquake',m:2,a:'earth',b:'nature',n:'거목의 진격',cd:8,d:'거대한 뿌리가 맨 앞 적부터 트랙을 따라 줄지어 솟음. 기절과 속박',pa:'피해 +10%',pb:'속박 +0.15초'},
  {id:'k_photosyn',m:2.8,a:'light',b:'nature',n:'광합성',cd:6,d:'해바라기가 햇빛을 모아 광선을 쏨. 빛 피해와 독',pa:'광선 +1',pb:'독 +1중첩'}];
 const BD={};for(const d of BND)BD[d.id]=d;
-const bindDesc=d=>d.d+'. '+[[d.a,d.pa],[d.b,d.pb]].map(([e,s])=>EL[e].n+(/^\d/.test(s)?' ':' 1개당 ')+s).join(', ');
+const bindDesc=d=>d.ult?d.d+'. 그 속성 주문의 레벨·각성만큼 강해짐':d.d+'. '+[[d.a,d.pa],[d.b,d.pb]].map(([e,s])=>EL[e].n+(/^\d/.test(s)?' ':' 1개당 ')+s).join(', ');
 // bindings (2026-12-16): two element counts summing to 5 or more form a binding; the two strongest pairs are active at once
-const BIND_N=5,BIND_MAX=2;
-function bindsOf(c){return BND.map((d,i)=>({d,i,s:c[d.a]&&c[d.b]?c[d.a]+c[d.b]:0})).filter(o=>o.s>=BIND_N).sort((p,q)=>q.s-p.s||p.i-q.i).slice(0,BIND_MAX).map(o=>o.d)}
+const BIND_N=5,BIND_MAX=2,ULT_N=7;
+// an element counted 7 times puts its ultimate first (2026-12-17)
+function bindsOf(c){const u=ELS.filter(e=>c[e]>=ULT_N).map(e=>BD['u_'+e]).filter(Boolean);return[...u,...BND.map((d,i)=>({d,i,s:c[d.a]&&c[d.b]?c[d.a]+c[d.b]:0})).filter(o=>o.s>=BIND_N).sort((p,q)=>q.s-p.s||p.i-q.i).map(o=>o.d)].slice(0,BIND_MAX)}
 const bindOf=c=>bindsOf(c)[0]||null;
 // card text: trait line, rules text per level (L = damage multiplier), flavor
 const n0=x=>Math.round(x);
@@ -1228,7 +1232,7 @@ const SETN=i=>i<3?i+2:6;
 // resonance tier: 4, 5 and 6 different elements give every element +10/20/30% damage
 const resT=c=>Math.max(0,Math.min(3,ELS.filter(e=>c[e]>=1).length-resN()+1));
 function activeSets(c){const out=[];for(const e of ELS)for(let i=0;i<SETS[e].length;i++)if(c[e]>=SETN(i))out.push(e+i);const rt=resT(c);if(rt)out.push('reson'+rt);for(const b of bindsOf(c))out.push(b.id);return out}
-function setName(k){if(k.startsWith('reson')){const r=+k.slice(5);return'원소 공명 '+r+'단계: 서로 다른 속성 '+(resN()+r-1)+'개, 모든 속성 피해 +'+r*10+'%'}if(BD[k])return BD[k].n+' (결속): '+bindDesc(BD[k]);const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+SETN(i)+'콤보: '+SETS[e][i]}
+function setName(k){if(k.startsWith('reson')){const r=+k.slice(5);return'원소 공명 '+r+'단계: 서로 다른 속성 '+(resN()+r-1)+'개, 모든 속성 피해 +'+r*10+'%'}if(BD[k])return BD[k].n+(BD[k].ult?' (궁극): ':' (결속): ')+bindDesc(BD[k]);const e=k.slice(0,-1),i=+k.slice(-1);return EL[e].n+' '+SETN(i)+'콤보: '+SETS[e][i]}
 function compute(){
  const p=G.pas,u=S.up,c=counts(G.spells,p),act=activeSets(c);
  const st={cnt:c,act,pair:{}};
@@ -1742,6 +1746,8 @@ const SFX={
  boss(){tone('sawtooth',110,55,1,.22);tone('sawtooth',117,58,1,.18);noise('lowpass',400,80,.8,.5)},
  bosskill(){[392,523,659,784,1047].forEach((f,i)=>tone('square',f,f,.16,.12,i*.1))},
  warn(){tone('square',880,880,.08,.1);tone('square',660,660,.08,.1,.12)},
+ // ultimate: a deep boom under a rising bright chord and a long shimmer (2026-12-17)
+ ult(){tone('sawtooth',110,38,.9,.22);noise('lowpass',400,60,1.1,.45,0,{buf:'b'});[262,330,392,523,659,784].forEach((f,i)=>bell(f*2,1.4,.07,.08+i*.07,.6));tone('triangle',523,1046,.6,.08,.1,.5);noise('highpass',4000,9000,.8,.18,.3,{rv:.5})},
  win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone('triangle',f,f,.22,.2,i*.14))},
  lose(){[392,349,311,262].forEach((f,i)=>tone('triangle',f,f*.98,.3,.2,i*.22))},
 };
@@ -3017,7 +3023,7 @@ function bindStep(dt,tick){
  const st=G.st,bl=st.binds||[];if(!G.bo)G.bo=[];if(!G.bindM)G.bindM={};
  // each active binding keeps its own cooldown in G.bindM; G.bindS is the one casting right now (objects it makes remember it as their source)
  for(const b of bl){let s=G.bindM[b.id];
-  if(!s){s=G.bindM[b.id]={id:b.id,t:1.5};txt(C,C-60-(bl.indexOf(b)*22),'결속! '+b.n,'#ff8ad8',20);sfx('evo');
+  if(!s){s=G.bindM[b.id]={id:b.id,t:1.5};txt(C,C-60-(bl.indexOf(b)*22),(b.ult?'궁극! ':'결속! ')+b.n,b.ult?'#ffd040':'#ff8ad8',20);sfx('evo');
    // the first time a binding appears in a run its card pops up (pauses like a level-up); G.flags is saved, so a resume does not show it again
    if(!G.flags['bd_'+b.id]){G.flags['bd_'+b.id]=1;(G.bindQ||(G.bindQ=[])).push(b.id)}continue}
   s.t-=tick;if(s.t<=0){if(targets().length){const c=st.cnt,x={L:bindL(b)*(b.m||1),na:c[b.a],nb:c[b.b]};G.bindS=s;withSrc(s,()=>BCAST[b.id](x));s.t=b.cd*st.cdm;G.cast=.25}else s.t=0}}
@@ -3103,6 +3109,201 @@ const BFX={
   if(k>.35&&k<.75){const p=(k-.35)/.4;bx.globalAlpha=1-p;ellRing(x,y-SUNF.height+5,2+p*10,LIGHT4)}}
 };
 // layer 0 ground, 1 air; 2 is the full-screen overlay (sandstorm, eclipse) drawn after the effects
+// ---------- ultimate spells (2026-12-17): one element counted 7 times (five spells + seal Lv.5 + skin ★★★) unlocks its ultimate,
+// which takes the first binding slot. Long cooldown, one huge screen-wide blow; damage per second about one binding.
+// Every cast opens with a cut-in (dark screen, a band in the element colours with the name, speed lines) and its own big set piece.
+const ULT=[
+ {id:'u_fire',el:'fire',n:'태양 강림',cd:18,d:'작은 태양이 내려와 4초 동안 트랙 위 모든 적을 태움. 처음에 큰 화염 피해, 이후 매초 화상'},
+ {id:'u_frost',el:'frost',n:'절대영도',cd:18,d:'트랙 전체를 3초 동안 얼림(보스는 둔화). 풀릴 때 모든 적이 깨지며 냉기 피해, 언 적은 1.5배'},
+ {id:'u_bolt',el:'bolt',n:'뇌신 강림',cd:18,d:'5초 동안 하늘에서 낙뢰가 쏟아짐. 낙뢰마다 주변 2명에게 튕김'},
+ {id:'u_dark',el:'dark',n:'종말의 문',cd:20,d:'적이 가장 많은 곳에 검은 문이 4초 동안 열려 주변 적을 끌어당김. 잡몹은 빨려 들어 즉사(최대 8명), 보스·정예는 지속 피해, 닫힐 때 폭발'},
+ {id:'u_wind',el:'wind',n:'천공의 폭풍',cd:16,d:'거대한 태풍이 트랙을 거슬러 한 바퀴 돌며 닿은 적에게 큰 피해를 주고 크게 밀쳐냄'},
+ {id:'u_earth',el:'earth',n:'대륙 붕괴',cd:18,d:'하늘에서 바위가 쏟아지고 트랙 전체가 갈라져 모든 적에게 큰 대지 피해와 2초 기절'},
+ {id:'u_nature',el:'nature',n:'세계수 강림',cd:20,d:'마법사 뒤로 세계수가 8초 동안 솟아 매초 모든 적을 묶고 독 2중첩과 자연 피해'},
+ {id:'u_light',el:'light',n:'최후의 심판',cd:20,d:'하늘에 심판의 고리가 열리고 모든 적에게 빛기둥. 보스가 아닌 언데드는 즉사'}];
+for(const u of ULT){u.a=u.b=u.el;u.ult=1;u.pa='';BD[u.id]=u}
+// dark / main / bright colour of each element for the cut-in and the auras
+const ULC={fire:['#3a0a04','#ff6a10','#ffd040'],frost:['#0a2a4a','#5ab8ff','#e8ffff'],bolt:['#14143a','#ffe840','#ffffff'],dark:['#14061e','#b048e0','#f0c8ff'],
+ wind:['#0a3a30','#5ad8b0','#e0fff4'],earth:['#2a1608','#d08040','#ffd090'],nature:['#0e2a10','#7ccf5a','#f0ffd0'],light:['#3a2a08','#ffd84a','#ffffff']};
+function ultOpen(el,n){const c=ULC[el];G.fx.push({k:'ucut',el,t:0,d:1.15});txt(C,C+8,n+'!',c[2],30);sfx('ult');shake(2,.3)}
+// a world tree: flared roots, a twisting trunk, a huge layered crown with pink and gold blossoms
+const WTREE=pxBake(52,60,(set)=>{
+ const tr=['#2a160a','#4a2a14','#6e4220','#9a6232','#c08a4e'];
+ for(let y=26;y<60;y++){const k=(y-26)/34,w=3.2+k*k*7,cx=26+Math.sin(y*.22)*1.6;
+  for(let x=Math.floor(cx-w);x<=Math.ceil(cx+w);x++){const u=(x-cx)/w;if(Math.abs(u)>1)continue;let l=3-(u+1)*1.6+(hash(x,y>>1,3)-.5)*.8;if(Math.abs(Math.sin(x*1.3+y*.15))<.12)l-=1.2;set(x,y,tr[Math.max(0,Math.min(4,Math.round(l)))])}}
+ // roots spreading over the ground and boughs into the crown
+ const out=[],r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+ for(const[a,len]of[[Math.PI*.92,14],[Math.PI*.08,14],[Math.PI*.75,9],[Math.PI*.25,9]])pxBranch(out,26,56,a,len,2.2,0,r);
+ for(const[a,len]of[[-Math.PI*.82,12],[-Math.PI*.18,12],[-Math.PI*.5,10]])pxBranch(out,26,30,a,len,2.4,1,r);
+ for(const p of out)pxStroke(set,p,tr.slice(1));
+ const G7=['#0c2e1a','#14432a','#1f5e34','#2e7d3c','#46a446','#7cd05a','#c4f08a'];
+ const L=[[26,15,13],[12,20,9],[40,20,9],[16,9,9],[36,9,9],[26,5,8],[6,27,6],[46,27,6],[18,24,9],[34,24,9],[26,22,9]];
+ L.forEach(([cx,cy,rr],li)=>pxBlob(set,cx,cy,rr,rr*.86,G7,li,.45,.62));
+ // blossoms: pink with gold hearts, and glowing gold fruits
+ for(let i=0;i<26;i++){const a=hash(i,5)*TAU,d=Math.sqrt(hash(i,6)),[cx,cy,rr]=L[i%L.length],x=cx+Math.cos(a)*rr*.8*d,y=cy+Math.sin(a)*rr*.7*d;
+  if(i%3){set(x,y,'#ffd0e8');set(x-1,y,'#ff8ac0');set(x+1,y,'#ff8ac0');set(x,y-1,'#ff8ac0');set(x,y+1,'#d05a90');set(x,y,'#fff6b0')}else{set(x,y,'#fff6b0');set(x+1,y,'#ffd84a');set(x,y+1,'#c89a20')}}
+});
+// ---- casts ----
+Object.assign(BCAST,{
+ u_fire(x){ultOpen('fire','태양 강림');G.fx.push({k:'usunF',t:0,d:.7});sfx('meteor');
+  G.dl.push({t:.65,src:G.bindS,f:()=>{sfx('boom');sfx('flamewave');sfx('quakeBig');shake(6,.6);G.fx.push({k:'ufring',t:0,d:.9});
+   for(const e of G.en.slice())if(!e.dead){hit(e,45*x.L,'fire');if(!e.dead)addBurn(e,3)}
+   for(const e of targets().slice(0,24))anim('fireHit',e.x,e.y,{d:.45,s:.9});bo({k:'usun',t:4*G.st.dur,tk:.5,dps:10*x.L,rays:[]})}})},
+ u_frost(x){ultOpen('frost','절대영도');sfx('icewall');sfx('blizzard');shake(3,.35);G.fx.push({k:'ufwave',t:0,d:.55});
+  for(const e of G.en)if(!e.dead){freeze(e,3);slow(e,.6,3)}
+  for(const e of targets().slice(0,24))anim('frostS',e.x,e.y,{d:.35,s:.7});bo({k:'uzero',t:3,dmg:40*x.L})},
+ u_bolt(x){ultOpen('bolt','뇌신 강림');sfx('thunder');sfx('overcharge');G.fx.push({k:'uthor',t:0,d:.7,seed:rnd()*1e4|0});shake(5,.5);bo({k:'ustorm',t:5*G.st.dur,zt:.35,n:0,dmg:10*x.L})},
+ u_dark(x){const t=densest();if(!t)return;ultOpen('dark','종말의 문');const[px,py]=ptA(t.a);sfx('vacuum');sfx('curse');shake(3,.4);
+  bo({k:'ugate',a:t.a,x:px,y:py,r:120*G.st.area,t:4,tk:0,bud:8,dps:10*x.L,boom:60*x.L,eat:[]})},
+ u_wind(x){const f=fronts(1)[0];if(!f)return;ultOpen('wind','천공의 폭풍');const v=2.4;sfx('tornado');sfx('gust');shake(3,.4);
+  bo({k:'uwind',a:f.a,v,t:TAU/v,r:46*G.st.area,dmg:40*x.L,kb:45,hit:{},x:f.x,y:f.y})},
+ u_earth(x){ultOpen('earth','대륙 붕괴');sfx('rumble');const pts=[];for(let i=0;i<10;i++)pts.push(i/10*TAU+rnd()*.3);bo({k:'uquake',t:2.1,pts,seed:rnd()*1e4|0});
+  G.dl.push({t:.55,src:G.bindS,f:()=>{sfx('quakeBig');sfx('boom');shake(8,.9);G.fx.push({k:'wave',t:0,d:.7,c:EL.earth.c});
+   for(let i=0;i<14;i++){const[px,py]=ptA(i/14*TAU);G.fx.push({k:'crack',x:px,y:py,t:0,d:1.4,seed:rnd()*1e4|0});anim('dust',px,py+4,{d:.45,s:1.2})}
+   for(const e of G.en.slice())if(!e.dead){hit(e,60*x.L,'earth');if(!e.dead)stun(e,2)}for(const e of targets().slice(0,24))anim('rockHit',e.x,e.y,{d:.45,s:.8})}})},
+ u_nature(x){ultOpen('nature','세계수 강림');sfx('sprout');sfx('bloom');sfx('rumble');shake(3,.5);bo({k:'utree',t:8*G.st.dur,zt:.5,dmg:12*x.L,pk:-9})},
+ u_light(x){ultOpen('light','최후의 심판');sfx('judge');bo({k:'ujudge',t:1.8});
+  G.dl.push({t:.75,src:G.bindS,f:()=>{G.fx.push({k:'uflash',t:0,d:.6});G.fx.push({k:'wave',t:0,d:.7,c:EL.light.c,holy:1});sfx('smite');sfx('boom');shake(4,.45);let n=0;
+   for(const e of G.en.slice()){if(e.dead)continue;if(n++<30)G.fx.push({k:'beam',x:e.x,y:e.y,t:-n*.012,d:.55,w:2,seed:rnd()*1e4|0});
+    if(!e.boss&&EN[e.type]&&EN[e.type].und){anim('lightBig',e.x,e.y,{d:.45,s:.9});hit(e,e.hp+1,'light',{raw:1,np:1})}else hit(e,45*x.L,'light',{pierce:1})}}})}
+});
+// ---- lingering objects ----
+Object.assign(BUPD,{
+ usun(o,dt){o.tk-=dt;if(o.tk>0)return;o.tk=.5;o.rays=targets().sort(()=>rnd()-.5).slice(0,6).map(e=>[e.x,e.y,G.t]);for(const e of G.en.slice())if(!e.dead){hit(e,o.dps*.5,'fire',{dot:1});if(!e.dead&&rnd()<.5)addBurn(e,1)}},
+ ustorm(o,dt){o.zt-=dt;if(o.zt>0)return;o.zt=.16;const tg=targets();if(!tg.length)return;const e=tg[rnd()*tg.length|0];o.n++;o.fl=G.t;
+  G.fx.push({k:'strike',x:e.x,y:e.y,r:55,t:0,d:.45,c:EL.bolt.c,w:2,seed:rnd()*1e4|0});if(o.n%3===0){sfx('thunder');shake(1.5,.12)}
+  hit(e,o.dmg,'bolt');for(const t of nearest(e.x,e.y,2,90*G.st.area,e)){line([[e.x,e.y],[t.x,t.y]],EL.bolt.c,.16);hit(t,o.dmg*.5,'bolt',{np:1})}},
+ ugate(o,dt){o.eat=o.eat.filter(q=>G.t-q.t<.6);
+  for(const e of G.en){if(e.dead||e.boss||(e.x-o.x)**2+(e.y-o.y)**2>o.r*o.r)continue;const da=angDiff(o.a,e.a)*Math.min(1,3*dt);e.a+=da;e.dist=Math.max(0,e.dist+da*G.dir*R);setPos(e);e.vacT=Math.max(e.vacT||0,.15)}
+  o.tk-=dt;if(o.tk>0)return;o.tk=.25;for(const e of inR(o,o.r*.45,1)){
+   if(!e.boss&&!e.elite&&!e.bounty&&o.bud>0){o.bud--;o.eat.push({x:e.x,y:e.y,t:G.t});sfx('gulp');hit(e,e.hp+1,'dark',{raw:1,np:1})}else hit(e,o.dps*.25,'dark',{dot:1})}},
+ uwind(o,dt){o.a-=G.dir*o.v*dt;[o.x,o.y]=ptA(o.a);for(const e of inR(o,o.r,1)){if(o.hit[e.id])continue;o.hit[e.id]=1;hit(e,o.dmg,'wind');knock(e,o.kb);anim('windHit',e.x,e.y,{d:.35,s:.8})}},
+ utree(o,dt){o.zt-=dt;if(o.zt>0)return;o.zt=1;o.pk=G.t;sfx('sprout');for(const e of G.en.slice())if(!e.dead){rootE(e,1.2);addVenom(e,2);hit(e,o.dmg,'nature')}
+  for(const e of targets().slice(0,14))anim('leafHit',e.x,e.y,{d:.4,s:.7})}
+});
+Object.assign(BEND,{
+ uzero(o){sfx('shatter');sfx('boom');shake(5,.45);G.fx.push({k:'ushat',t:0,d:.9,seed:rnd()*1e4|0});let n=0;for(const e of G.en.slice()){if(e.dead)continue;if(n++<24)anim('frost',e.x,e.y,{d:.45,s:.8});hit(e,o.dmg*(e.frzT>0?1.5:1),'frost')}},
+ ugate(o){sfx('boom');sfx('quakeBig');shake(6,.5);anim('dark',o.x,o.y,{d:.55,s:2.8});G.fx.push({k:'uimp',x:o.x,y:o.y,t:0,d:.8});G.fx.push({k:'boom',x:o.x,y:o.y,r:o.r,c:'#b07cff',t:0,d:.45});aoe(o.x,o.y,o.r,o.boom,'dark')}
+});
+// ---- pixel helpers for the set pieces ----
+function uSun(x,y,r,t,al){bgGlow(x,y,r*2.6,'#ff9a30',.45*al);
+ for(let i=0;i<24;i++){const a=i/24*TAU+t*.7,l=r+4+hash(i,t*10|0)*7+(i%2?4:0);bx.globalAlpha=al;bx.fillStyle=i%2?'#ffd040':'#fff0a0';seg(x+Math.cos(a)*(r-1),y+Math.sin(a)*(r-1),x+Math.cos(a)*l,y+Math.sin(a)*l)}
+ // flame tongues licking outward round the rim
+ const F=FXS.flameS;for(let i=0;i<10;i++){const a=i/10*TAU-t*1.2;stamp(F[((t*12|0)+i)%F.length],x+Math.cos(a)*(r+2),y+Math.sin(a)*(r+2),.8,a+Math.PI/2,al)}
+ bx.globalAlpha=al;disc(x,y,r,['#c02a08','#ff6a10'],t*10|0,1);disc(x,y,r*.78,['#ff9a30','#ffd040'],t*10+1|0,1);disc(x,y,r*.5,['#fff0a0','#ffffff'],2,1);ring(x,y,r+1,'#7a1a04');
+ // sunspots that drift
+ bx.fillStyle='#c02a08';for(let i=0;i<3;i++){const a=hash(i,9)*TAU+t*.3;bx.fillRect(Math.round(x+Math.cos(a)*r*.55),Math.round(y+Math.sin(a)*r*.55),2,1)}}
+function uVig(c,a){bx.fillStyle=c;for(let i=0;i<10;i++){bx.globalAlpha=a*(1-i/10)*(1-i/10);const d=i*3;bx.fillRect(0,d,BW,3);bx.fillRect(0,BW-d-3,BW,3);bx.fillRect(d,0,3,BW);bx.fillRect(BW-d-3,0,3,BW)}bx.globalAlpha=1}
+function uFlake(x,y,R,rot,c1,c2){for(let k=0;k<6;k++){const a=rot+k/6*TAU,ex=x+Math.cos(a)*R,ey=y+Math.sin(a)*R;bx.fillStyle=c1;seg(x,y,ex,ey);
+  for(const f of[.45,.72]){const bx0=x+Math.cos(a)*R*f,by0=y+Math.sin(a)*R*f,l=R*(f<.5?.3:.22);for(const s of[-1,1]){const b=a+s*.75;seg(bx0,by0,bx0+Math.cos(b)*l,by0+Math.sin(b)*l)}}
+  bx.fillStyle=c2;bx.fillRect(Math.round(ex)-1,Math.round(ey)-1,2,2)}bx.fillStyle=c2;bx.fillRect(Math.round(x)-1,Math.round(y)-1,3,3)}
+function uTrackPts(n,off=0){const l=[];for(let i=0;i<n;i++){const a=i/n*TAU+off;l.push([BC+Math.cos(a)*BR,BC+Math.sin(a)*BR,a,i])}return l}
+// ---- drawing of the lingering objects ----
+Object.assign(BDRAW,{
+ usun:[1,(o,t,al)=>{bx.globalAlpha=al*(.12+.04*Math.sin(t*8));bx.fillStyle='#ff6a10';bx.fillRect(0,0,BW,BW);uVig('#7a1a04',al*.55);
+  // flames all along the track, scorched ground glow
+  const F=FXS.flame;for(const[x,y,a,i]of uTrackPts(22,t*.15)){bgGlow(x,y,7,'#ff9a30',.25*al);stamp(F[((t*10|0)+i*2)%F.length],x+(hash(i,4)-.5)*10,y-8,.85+hash(i,5)*.35,0,al)}
+  // fire rays from the sun to its latest victims
+  for(const[x,y,t0]of o.rays){const k=(G.t-t0)/.35;if(k>=1)continue;bx.globalAlpha=al*(1-k);bx.fillStyle='#ffd040';seg(BC,BC-52,x/PS,y/PS);bx.fillStyle='#ff6a10';seg(BC+1,BC-52,x/PS+1,y/PS)}
+  uSun(BC,BC-52,15+Math.sin(t*6)*1.2,t,al);
+  for(let i=0;i<40;i++){const ph=(t*.6+hash(i,3))%1,x=hash(i,4)*BW+Math.sin(t*2+i)*3;bx.globalAlpha=al*(1-ph);bx.fillStyle=i%3?'#ff9a30':'#ffd040';P(x,BW-ph*BW*1.1)}}],
+ uzero:[1,(o,t,al)=>{const g=Math.min(1,(o.max-o.t)/.3);bx.globalAlpha=al*.22;bx.fillStyle='#8fd8ff';bx.fillRect(0,0,BW,BW);uVig('#e8ffff',al*.8);
+  // a ring of ice crystals bursting out of the whole track
+  for(const[x,y,a,i]of uTrackPts(40)){const sc=Math.max(.2,g*(1.3+hash(i,2)*.9)),sh=Math.sin(t*20+i)*(o.t<.4?1:0),io=i%2?-11:11;stamp(i%3?SPIKE:SPIKE_S,x+Math.cos(a)*io+sh,y+Math.sin(a)*io-SPIKE.height*sc/2+3,sc,0,al)}
+  // the giant snowflake sigil turning over the field
+  bgGlow(BC,BC,38,'#bfefff',.3*al);bx.globalAlpha=al*.85;uFlake(BC,BC,46*g,t*.4,'#bfefff','#ffffff');bx.globalAlpha=al*.6;uFlake(BC,BC,30*g,-t*.6,'#8fd8ff','#ffffff');
+  bx.globalAlpha=al;for(const rr of[BR-16,BR+16])for(let a=0;a<TAU;a+=.035){bx.fillStyle=((a*30|0)+(t*8|0))%5?'#bfefff':'#ffffff';P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}
+  for(let i=0;i<46;i++){const ph=(t*.25+hash(i,7))%1;bx.globalAlpha=al*.9;if(i%6===0)stamp(FLAKE,hash(i,8)*BW+Math.sin(t+i)*6,ph*BW);else{bx.fillStyle='#ffffff';P(hash(i,8)*BW+Math.sin(t*2+i)*4,ph*BW)}}}],
+ ustorm:[1,(o,t,al)=>{const fl=G.t-(o.fl||-9)<.06;bx.globalAlpha=al*.42;bx.fillStyle='#06061a';bx.fillRect(0,0,BW,BW);if(fl){bx.globalAlpha=al*.13;bx.fillStyle='#fff8c0';bx.fillRect(0,0,BW,BW)}uVig('#000010',al*.7);
+  // the storm eye: cloud banks wheeling round a glowing core, lightning crawling inside
+  const ex=BC,ey=16;for(let i=0;i<26;i++){const a=hash(i,1)*TAU+t*(.5+hash(i,2)*.4),d=12+hash(i,3)*36;bx.globalAlpha=al;disc(ex+Math.cos(a)*d*1.4,ey+Math.sin(a)*d*.45,5+hash(i,4)*6,['#14142a','#22223e','#34345a'],i,1)}
+  bgGlow(ex,ey+2,16,'#ffe840',(.25+(fl?.3:0))*al);const sd=(t*20|0);bx.globalAlpha=al;for(let j=0;j<3;j++){const a=hash(j,sd)*TAU;boltDraw(boltPath([ex,ey],[ex+Math.cos(a)*34,ey+Math.sin(a)*10],sd+j,3,5),1,BOLT4,sd+j,1)}
+  // sparks crawling along the track
+  for(let j=0;j<3;j++){const a=hash(j,sd,9)*TAU,b=a+.25;boltDraw(boltPath([BC+Math.cos(a)*BR,BC+Math.sin(a)*BR],[BC+Math.cos(b)*BR,BC+Math.sin(b)*BR],sd+j*3,3,5),0,BOLT4,sd+j*3,0)}
+  for(let i=0;i<50;i++){const ph=(t*2.4+hash(i,5))%1;bx.globalAlpha=al*.5;bx.fillStyle='#9aa8ff';const x=hash(i,6)*BW+ph*14;seg(x,ph*BW,x+2,ph*BW+5)}}],
+ ugate:[0,(o,t,al,fr)=>{const x=o.x/PS,y=o.y/PS,g=Math.min(1,(o.max-o.t)/.45)*(o.t<.3?o.t/.3:1);bx.globalAlpha=al*.3;bx.fillStyle='#0a0414';bx.fillRect(0,0,BW,BW);uVig('#2a0a40',al*.9);
+  // the ground darkens round the gate
+  bx.globalAlpha=al*.75;disc(x,y,o.r/PS*.75,['#0a0414','#1a0828','#2a0a40'],o.x|0,.7);
+  // purple tendrils reaching for whoever is near
+  bx.globalAlpha=al;let n=0;for(const e of G.en){if(e.dead||n>=7||(e.x-o.x)**2+(e.y-o.y)**2>o.r*o.r)continue;n++;const ex=e.x/PS,ey=e.y/PS,mx=(x+ex)/2+Math.sin(t*6+n)*6,my=(y-14+ey)/2+Math.cos(t*5+n)*5;
+   for(let k=0;k<=16;k++){const u=k/16,px=(1-u)*(1-u)*x+2*(1-u)*u*mx+u*u*ex,py=(1-u)*(1-u)*(y-24)+2*(1-u)*u*my+u*u*ey;bx.fillStyle=OL;bx.fillRect(Math.round(px)-1,Math.round(py)-1,3,3);bx.fillStyle=k%4?'#7a3ab0':'#e8a0ff';bx.fillRect(Math.round(px),Math.round(py),k<10?2:1,k<10?2:1)}}
+  // the gate: a jagged violet ellipse, a black throat, a spiral pulling in
+  const rx=21*g,ry=32*g,cy=y-24;bgGlow(x,cy,38*g,'#b048e0',.45*al);
+  for(let v=-Math.ceil(ry)-3;v<=ry+3;v++)for(let u=-Math.ceil(rx)-3;u<=rx+3;u++){const d=Math.hypot(u/rx,v/ry),ang=Math.atan2(v,u),jag=1+.12*Math.sin(ang*9+t*6)+.06*hash(u,v,fr);
+   if(d>jag+.14)continue;bx.fillStyle=d>jag?'#e8a0ff':d>jag-.14?'#7a3ab0':d>.6?'#14061e':'#000000';bx.fillRect(Math.round(x+u),Math.round(cy+v),1,1)}
+  for(let i=0;i<22;i++){const ph=(t*1.3+hash(i,2))%1,a=hash(i,3)*TAU+ph*7,d=(1-ph)*rx*1.6;bx.globalAlpha=al*Math.min(1,ph*3);bx.fillStyle=i%3?'#c890ff':'#ffffff';P(x+Math.cos(a)*d,cy+Math.sin(a)*d*1.5)}
+  bx.globalAlpha=al;for(let i=0;i<14;i++){const a=i/14*TAU+t*1.2;bx.fillStyle=i%2?'#ff80ff':'#b048e0';bx.fillRect(Math.round(x+Math.cos(a)*(rx+6)),Math.round(cy+Math.sin(a)*(ry+6)),2,2)}
+  // the ones it swallowed: a streak flying into the throat
+  for(const q of o.eat){const k=(G.t-q.t)/.6,px=q.x/PS+(x-q.x/PS)*k,py=q.y/PS+(cy-q.y/PS)*k;bx.globalAlpha=1-k;bx.fillStyle='#f0c8ff';bx.fillRect(Math.round(px)-1,Math.round(py)-1,3,3)}}],
+ uwind:[1,(o,t,al)=>{const x=o.x/PS,y=o.y/PS,F=FXS.tornado,sc=o.r/20;
+  // the whole sky is pulled round with it
+  bx.globalAlpha=al*.08;bx.fillStyle='#5ad8b0';bx.fillRect(0,0,BW,BW);
+  for(let i=0;i<34;i++){const rr=30+hash(i,1)*100,a0=hash(i,2)*TAU-t*G.dir*(1.4+hash(i,3)),len=.35+hash(i,4)*.3;bx.globalAlpha=al*(.35+.35*hash(i,5));bx.fillStyle=i%3?'#bfffe8':'#ffffff';
+   for(let k=0;k<12;k++){const a=a0+G.dir*k*len/12;P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}}
+  bx.globalAlpha=al;bgGlow(x,y-30,30,'#5ad8b0',.25*al);bx.fillStyle='rgba(0,0,0,.35)';bx.fillRect(Math.round(x-16),Math.round(y+2),32,4);
+  // dust ring at its foot, the huge funnel, debris whirling round it
+  for(let i=0;i<20;i++){const a=i/20*TAU+t*9;bx.fillStyle=i%2?'#c8a070':'#e8d0a0';P(x+Math.cos(a)*(14+Math.sin(t*5+i)*2),y+2+Math.sin(a)*4)}
+  stamp(F[(t*16|0)%F.length],x,y-F[0].height*sc/2+6,sc);
+  for(let i=0;i<14;i++){const ph=(t*1.2+hash(i,9))%1,a=t*7+i*.9,rr=10+ph*24;bx.globalAlpha=al*(1-ph*.6);bx.fillStyle=i%3===0?'#7cd05a':i%3===1?'#8a6a4a':'#ffffff';bx.fillRect(Math.round(x+Math.cos(a)*rr),Math.round(y-ph*F[0].height*sc+Math.sin(a)*4),2,i%3===1?2:1)}}],
+ uquake:[1,(o,t,al)=>{const age=o.max-o.t;
+  // boulders fall from the sky first, then the track splits: magma glows in two rings, rock spires burst up and sink
+  if(age<.6)for(const a of o.pts){const k=age/.55,[tx,ty]=ptA(a),gx=tx/PS,gy=ty/PS,x=gx+30*(1-k),y=gy-130*(1-k);if(k>1)continue;
+   bx.globalAlpha=.5;ellRing(gx,gy,8*(1-k)+3,['#2a1608','#d08040','#ffd090']);bx.globalAlpha=1;for(let i=6;i>=1;i--){bx.globalAlpha=(1-i/7)*.7;disc(x+i*2.2,y-i*9,3.5-i*.3,['#c8a070','#e8d0a0'],i)}bx.globalAlpha=1;stamp(ROCK,x,y,1.6,t*9)}
+  if(age>=.55){const k=Math.min(1,(age-.55)/.2),fade=Math.min(1,o.t/.5);bx.globalAlpha=fade*.14;bx.fillStyle='#d08040';bx.fillRect(0,0,BW,BW);uVig('#2a1608',fade*.8);
+   for(const rr of[BR-13,BR+13])for(let a=0;a<TAU;a+=.025){const h=hash(a*40|0,o.seed);if(h<.25)continue;bx.globalAlpha=fade*(.6+.4*Math.sin(t*10+a*9));bx.fillStyle=h>.8?'#ffd040':h>.5?'#ff6a10':'#b02a08';const w=Math.sin(a*17)*2;P(BC+Math.cos(a)*(rr+w),BC+Math.sin(a)*(rr+w))}
+   for(const[x,y,a,i]of uTrackPts(26,.1)){const up=Math.min(k,o.t/.6),sc=Math.max(.2,up*(1.7+hash(i,3)*1.3)),io=(hash(i,4)-.5)*22;bx.globalAlpha=1;stamp(STAKE_S,x+Math.cos(a)*io,y+Math.sin(a)*io-STAKE_S.height*sc/2+2,sc)}
+   for(let i=0;i<40;i++){const ph=((age-.55)*1.3+hash(i,6)*.3);if(ph>1)continue;const a=hash(i,7)*TAU,x=BC+Math.cos(a)*(BR+(hash(i,8)-.5)*30),y=BC+Math.sin(a)*(BR+(hash(i,8)-.5)*30)-ph*40+ph*ph*50;bx.globalAlpha=1-ph;bx.fillStyle=i%3?'#8a5a2e':'#c8a070';bx.fillRect(Math.round(x),Math.round(y),2,2)}}}],
+ utree:[0,(o,t,al)=>{const age=o.max-o.t,gr=Math.min(1,age/.7),s=1.75*Math.max(.15,gr<1?gr*1.08:1+Math.sin(t*1.5)*.015),x=BC,y=BC+14;
+  bx.globalAlpha=al*.12;bx.fillStyle='#7cd05a';bx.fillRect(0,0,BW,BW);uVig('#0e2a10',al*.7);
+  // a magic circle on the ground, a breathing green aura, the tree rising with a shake
+  bx.globalAlpha=al;for(let i=0;i<48;i++){const a=i/48*TAU+t*.4;bx.fillStyle=i%4?'#3f8a2e':'#c4f08a';P(x+Math.cos(a)*44,y+Math.sin(a)*16);P(x+Math.cos(a)*40,y+Math.sin(a)*14.5)}for(let i=0;i<8;i++){const a=i/8*TAU-t*.6;bx.fillStyle='#e8ffd0';bx.fillRect(Math.round(x+Math.cos(a)*22),Math.round(y+Math.sin(a)*8),2,1)}
+  bgGlow(x,y-30*s,24*s,'#9aff7a',(.3+.1*Math.sin(t*3))*al);stamp(WTREE,x+(gr<1?Math.sin(t*60)*1:0),y-WTREE.height*s/2,s,0,al);
+  // the pulse each second: a green wave racing to the track and vines bursting up along it
+  const k=(G.t-o.pk)/.7;if(k<1){bx.globalAlpha=al*(1-k);for(const rr of[20+k*(BR-20),24+k*(BR-20)])for(let a=0;a<TAU;a+=.04){bx.fillStyle=(a*20|0)%2?'#7ccf5a':'#c4f08a';P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}}
+  for(const[px,py,a,i]of uTrackPts(18,.17)){const v=Math.max(.2,Math.min(1,age*2-i*.04)*(1+.08*Math.sin(t*3+i)));stamp(i%2?VINE:VINE_S,px+(hash(i,2)-.5)*14,py-VINE.height*v,v*2.2,Math.sin(t*2+i)*.1,al)}
+  // petals and leaves drifting, fireflies round the crown
+  for(let i=0;i<30;i++){const ph=(t*.22+hash(i,6))%1,px=hash(i,7)*BW+Math.sin(t*1.6+i)*8;bx.globalAlpha=al*(1-ph*.5);bx.fillStyle=i%3===0?'#ffb0d8':i%3===1?'#7ccf5a':'#3f8a2e';bx.fillRect(Math.round(px),Math.round(ph*BW),2,2)}
+  for(let i=0;i<10;i++){const a=t*(.6+hash(i,8)*.5)+i,px=x+Math.cos(a)*(18+hash(i,9)*14)*s,py=y-34*s+Math.sin(a*1.3)*16*s;bx.globalAlpha=al*(.5+.5*Math.sin(t*6+i));bx.fillStyle='#fff6b0';bx.fillRect(Math.round(px),Math.round(py),1,1);bx.globalAlpha*=.4;bx.fillRect(Math.round(px)-1,Math.round(py),3,1)}}],
+ ujudge:[1,(o,t,al)=>{const age=o.max-o.t,op=Math.min(1,age/.5),x=BC,y=34;bx.globalAlpha=al*.16*op;bx.fillStyle='#ffe066';bx.fillRect(0,0,BW,BW);uVig('#fff6c8',al*.7*op);
+  // god rays fanning down from the sky
+  for(let i=0;i<9;i++){const a=Math.PI/2+(i-4)*.17+Math.sin(t*.8+i)*.02;bx.globalAlpha=al*op*(.1+.06*Math.sin(t*3+i));bx.fillStyle='#fff6c8';for(let w=-3;w<=3;w++)seg(x+w,y,x+Math.cos(a)*260+w,y+Math.sin(a)*260)}
+  // the ring of judgement: a halo with turning runes, a blazing cross in the middle
+  bgGlow(x,y,36*op,'#ffe066',.5*al*op);bx.globalAlpha=al*op;for(const[rr,sp]of[[30,.5],[24,-.8]])for(let i=0;i<60;i++){const a=i/60*TAU+t*sp;bx.fillStyle=i%5===0?'#ffffff':'#ffd84a';P(x+Math.cos(a)*rr*op,y+Math.sin(a)*rr*.42*op)}
+  for(let i=0;i<8;i++){const a=i/8*TAU+t*.5;stamp(CROSS,x+Math.cos(a)*27*op,y+Math.sin(a)*11*op,1,0,al*op)}
+  const cl=22*op;for(const[w,c]of[[3,'#ffd84a'],[1,'#ffffff']]){bx.fillStyle=c;bx.fillRect(Math.round(x-w/2),Math.round(y-cl),w,cl*2);bx.fillRect(Math.round(x-cl*.6),Math.round(y-cl*.35-w/2),Math.round(cl*1.2),w)}
+  spark4(x,y,6+Math.sin(t*12)*2,LIGHT4);
+  for(let i=0;i<16;i++){const ph=(t*.4+hash(i,3))%1;stamp(FEATHER,hash(i,4)*BW+Math.sin(t*2+i)*6,ph*BW*.9,1,Math.sin(t*2+i)*.5,al*op*(1-ph))}}]
+});
+// ---- one-shot pieces ----
+Object.assign(BFX,{
+ ucut(f,k,t){const c=ULC[f.el];
+  // dark screen, a slanted band sliding in, speed lines, then it all fades
+  const fi=Math.min(1,k*6),fo=k>.7?(1-k)/.3:1;bx.globalAlpha=.5*fi*fo;bx.fillStyle='#000000';bx.fillRect(0,0,BW,BW);
+  if(k<.08){bx.globalAlpha=(1-k/.08)*.7;bx.fillStyle=c[2];bx.fillRect(0,0,BW,BW)}
+  const sl=Math.min(1,k*5),hw=14*fo,y0=BC+8;for(let x=0;x<BW*sl;x++){const yy=y0+(x-BC)*-.12;bx.globalAlpha=.85*fo;bx.fillStyle=c[0];bx.fillRect(x,Math.round(yy-hw),1,Math.round(hw*2));bx.fillStyle=c[1];bx.fillRect(x,Math.round(yy-hw),1,2);bx.fillRect(x,Math.round(yy+hw)-2,1,2);bx.fillStyle=c[2];bx.fillRect(x,Math.round(yy-hw)-1,1,1);bx.fillRect(x,Math.round(yy+hw),1,1)}
+  for(let i=0;i<26;i++){const yy=y0-hw+hash(i,1)*hw*2+(BW*.5-BC)*0,sp=(k*3+hash(i,2))%1,x=BW-sp*BW*1.4,l=10+hash(i,3)*30;bx.globalAlpha=.7*fo;bx.fillStyle=i%3?c[1]:c[2];bx.fillRect(Math.round(x),Math.round(yy+(x-BC)*-.12),Math.round(l),1)}
+  for(let i=0;i<30;i++){const a=hash(i,4)*TAU,r0=60+((k*200+hash(i,5)*80)%90);bx.globalAlpha=.4*fo;bx.fillStyle=c[2];seg(BC+Math.cos(a)*r0,BC+Math.sin(a)*r0,BC+Math.cos(a)*(r0+14),BC+Math.sin(a)*(r0+14))}},
+ usunF(f,k,t){const kk=Math.min(1,k/.85),y=BC-52-110*(1-kk)*(1-kk),r=5+10*kk;
+  for(let i=10;i>=1;i--){bx.globalAlpha=(1-i/11)*.8;disc(BC+i*1.2,y-i*7,Math.max(1,r*.8-i*.5),i<4?['#ffd040','#fff0a0']:['#ff6a10','#c02a08'],i+(t*20|0))}uSun(BC,y,r,t,1);
+  if(k>.85){bx.globalAlpha=(1-k)/.15*.6;bx.fillStyle='#fff0a0';bx.fillRect(0,0,BW,BW)}},
+ ufring(f,k,t){const r=10+k*150,F=FXS.flameS;bx.globalAlpha=Math.min(1,(1-k)*2);for(const w of[0,2,4]){ring(BC,BC,r-w,w?'#ff6a10':'#fff0a0')}
+  for(let i=0;i<36;i++){const a=i/36*TAU;stamp(F[((t*12|0)+i)%F.length],BC+Math.cos(a)*r,BC+Math.sin(a)*r-5,1.1,0,Math.min(1,(1-k)*1.6))}
+  if(k<.2){bx.globalAlpha=(1-k/.2)*.5;bx.fillStyle='#ffd040';bx.fillRect(0,0,BW,BW)}},
+ ufwave(f,k){const r=k*150;bx.globalAlpha=1-k;for(const w of[0,1,2,3])ring(BC,BC,r-w*2,w%2?'#8fd8ff':'#ffffff');for(let i=0;i<24;i++){const a=i/24*TAU;stamp(SPIKE_S,BC+Math.cos(a)*r,BC+Math.sin(a)*r,1,a+Math.PI/2,1-k)}
+  if(k<.25){bx.globalAlpha=(1-k/.25)*.55;bx.fillStyle='#e8ffff';bx.fillRect(0,0,BW,BW)}},
+ ushat(f,k){if(k<.15){bx.globalAlpha=(1-k/.15)*.6;bx.fillStyle='#ffffff';bx.fillRect(0,0,BW,BW)}
+  for(let i=0;i<70;i++){const a=hash(i,f.seed)*TAU,rr=BR+(hash(i,f.seed,2)-.5)*30,x0=BC+Math.cos(rr>0?a:a)*rr,y0=BC+Math.sin(a)*rr,da=hash(i,f.seed,3)*TAU,sp=20+hash(i,f.seed,4)*60,x=x0+Math.cos(da)*sp*k,y=y0+Math.sin(da)*sp*k+k*k*30;
+   bx.globalAlpha=1-k;bx.fillStyle=OL;bx.fillRect(Math.round(x)-1,Math.round(y)-1,i%3?3:4,i%3?3:4);bx.fillStyle=i%4?'#bfefff':'#ffffff';bx.fillRect(Math.round(x),Math.round(y),i%3?1:2,i%3?1:2)}
+  bx.globalAlpha=1-k;for(const rr of[BR*(1+k*.4),BR*(1-k*.4)])ring(BC,BC,rr,'#e8ffff')},
+ uthor(f,k,t){const sd=f.seed+(t*20|0),top=[BC+(hash(1,f.seed)-.5)*30,-6],bot=[BC,BC-28];
+  if(k<.6){bx.globalAlpha=1;for(let j=0;j<3;j++)boltDraw(boltPath(top,[bot[0]+(j-1)*4,bot[1]],sd+j*7,10,9),j?2:3,BOLT4,sd+j,4);
+   for(let j=0;j<5;j++){const a=hash(j,sd)*Math.PI;boltDraw(boltPath(bot,[bot[0]+Math.cos(a)*60,bot[1]+Math.sin(a)*40],sd+j*11,5,6),1,BOLT4,sd+j,1)}}
+  bx.globalAlpha=Math.max(0,1-k*1.5)*.6;bx.fillStyle='#fff8c0';bx.fillRect(0,0,BW,BW);bx.globalAlpha=1-k;for(let i=0;i<3;i++)ellRing(bot[0],bot[1]+6,8+k*(60+i*30),BOLT4)},
+ uimp(f,k){const x=f.x/PS,y=f.y/PS-10;if(k<.35){const r=(1-k/.35)*50;bx.globalAlpha=1;for(let i=0;i<60;i++){const a=i/60*TAU;bx.fillStyle=i%2?'#b048e0':'#f0c8ff';P(x+Math.cos(a)*r,y+Math.sin(a)*r*.7)}}
+  else{const kk=(k-.35)/.65;bx.globalAlpha=(1-kk)*.5;bx.fillStyle='#e8a0ff';if(kk<.15)bx.fillRect(0,0,BW,BW);bx.globalAlpha=1-kk;for(const w of[0,3])ring(x,y,kk*90-w,w?'#7a3ab0':'#f0c8ff');
+   for(let i=0;i<24;i++){const a=i/24*TAU,r=kk*(60+hash(i,2)*40);bx.fillStyle=i%2?'#b048e0':'#ffffff';bx.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*r*.7),2,2)}}},
+ uflash(f,k){bx.globalAlpha=k<.3?Math.min(.8,k*4):.8*(1-k)/.7;bx.fillStyle='#fffbe0';bx.fillRect(0,0,BW,BW)}
+});
 function drawBind(t,layer){if(!G||!G.bo)return;const fr=t*8|0;
  if(layer===2){
   if(G.sandT>0){const al=Math.min(1,G.sandT/.5);bx.globalAlpha=.1*al;bx.fillStyle='#d09450';bx.fillRect(0,0,BW,BW);
@@ -3341,6 +3542,7 @@ function spellCard(id,lv,evo){
  return{fc:EL[s.el].c,ico:s.el,art:id,n:s.n,tr:I.tr,d:I.t(lv,Lm),cd,f:I.f,v:!evo&&lv<5?'Lv.5: '+s.v:''};
 }
 function cardData(c){
+ if(c.t==='bind'&&BD[c.id].ult){const b=BD[c.id],cd=(b.cd*G.st.cdm).toFixed(1);return{fc:'#ffd040',ico:b.a,art:c.id,lvb:'궁극',ty:'궁극 주문 · '+EL[b.a].n+' 7콤보',n:b.n,tr:'궁극. 자동 시전. 결속 칸 하나를 씀.',d:b.d+'.',cd:cd+'초마다',v:EL[b.a].n+' 주문의 레벨과 각성만큼 강해짐',f:'"원소의 끝에 닿았다."'}}
  if(c.t==='bind'){const b=BD[c.id],cd=(b.cd*G.st.cdm).toFixed(1);return{fc:'#ff8ad8',ico:b.a,art:c.id,lvb:'결속',ty:'결속 주문 · '+EL[b.a].n+' + '+EL[b.b].n,n:b.n,tr:'결속. 자동 시전.',d:b.d+'.',cd:cd+'초마다',
   v:(b.pa.includes('개당')?EL[b.a].n+' 주문 ':EL[b.a].n+' 주문 1개마다 ')+b.pa+' · '+(b.pb.includes('개당')?EL[b.b].n+' 주문 ':EL[b.b].n+' 주문 1개마다 ')+b.pb,f:'"두 힘이 하나로 묶인다."'}}
  if(c.t==='ev'){const E=EVENTS[c.id],r=evRw(c.id);return{fc:E.c?'#d0405a':'#4ac07a',ico:E.ico,art:c.id,lvb:E.c?'저주':'축복',ty:E.c?'저주 이벤트 · 버티면 보상':'축복 이벤트',n:E.n,tr:'이벤트. 이번 웨이브만.',d:E.d,v:r?'보상: '+r:'',f:E.f}}
@@ -3356,7 +3558,7 @@ function cardData(c){
 function cardHTML(d,i,ns){
  return`<button class="card" data-i="${i}" style="--fc:${d.fc};--i:${i}"><span class="lvb">${d.lvb}</span><div class="nm">${d.n}</div>
  <div class="art"><img alt="" src="art/${d.art}.png" onerror="this.onerror=null;this.className='ico';this.src='${iconURL(d.ico)}'"></div>
- <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.map(k=>`<div class="set${BD[k]?' sp':isRes(k)?' rs':''}">${cmbImg(k)}<span>${BD[k]?'결속 주문 생성: '+BD[k].n:'발동: '+setName(k)}</span></div>`).join('')}<div class="fl">${d.f}</div></div></button>`;
+ <div class="ty">${d.ty}</div><div class="bd"><div class="tr">${d.tr}</div><div>${d.d}</div>${d.cd?`<div class="cdl">${d.cd}</div>`:''}${d.v?`<div class="v">${d.v}</div>`:''}${ns.map(k=>`<div class="set${BD[k]?' sp':isRes(k)?' rs':''}">${cmbImg(k)}<span>${BD[k]?(BD[k].ult?'궁극 주문 생성: ':'결속 주문 생성: ')+BD[k].n:'발동: '+setName(k)}</span></div>`).join('')}<div class="fl">${d.f}</div></div></button>`;
 }
 function newSetsFor(c){
  const sp=G.spells.map(s=>({id:s.id})),pa=Object.assign({},G.pas);
@@ -3366,7 +3568,7 @@ function newSetsFor(c){
 function genCards(){
  if(G.startPick)return shuffle(['fireball','icespear','chain','thunder','flamewave','harvest','gust','stone','thorn','ray']).slice(0,3).map(id=>({t:'new',id}));
  const st=G.st,opts=[],res=[],cap=CAP();
- if(G.spells.length<cap.sp)for(const id of BASE){if(has(id))continue;opts.push({t:'new',id,w:1+(st.cnt[SP[id].el]>0?1.5:0)})}
+ if(G.spells.length<cap.sp)for(const id of BASE){if(has(id))continue;const n=st.cnt[SP[id].el];opts.push({t:'new',id,w:1+(n>0?1.5:0)+(n>=3?1.5:0)})}// 3+ of an element: its missing spells come a bit more often (2026-12-17)
  for(const s of G.spells)if(!SP[s.id].evo&&s.lv<5)opts.push({t:'up',id:s.id,w:1.5});
  const pk=Object.keys(G.pas),nSeal=pk.filter(isSeal).length,nPas=pk.length-nSeal;
  // passive slots, plus separate slots for seals; locked passives wait for their challenge
@@ -3395,7 +3597,7 @@ function openCards(again){
  // 2026-12-16: once every spell and passive is maxed, level-ups only offer the mana crystal: take it automatically (+2% per level), no card
  if(!bnd&&!evc&&!rel&&!awk&&!G.startPick&&curCards.length===1&&curCards[0].t==='gem'){const n=G.pending;G.gem+=.5*n;G.pending=0;curCards=[];compute();sfx('pick');txt(C,C-70,'마력 결정 +'+2*n+'%','#ffd166',16);
   if(G.relicP>0||G.awkP>0||G.bindQ.length||G.evP>0)return openCards();return}sfx(again?'reroll':bnd||evc||awk||rel?'evo':G.startPick?'pick':'levelup');
- $('#cTitle').textContent=G.startPick?'첫 주문을 고르세요':bnd?'결속 주문 생성!':evc?'운명의 갈림길! 이벤트를 고르세요':rel?'보스 유물! 하나를 가져가세요':awk?'각성! 주문 하나를 각성시키세요':'레벨 업! Lv.'+G.lvl;
+ $('#cTitle').textContent=G.startPick?'첫 주문을 고르세요':bnd?(BD[G.bindQ[0]].ult?'궁극 주문 각성!':'결속 주문 생성!'):evc?'운명의 갈림길! 이벤트를 고르세요':rel?'보스 유물! 하나를 가져가세요':awk?'각성! 주문 하나를 각성시키세요':'레벨 업! Lv.'+G.lvl;
  $('#cards').innerHTML=curCards.map((c,i)=>cardHTML(cardData(c),i,G.startPick||bnd?[]:newSetsFor(c))).join('');
  const rb=$('#bReroll');rb.textContent=bnd?'확인':'다시 뽑기 ('+G.rerolls+')';rb.disabled=!bnd&&(G.rerolls<=0||G.startPick);rb.style.display=(G.D.hell&&!bnd)||evc?'none':'';
  const ov=$('#ovCard');ov.classList.toggle('up',!G.startPick);ov.classList.add('show');$('#tip').style.display='none';
@@ -3436,7 +3638,7 @@ function renderSide(){
   const pk=Object.keys(G.pas);
   $('#slPa').innerHTML=pasCells(pk.filter(k=>!isSeal(k)),cap.pa);$('#slSe').innerHTML=pasCells(pk.filter(isSeal),cap.se);$('#tip').style.display='none';
   // two binding slots (2026-12-16)
-  {const bl=G.st.binds||[];let h='';for(let i=0;i<BIND_MAX;i++){const b=bl[i];h+=b?`<div class="cell"><div class="slot bd" data-bid="${b.id}" data-tip="${tipOf(b.n+' (결속)',bindDesc(b),EL[b.a].n+' '+G.st.cnt[b.a]+' · '+EL[b.b].n+' '+G.st.cnt[b.b]+' · 위력 ×'+(bindL(b)*(b.m||1)).toFixed(2)+' · 쿨 '+(b.cd*G.st.cdm).toFixed(1)+'초')}" style="--ec:#ff2fb3"><span class="si"><img src="art/${b.id}.png" alt="" onerror="this.onerror=null;this.src='${comboIcon(b.id)}'"></span><i class="cd"></i></div><span class="nm2">${b.n}</span></div>`:'<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>'}$('#slBd').innerHTML=h}
+  {const bl=G.st.binds||[];let h='';for(let i=0;i<BIND_MAX;i++){const b=bl[i];h+=b?`<div class="cell"><div class="slot bd${b.ult?' ult':''}" data-bid="${b.id}" data-tip="${tipOf(b.n+(b.ult?' (궁극)':' (결속)'),bindDesc(b),EL[b.a].n+' '+G.st.cnt[b.a]+(b.ult?'':' · '+EL[b.b].n+' '+G.st.cnt[b.b])+' · 위력 ×'+(bindL(b)*(b.m||1)).toFixed(2)+' · 쿨 '+(b.cd*G.st.cdm).toFixed(1)+'초')}" style="--ec:#ff2fb3"><span class="si"><img src="art/${b.id}.png" alt="" onerror="this.onerror=null;this.src='${comboIcon(b.id)}'"></span><i class="cd"></i></div><span class="nm2">${b.n}</span></div>`:'<div class="cell"><div class="slot empty"></div><span class="nm2">&nbsp;</span></div>'}$('#slBd').innerHTML=h}
  }
  const c=G.st.cnt;
  // one box per element; hovering lists every tier and which ones are on
@@ -3801,12 +4003,12 @@ function renderDps(){const el=$('#dps');if(!dpsOn||!G||G.over){el.style.display=
  const H=G.dmgH,h0=H.length?H[0]:{t:G.t,d:{}},span=Math.max(1,G.t-h0.t),keys=Object.keys(G.dmg).sort((a,b)=>G.dmg[b]-G.dmg[a]),tot=keys.reduce((s,k)=>s+G.dmg[k],0)||1;
  const rec=k=>(G.dmg[k]-(h0.d[k]||0))/span,recAll=keys.reduce((s,k)=>s+rec(k),0);
  let h=`<div class="dh"><b>주문별 피해</b><span>최근 10초 ${fmtN(recAll)}/초</span></div>`;if(!keys.length)h+='<div class="dn">아직 피해가 없어요</div>';
- for(const k of keys){const bd=BD[k],sp=k[0]!=='~'&&(SP[k]||bd&&{n:bd.n+' (결속)',el:bd.a}),s=sp&&G.spells.find(x=>x.id===k),e=sp?sp.el:k.slice(1),nm=sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)',col=EL[e]?EL[e].c:'#c8b6ff',sh=G.dmg[k]/tot,avg=G.dmg[k]/Math.max(1,G.t-G.dmgF[k]);
+ for(const k of keys){const bd=BD[k],sp=k[0]!=='~'&&(SP[k]||bd&&{n:bd.n+(bd.ult?' (궁극)':' (결속)'),el:bd.a}),s=sp&&G.spells.find(x=>x.id===k),e=sp?sp.el:k.slice(1),nm=sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)',col=EL[e]?EL[e].c:'#c8b6ff',sh=G.dmg[k]/tot,avg=G.dmg[k]/Math.max(1,G.t-G.dmgF[k]);
   h+=`<div class="dr"><span>${EL[e]?elChip(e):''}${nm}</span><span class="dv">${fmtN(rec(k))}/초</span><i style="width:${(sh*100).toFixed(1)}%;background:${col}"></i><small>${(sh*100).toFixed(1)}% · 누적 ${fmtN(G.dmg[k])} · 평균 ${fmtN(avg)}</small></div>`}
  el.innerHTML=h}
 // results screen: damage share of the whole run, best spell on top
 function dpsEnd(g){const keys=Object.keys(g.dmg).sort((a,b)=>g.dmg[b]-g.dmg[a]);if(!keys.length)return'';const tot=keys.reduce((s,k)=>s+g.dmg[k],0)||1;
- const nm=k=>{const bd=BD[k],sp=k[0]!=='~'&&(SP[k]||bd&&{n:bd.n+' (결속)',el:bd.a}),e=sp?sp.el:k.slice(1),s=sp&&g.spells.find(x=>x.id===k);return[e,sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)']};
+ const nm=k=>{const bd=BD[k],sp=k[0]!=='~'&&(SP[k]||bd&&{n:bd.n+(bd.ult?' (궁극)':' (결속)'),el:bd.a}),e=sp?sp.el:k.slice(1),s=sp&&g.spells.find(x=>x.id===k);return[e,sp?sp.n+(s&&s.aw?' ★':''):k==='~etc'?'기타':(DOTN[e]||e)+' (지속)']};
  const[e0,n0]=nm(keys[0]);
  return`<div class="dpse"><b>딜 결산</b><span class="note">총 피해 ${fmtN(tot)} · 평균 ${fmtN(tot/Math.max(1,g.t))}/초</span>
   <div class="mvp">🏆 이번 판 딜 1등 · ${EL[e0]?elChip(e0):''}${n0} <em>${(g.dmg[keys[0]]/tot*100).toFixed(1)}%</em></div>

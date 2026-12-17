@@ -593,6 +593,32 @@ Illustration 8 (bottom middle): a shower of golden shooting stars streaking down
 Illustration 9 (bottom right): eight small glowing elemental orbs (fire, ice, lightning, dark, wind, earth, leaf, light) circling a bright white star in a ring.
 ```
 
+## 시트 26: 궁극 주문 8개 (2026-12-17)
+한 속성 7콤보(주문 5개 + 인장 Lv.5 + 스킨 ★★★)로 열리는 **궁극 주문** 그림이에요. 파일 이름은 `art/u_<속성>.png`예요. 9번 칸은 뇌신 강림의 두 번째 버전(`u_bolt_2`)이에요. 더 마음에 들면 `u_bolt.png`로 이름을 바꾸면 돼요.
+자르기: `powershell -File tools\slice-sheet.ps1 -Image <시트> -Sheet 26`
+
+| 칸 | 그림 | 칸 | 그림 | 칸 | 그림 |
+|---|---|---|---|---|---|
+| 1 | 태양 강림 (화염) | 2 | 절대영도 (냉기) | 3 | 뇌신 강림 (번개) |
+| 4 | 종말의 문 (암흑) | 5 | 천공의 폭풍 (바람) | 6 | 대륙 붕괴 (대지) |
+| 7 | 세계수 강림 (자연) | 8 | 최후의 심판 (빛) | 9 | 뇌신 강림 (버전 2) |
+
+```
+Create one square image (1:1 aspect ratio) at the highest resolution you can. It is a strict 3x3 grid of exactly nine square game skill icons of equal size, separated by thin solid black gutters. Never merge icons and keep all nine the same size.
+Style for every icon: pixel art RPG ultimate spell icon, like a 64x64 pixel icon scaled up, large crisp square pixels, no anti-aliasing, limited palette, dithered shading. No characters or people. One overwhelming, world-ending magical event fills each icon from edge to edge, much grander and more epic than a normal spell: huge scale, glowing brightly on a dark background, a thin ornate golden ring of light framing the effect, strong center focus, high contrast, readable at small size, a subtle darker vignette at the icon edges.
+Do not include any text, letters, numbers, UI frames, borders inside icons or watermarks. No blur, no smooth gradients, not painterly, not 3D.
+Every icon uses only its own element's colors: fire is orange, red and yellow; frost is ice blue and white; lightning is yellow and white with a little blue; dark is violet, purple and black; wind is mint and pale teal; earth is ochre, brown and orange cracks; nature is leaf green, lime and a little pink; light is gold and white.
+Icon 1 (top left): a small blazing sun descending from the sky onto a ring of burning ground, rays of fire radiating out, the whole world below glowing orange.
+Icon 2 (top middle): an entire circular landscape frozen solid in one instant, a giant snowflake sigil above it and shattered ice shards flying outward, absolute cold.
+Icon 3 (top right): a raging storm sky splitting open as dozens of lightning bolts rain down at once onto the ground, one huge central bolt with white core.
+Icon 4 (middle left): a colossal black gate of doom opening in the ground, a violet vortex inside it pulling glowing purple wisps and shadows into the dark.
+Icon 5 (center): a gigantic mint green hurricane seen from above, spiral arms sweeping around a calm eye, leaves and debris flung outward.
+Icon 6 (middle right): the ground of a whole continent cracking apart into floating chunks, glowing orange magma lines between the plates, rocks erupting upward.
+Icon 7 (bottom left): an enormous glowing world tree rising up with a lush green crown and golden blossoms, thick roots spreading in every direction across the ground.
+Icon 8 (bottom middle): a blinding final judgment, a huge golden cross of light in the sky and many pillars of holy light striking down, white flash at the center.
+Icon 9 (bottom right): a second version of icon 3: a thunder god's giant lightning spear striking down from a swirling storm eye, branching bolts across the whole icon.
+```
+
 ---
 
 ## 시트가 잘 안 나올 때 (같은 대화에서 이어서 말하기)

@@ -1,5 +1,6 @@
 ﻿# Cuts a 3x3 card-art sheet into nine images under art/.
-# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-25>
+# Usage: powershell -File tools\slice-sheet.ps1 -Image <path> -Sheet <1-26>
+# Sheet 26: ultimate spells (art/u_*.png); slot 9 is a second take of the lightning one (u_bolt_2).
 # Sheet 25: wave events (art/ev_*.png).
 # Sheets 21-24: binding spells (art/k_*.png); slots 2-9 of sheet 24 are second takes (k_magma_2 etc).
 # Sheets 18-20: the fifth spell of each element and its awakenings; slot 9 is a second take (titan_2, frostcore_2, prism_2).
@@ -7,7 +8,7 @@
 # Sheets 7-12: awakening branches (<spell>_a/_b); slot 9 of sheets 10-12 is a second take of a new passive (exec_2 etc). Sheet 6 holds three takes of each earth icon: pick one and rename it (boulder_2.png -> boulder.png).
 param(
   [Parameter(Mandatory)][string]$Image,
-  [Parameter(Mandatory)][ValidateRange(1,25)][int]$Sheet,
+  [Parameter(Mandatory)][ValidateRange(1,26)][int]$Sheet,
   [int]$OutW = 256, [int]$OutH = 256
 )
 Add-Type -AssemblyName System.Drawing
@@ -38,6 +39,7 @@ $sheets = @{
   23 = 'k_blackhole','k_specter','k_rot','k_eclipse','k_sandstorm','k_petals','k_feather','k_comet','k_rootquake'
   24 = 'k_photosyn','k_magma_2','k_hail_2','k_blackhole_2','k_comet_2','k_plasma_2','k_eclipse_2','k_thunderbird_2','k_steam_2'
   25 = 'ev_blood','ev_horde','ev_haste','ev_elite','ev_fog','ev_gold','ev_surge','ev_meteor','ev_bless'
+  26 = 'u_fire','u_frost','u_bolt','u_dark','u_wind','u_earth','u_nature','u_light','u_bolt_2'
 }
 $ratio = $OutW / $OutH
 $ids = $sheets[$Sheet]
