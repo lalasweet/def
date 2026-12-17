@@ -624,7 +624,7 @@ const cv=$('#cv'),cx=cv.getContext('2d');
 const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
 // release id for auto update: CHANGE IT ON EVERY RELEASE (checkUpdate() compares it with the server's copy)
-const BUILD='2026-12-16e';let updWait=null;
+const BUILD='2026-12-17a';let updWait=null;
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
@@ -3301,11 +3301,12 @@ function readCode(code){
   if(a.title&&t.titles[a.title])t.title=a.title;if(COLORS[a.color])t.color=a.color;
   for(const id in AW)for(const b of['a','b'])if(a.awkSeen&&a.awkSeen[id+'_'+b])t.awkSeen[id+'_'+b]=1;
   if(a.tot)t.tot={kills:int(a.tot.kills),gold:int(a.tot.gold),hide:int(a.tot.hide)};
+  for(const k in SKINS)if(a.skins&&a.skins[k])t.skins[k]=Math.max(1,int(a.skins[k],3));if(t.skins[a.skin])t.skin=a.skin;t.mix=a.mix===0?0:1;
   let run=null;const r=o.run;
   if(r){
    const pas={};for(const k of Object.keys(PA))if(r.pas&&r.pas[k])pas[k]=int(r.pas[k],5);
    const fl={};for(const k of['rer','slow','edge'])if(r.flags&&r.flags[k])fl[k]=1;
-   run={di:int(r.di,DIF.length-1),relics:(Array.isArray(r.relics)?r.relics:[]).filter(k=>Object.hasOwn(RELIC,k)),relicP:int(r.relicP,5),flags:fl,wave:int(r.wave,50)||1,lvl:int(r.lvl,999)||1,xp:num(r.xp),pending:int(r.pending,99),startPick:r.startPick?1:0,rerolls:int(r.rerolls,99),souls:int(r.souls),gem:int(r.gem,999),kills:int(r.kills),bossKills:int(r.bossKills,5),limPen:int(r.limPen),stopUsed:r.stopUsed?1:0,...(r.awkW!=null?{awkW:int(r.awkW,50),awkP:int(r.awkP,3)}:{}),
+   run={di:int(r.di,DIF.length-1),relics:(Array.isArray(r.relics)?r.relics:[]).filter(k=>Object.hasOwn(RELIC,k)),relicP:int(r.relicP,5),flags:fl,wave:int(r.wave,50)||1,lvl:int(r.lvl,999)||1,xp:num(r.xp),pending:int(r.pending,99),startPick:r.startPick?1:0,rerolls:int(r.rerolls,99),souls:int(r.souls),gem:Math.round(num(r.gem,999)*2)/2,kills:int(r.kills),bossKills:int(r.bossKills,5),limPen:int(r.limPen),stopUsed:r.stopUsed?1:0,...(r.awkW!=null?{awkW:int(r.awkW,50),awkP:int(r.awkP,3)}:{}),
     spells:(Array.isArray(r.spells)?r.spells:[]).filter(x=>Object.hasOwn(SP,x[0])).slice(0,7).map(x=>[x[0],int(x[1],5)||1,x[2]?1:0,x[3]==='a'||x[3]==='b'?x[3]:0]),pas};
   }
   return{n,S:t,run};
