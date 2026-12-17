@@ -608,12 +608,15 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
 @keyframes gazeb{0%{box-shadow:0 0 0 3px #ff3a3a,0 0 14px 5px #ff3a3a}100%{box-shadow:0 0 0 3px #7aff9a,0 0 6px 2px #7aff9a}}@media(prefers-reduced-motion:reduce){.portal::before,.logo,.tsky *{animation:none!important}}
 /* PC (2026-12-17): spellbook stands on the left as a column (spells 3+3, binding 2, passives 4, seals 2), the field takes the rest */
 @media(min-width:901px){
- #app{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ #app{display:grid;grid-template-columns:auto 230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ #app>#dps{position:static;grid-column:2;grid-row:2;width:auto;align-self:start;margin-top:12px;max-height:calc(100% - 24px);opacity:1;font-size:11px}
+ #app>#dps .dh b{font-size:13px}#app>#dps .dr small{font-size:10px}
+ #bDps{display:none!important}
  #hud{grid-column:1/-1}
  #hot{grid-column:1;grid-row:2;justify-content:center;align-self:stretch;min-height:0;overflow:auto;padding:12px 6px 4px}
  #hot .tray{order:-1}
  #sets{max-width:290px}
- #field{grid-column:2;grid-row:2}
+ #field{grid-column:3;grid-row:2}
  #stage{width:calc(min(100cqw,100cqh) - 40px);height:calc(min(100cqw,100cqh) - 40px)}
  .tray{flex-direction:column;align-items:stretch;gap:22px;padding:24px 16px 10px}
  .tray .slots{display:grid;justify-content:start;row-gap:8px}
@@ -626,7 +629,7 @@ button.gi{font-family:inherit;min-height:0;cursor:pointer}
  .tray.wide .cell{width:78px}.tray.wide .slot,.tray.wide .slot:not(.empty){width:64px;height:64px}.tray.wide .slot.max{--sz:64px}
  .tray.wide #slBd .slot{width:64px;height:64px}.tray.wide #slBd .cell{width:78px}
  .tray.wide #slPa .slot,.tray.wide #slSe .slot{width:46px;height:46px}.tray.wide #slPa .slot.max,.tray.wide #slSe .slot.max{--sz:46px}
- #hot{justify-content:safe center;scrollbar-width:none}
+ #hot{justify-content:safe center;scrollbar-width:none;margin-left:20px}
 }
 /* short PC screens: smaller cells so the whole book fits without scrolling */
 @media(min-width:901px) and (max-height:820px){
@@ -688,7 +691,7 @@ const cv=$('#cv'),cx=cv.getContext('2d');
 const C=360,R=286,TAU=Math.PI*2;
 const EL={fire:{n:'화염',c:'#ff6b3d'},frost:{n:'냉기',c:'#5cc8ff'},bolt:{n:'번개',c:'#ffd84a'},dark:{n:'암흑',c:'#b07cff'},wind:{n:'바람',c:'#8ff0c8'},earth:{n:'대지',c:'#d09450'},nature:{n:'자연',c:'#7ccf5a'},light:{n:'빛',c:'#ffe680'}};
 // release id for auto update: CHANGE IT ON EVERY RELEASE (checkUpdate() compares it with the server's copy)
-const BUILD='2026-12-17o';let updWait=null;
+const BUILD='2026-12-17r';let updWait=null;
 const ELS=['fire','frost','bolt','dark','wind','earth','nature','light'];
 // undead take extra damage from light
 const UNDEAD={has:t=>!!(EN[t]&&EN[t].und)};
@@ -3116,11 +3119,11 @@ const ULT=[
  {id:'u_fire',el:'fire',n:'태양 강림',cd:18,d:'작은 태양이 내려와 4초 동안 트랙 위 모든 적을 태움. 처음에 큰 화염 피해, 이후 매초 화상'},
  {id:'u_frost',el:'frost',n:'절대영도',cd:18,d:'트랙 전체를 3초 동안 얼림(보스는 둔화). 풀릴 때 모든 적이 깨지며 냉기 피해, 언 적은 1.5배'},
  {id:'u_bolt',el:'bolt',n:'뇌신 강림',cd:18,d:'5초 동안 하늘에서 낙뢰가 쏟아짐. 낙뢰마다 주변 2명에게 튕김'},
- {id:'u_dark',el:'dark',n:'종말의 문',cd:20,d:'적이 가장 많은 곳에 검은 문이 4초 동안 열려 주변 적을 끌어당김. 잡몹은 빨려 들어 즉사(최대 8명), 보스·정예는 지속 피해, 닫힐 때 폭발'},
- {id:'u_wind',el:'wind',n:'천공의 폭풍',cd:16,d:'거대한 태풍이 트랙을 거슬러 한 바퀴 돌며 닿은 적에게 큰 피해를 주고 크게 밀쳐냄'},
+ {id:'u_dark',el:'dark',n:'종말의 문',cd:20,d:'적이 가장 많은 곳에 검은 문이 4초 동안 열려 주변 적을 끌어당김. 체력 40% 이하인 잡몹은 빨려 들어 즉사(최대 8명), 나머지는 지속 피해, 닫힐 때 폭발'},
+ {id:'u_wind',el:'wind',n:'천공의 폭풍',cd:16,d:'3.5초 동안 트랙 전체를 거센 바람이 휘감아 모든 적에게 계속 피해를 주고 뒤로 밀어냄'},
  {id:'u_earth',el:'earth',n:'대륙 붕괴',cd:18,d:'하늘에서 바위가 쏟아지고 트랙 전체가 갈라져 모든 적에게 큰 대지 피해와 2초 기절'},
  {id:'u_nature',el:'nature',n:'세계수 강림',cd:20,d:'마법사 뒤로 세계수가 8초 동안 솟아 매초 모든 적을 묶고 독 2중첩과 자연 피해'},
- {id:'u_light',el:'light',n:'최후의 심판',cd:20,d:'하늘에 심판의 고리가 열리고 모든 적에게 빛기둥. 보스가 아닌 언데드는 즉사'}];
+ {id:'u_light',el:'light',n:'최후의 심판',cd:20,d:'빛나는 거대한 십자가가 떠올라 2.5초 동안 빛기둥을 연달아 퍼부음. 맞은 자리 주변에도 피해, 보스가 아닌 언데드는 즉사'}];
 for(const u of ULT){u.a=u.b=u.el;u.ult=1;u.pa='';BD[u.id]=u}
 // dark / main / bright colour of each element for the cut-in and the auras
 const ULC={fire:['#3a0a04','#ff6a10','#ffd040'],frost:['#0a2a4a','#5ab8ff','#e8ffff'],bolt:['#14143a','#ffe840','#ffffff'],dark:['#14061e','#b048e0','#f0c8ff'],
@@ -3143,7 +3146,35 @@ const WTREE=pxBake(52,60,(set)=>{
  for(let i=0;i<26;i++){const a=hash(i,5)*TAU,d=Math.sqrt(hash(i,6)),[cx,cy,rr]=L[i%L.length],x=cx+Math.cos(a)*rr*.8*d,y=cy+Math.sin(a)*rr*.7*d;
   if(i%3){set(x,y,'#ffd0e8');set(x-1,y,'#ff8ac0');set(x+1,y,'#ff8ac0');set(x,y-1,'#ff8ac0');set(x,y+1,'#d05a90');set(x,y,'#fff6b0')}else{set(x,y,'#fff6b0');set(x+1,y,'#ffd84a');set(x,y+1,'#c89a20')}}
 });
-// ---- casts ----
+// ultimate props drawn at full size (2026-12-17): a rock spire, an ice pillar, a big thorny vine, a falling boulder
+const UEP=['#2a1608','#4a2a14','#7a4a24','#a87040','#d8a868'];
+const ROCKP=pxBake(13,30,(set,get)=>{
+ for(let y=0;y<30;y++){const k=y/29,hw=1+k*5.2+(hash(y>>1,3)-.5)*1.2,cx=6+Math.sin(y*.35)*.8;
+  for(let x=Math.floor(cx-hw);x<=Math.ceil(cx+hw);x++){const u=(x-cx)/hw;if(Math.abs(u)>1)continue;
+   // two faces: the left one catches the light, a bright ridge between them
+   let l=u<-.15?3.1-u*.5:u<.15?4:1.7-u*1.3;l+=(hash(x,y,5)-.5)*.7;if(y<3)l+=.6;set(x,y,UEP[Math.max(0,Math.min(4,Math.round(l)))])}}
+ for(const y0 of[8,15,22])for(let x=0;x<13;x++){const y=y0+Math.round(Math.sin(x*.9)*.6);if(get(x,y)&&hash(x,y0,8)>.3)set(x,y,'#2a1608')}
+ // a magma seam glowing up the middle
+ for(let y=10;y<29;y++){const x=6+Math.round(Math.sin(y*.5)*1.4);if(get(x,y))set(x,y,y%3?'#ff6a10':'#ffd040')}
+});
+const ROCKB=pxBake(15,14,(set,get)=>{pxBlob(set,7,7,7,6.4,UEP,3,.35,.6);
+ for(const[x0,y0,dx,dy,n]of[[5,3,1,1,5],[9,6,-1,1,4],[3,8,1,0,4]])for(let i=0;i<n;i++){const x=x0+dx*i,y=y0+dy*i;if(get(x,y))set(x,y,'#2a1608')}
+ set(4,3,'#f0d0a0');set(5,2,'#f0d0a0');set(3,4,'#f0d0a0')});
+const ICEP=pxBake(11,30,(set)=>{const C5=['#1e5a8a','#3a8ac0','#8fd8ff','#bfefff','#e8ffff'];
+ for(let y=0;y<30;y++){const hw=y<8?.6+y*.62:5-(y-8)*.03,cx=5;
+  for(let x=Math.floor(cx-hw);x<=Math.ceil(cx+hw);x++){const u=(x-cx)/Math.max(.6,hw);if(Math.abs(u)>1)continue;
+   // three faces of a hexagonal crystal and a white edge where the light hits
+   let l=u<-.35?3:u<.25?2:1;if(Math.abs(u+.35)<.12)l=4;if(y<8&&u<0)l=Math.min(4,l+1);if(hash(x,y,4)>.9)l=Math.max(0,l-1);set(x,y,C5[l])}}
+ for(let i=0;i<5;i++){set(3+i*.3,12+i*2,'#ffffff')}set(5,1,'#ffffff');set(5,2,'#ffffff')},'#0a2a4a');
+const VINEB=pxBake(15,28,(set,get)=>{const VP=['#0e2a10','#2a6a2a','#46a446','#7cd05a'],pts=[];
+ for(let y=27;y>=4;y--){const k=(27-y)/23;pts.push([7+Math.sin(y*.32)*3.2,y,1.9-k*1.3])}
+ // the tip curls over
+ for(let i=0;i<8;i++){const a=-Math.PI/2+i*.55;pts.push([7+Math.sin(4*.32)*3.2+Math.cos(a)*2.2+2.2,4+Math.sin(a)*2.2+1,.45])}
+ pxStroke(set,pts,VP);
+ for(let j=0;j<5;j++){const y=24-j*4.5,x=7+Math.sin(y*.32)*3.2,s=j%2?1:-1;pxBlob(set,x+s*3,y-1,2.6,1.4,['#1c5530','#2a7a3a','#46a446','#7cd05a','#c4f08a'],j,0,.7);
+  set(x-s*1.5,y+1,'#0e2a10');set(x-s*2.5,y+1,'#c4f08a')}
+ // a pink bud
+ set(11,3,'#ff8ac0');set(12,3,'#ffd0e8');set(11,2,'#ffd0e8');set(12,2,'#ff8ac0');set(11,4,'#46a446')});// ---- casts ----
 Object.assign(BCAST,{
  u_fire(x){ultOpen('fire','태양 강림');G.fx.push({k:'usunF',t:0,d:.7});sfx('meteor');
   G.dl.push({t:.65,src:G.bindS,f:()=>{sfx('boom');sfx('flamewave');sfx('quakeBig');shake(6,.6);G.fx.push({k:'ufring',t:0,d:.9});
@@ -3154,18 +3185,14 @@ Object.assign(BCAST,{
   for(const e of targets().slice(0,24))anim('frostS',e.x,e.y,{d:.35,s:.7});bo({k:'uzero',t:3,dmg:40*x.L})},
  u_bolt(x){ultOpen('bolt','뇌신 강림');sfx('thunder');sfx('overcharge');G.fx.push({k:'uthor',t:0,d:.7,seed:rnd()*1e4|0});shake(5,.5);bo({k:'ustorm',t:5*G.st.dur,zt:.35,n:0,dmg:10*x.L})},
  u_dark(x){const t=densest();if(!t)return;ultOpen('dark','종말의 문');const[px,py]=ptA(t.a);sfx('vacuum');sfx('curse');shake(3,.4);
-  bo({k:'ugate',a:t.a,x:px,y:py,r:120*G.st.area,t:4,tk:0,bud:8,dps:10*x.L,boom:60*x.L,eat:[]})},
- u_wind(x){const f=fronts(1)[0];if(!f)return;ultOpen('wind','천공의 폭풍');const v=2.4;sfx('tornado');sfx('gust');shake(3,.4);
-  bo({k:'uwind',a:f.a,v,t:TAU/v,r:46*G.st.area,dmg:40*x.L,kb:45,hit:{},x:f.x,y:f.y})},
+  bo({k:'ugate',a:t.a,x:px,y:py,r:120*G.st.area,t:4,tk:0,bud:8,dps:4*x.L,boom:15*x.L,eat:[]})},
+ u_wind(x){ultOpen('wind','천공의 폭풍');sfx('tornado');sfx('gust');sfx('rumble');shake(3,.5);bo({k:'uwind',t:3.5*G.st.dur,tk:0,n:0,dmg:25*x.L})},
  u_earth(x){ultOpen('earth','대륙 붕괴');sfx('rumble');const pts=[];for(let i=0;i<10;i++)pts.push(i/10*TAU+rnd()*.3);bo({k:'uquake',t:2.1,pts,seed:rnd()*1e4|0});
   G.dl.push({t:.55,src:G.bindS,f:()=>{sfx('quakeBig');sfx('boom');shake(8,.9);G.fx.push({k:'wave',t:0,d:.7,c:EL.earth.c});
    for(let i=0;i<14;i++){const[px,py]=ptA(i/14*TAU);G.fx.push({k:'crack',x:px,y:py,t:0,d:1.4,seed:rnd()*1e4|0});anim('dust',px,py+4,{d:.45,s:1.2})}
    for(const e of G.en.slice())if(!e.dead){hit(e,60*x.L,'earth');if(!e.dead)stun(e,2)}for(const e of targets().slice(0,24))anim('rockHit',e.x,e.y,{d:.45,s:.8})}})},
- u_nature(x){ultOpen('nature','세계수 강림');sfx('sprout');sfx('bloom');sfx('rumble');shake(3,.5);bo({k:'utree',t:8*G.st.dur,zt:.5,dmg:12*x.L,pk:-9})},
- u_light(x){ultOpen('light','최후의 심판');sfx('judge');bo({k:'ujudge',t:1.8});
-  G.dl.push({t:.75,src:G.bindS,f:()=>{G.fx.push({k:'uflash',t:0,d:.6});G.fx.push({k:'wave',t:0,d:.7,c:EL.light.c,holy:1});sfx('smite');sfx('boom');shake(4,.45);let n=0;
-   for(const e of G.en.slice()){if(e.dead)continue;if(n++<30)G.fx.push({k:'beam',x:e.x,y:e.y,t:-n*.012,d:.55,w:2,seed:rnd()*1e4|0});
-    if(!e.boss&&EN[e.type]&&EN[e.type].und){anim('lightBig',e.x,e.y,{d:.45,s:.9});hit(e,e.hp+1,'light',{raw:1,np:1})}else hit(e,45*x.L,'light',{pierce:1})}}})}
+ u_nature(x){ultOpen('nature','세계수 강림');sfx('sprout');sfx('bloom');sfx('rumble');shake(3,.5);bo({k:'utree',t:8*G.st.dur,zt:.5,dmg:28*x.L,pk:-9})},
+ u_light(x){ultOpen('light','최후의 심판');sfx('judge');bo({k:'ujudge',t:3.7,zt:.8,n:0,dmg:16*x.L})}
 });
 // ---- lingering objects ----
 Object.assign(BUPD,{
@@ -3176,9 +3203,16 @@ Object.assign(BUPD,{
  ugate(o,dt){o.eat=o.eat.filter(q=>G.t-q.t<.6);
   for(const e of G.en){if(e.dead||e.boss||(e.x-o.x)**2+(e.y-o.y)**2>o.r*o.r)continue;const da=angDiff(o.a,e.a)*Math.min(1,3*dt);e.a+=da;e.dist=Math.max(0,e.dist+da*G.dir*R);setPos(e);e.vacT=Math.max(e.vacT||0,.15)}
   o.tk-=dt;if(o.tk>0)return;o.tk=.25;for(const e of inR(o,o.r*.45,1)){
-   if(!e.boss&&!e.elite&&!e.bounty&&o.bud>0){o.bud--;o.eat.push({x:e.x,y:e.y,t:G.t});sfx('gulp');hit(e,e.hp+1,'dark',{raw:1,np:1})}else hit(e,o.dps*.25,'dark',{dot:1})}},
- uwind(o,dt){o.a-=G.dir*o.v*dt;[o.x,o.y]=ptA(o.a);for(const e of inR(o,o.r,1)){if(o.hit[e.id])continue;o.hit[e.id]=1;hit(e,o.dmg,'wind');knock(e,o.kb);anim('windHit',e.x,e.y,{d:.35,s:.8})}},
- utree(o,dt){o.zt-=dt;if(o.zt>0)return;o.zt=1;o.pk=G.t;sfx('sprout');for(const e of G.en.slice())if(!e.dead){rootE(e,1.2);addVenom(e,2);hit(e,o.dmg,'nature')}
+   if(!e.boss&&!e.elite&&!e.bounty&&o.bud>0&&e.hp<=e.max*.4){o.bud--;o.eat.push({x:e.x,y:e.y,t:G.t});sfx('gulp');hit(e,e.hp+1,'dark',{raw:1,np:1})}else hit(e,o.dps*.25,'dark',{dot:1})}},
+ uwind(o,dt){o.tk-=dt;if(o.tk>0)return;o.tk=.25;o.n++;if(o.n%4===0)sfx('gust');for(const e of G.en.slice())if(!e.dead){hit(e,o.dmg*.25,'wind');if(!e.dead)knock(e,6)}
+  for(const e of targets().sort(()=>rnd()-.5).slice(0,5))anim('windHit',e.x,e.y,{d:.35,s:.8})},
+ ujudge(o,dt){const age=o.max-o.t;if(age<.8||o.t<.35)return;o.zt-=dt;if(o.zt>0)return;o.zt=.08;o.n++;
+  if(o.n===1){G.fx.push({k:'uflash',t:0,d:.5});G.fx.push({k:'wave',t:0,d:.7,c:EL.light.c,holy:1});sfx('smite');sfx('boom');shake(4,.4)}
+  const tg=targets();if(!tg.length)return;const e=tg[rnd()*tg.length|0];
+  G.fx.push({k:'beam',x:e.x,y:e.y,t:0,d:.4,w:2,seed:rnd()*1e4|0});line([[C,C-84],[e.x,e.y]],EL.light.c,.14,LIGHT4,1,1);
+  if(o.n%3===0)sfx('light');if(o.n%5===0){sfx('smite');shake(1.5,.1)}
+  if(!e.boss&&EN[e.type]&&EN[e.type].und){anim('lightBig',e.x,e.y,{d:.45,s:.9});hit(e,e.hp+1,'light',{raw:1,np:1})}
+  else{hit(e,o.dmg,'light',{pierce:1});for(const t of nearest(e.x,e.y,3,40*G.st.area,e))hit(t,o.dmg*.3,'light',{pierce:1,np:1})}}, utree(o,dt){o.zt-=dt;if(o.zt>0)return;o.zt=1;o.pk=G.t;sfx('sprout');for(const e of G.en.slice())if(!e.dead){rootE(e,1.2);addVenom(e,2);hit(e,o.dmg,'nature')}
   for(const e of targets().slice(0,14))anim('leafHit',e.x,e.y,{d:.4,s:.7})}
 });
 Object.assign(BEND,{
@@ -3209,7 +3243,7 @@ Object.assign(BDRAW,{
   for(let i=0;i<40;i++){const ph=(t*.6+hash(i,3))%1,x=hash(i,4)*BW+Math.sin(t*2+i)*3;bx.globalAlpha=al*(1-ph);bx.fillStyle=i%3?'#ff9a30':'#ffd040';P(x,BW-ph*BW*1.1)}}],
  uzero:[1,(o,t,al)=>{const g=Math.min(1,(o.max-o.t)/.3);bx.globalAlpha=al*.22;bx.fillStyle='#8fd8ff';bx.fillRect(0,0,BW,BW);uVig('#e8ffff',al*.8);
   // a ring of ice crystals bursting out of the whole track
-  for(const[x,y,a,i]of uTrackPts(40)){const sc=Math.max(.2,g*(1.3+hash(i,2)*.9)),sh=Math.sin(t*20+i)*(o.t<.4?1:0),io=i%2?-11:11;stamp(i%3?SPIKE:SPIKE_S,x+Math.cos(a)*io+sh,y+Math.sin(a)*io-SPIKE.height*sc/2+3,sc,0,al)}
+  for(const[x,y,a,i]of uTrackPts(36)){const sc=Math.max(.15,g*(.6+hash(i,2)*.5)),sh=Math.sin(t*20+i)*(o.t<.4?1:0),io=i%2?-11:11;stamp(ICEP,x+Math.cos(a)*io+sh,y+Math.sin(a)*io-ICEP.height*sc/2+3,sc,(hash(i,6)-.5)*.35,al)}
   // the giant snowflake sigil turning over the field
   bgGlow(BC,BC,38,'#bfefff',.3*al);bx.globalAlpha=al*.85;uFlake(BC,BC,46*g,t*.4,'#bfefff','#ffffff');bx.globalAlpha=al*.6;uFlake(BC,BC,30*g,-t*.6,'#8fd8ff','#ffffff');
   bx.globalAlpha=al;for(const rr of[BR-16,BR+16])for(let a=0;a<TAU;a+=.035){bx.fillStyle=((a*30|0)+(t*8|0))%5?'#bfefff':'#ffffff';P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}
@@ -3235,23 +3269,25 @@ Object.assign(BDRAW,{
   bx.globalAlpha=al;for(let i=0;i<14;i++){const a=i/14*TAU+t*1.2;bx.fillStyle=i%2?'#ff80ff':'#b048e0';bx.fillRect(Math.round(x+Math.cos(a)*(rx+6)),Math.round(cy+Math.sin(a)*(ry+6)),2,2)}
   // the ones it swallowed: a streak flying into the throat
   for(const q of o.eat){const k=(G.t-q.t)/.6,px=q.x/PS+(x-q.x/PS)*k,py=q.y/PS+(cy-q.y/PS)*k;bx.globalAlpha=1-k;bx.fillStyle='#f0c8ff';bx.fillRect(Math.round(px)-1,Math.round(py)-1,3,3)}}],
- uwind:[1,(o,t,al)=>{const x=o.x/PS,y=o.y/PS,F=FXS.tornado,sc=o.r/20;
-  // the whole sky is pulled round with it
-  bx.globalAlpha=al*.08;bx.fillStyle='#5ad8b0';bx.fillRect(0,0,BW,BW);
-  for(let i=0;i<34;i++){const rr=30+hash(i,1)*100,a0=hash(i,2)*TAU-t*G.dir*(1.4+hash(i,3)),len=.35+hash(i,4)*.3;bx.globalAlpha=al*(.35+.35*hash(i,5));bx.fillStyle=i%3?'#bfffe8':'#ffffff';
-   for(let k=0;k<12;k++){const a=a0+G.dir*k*len/12;P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}}
-  bx.globalAlpha=al;bgGlow(x,y-30,30,'#5ad8b0',.25*al);bx.fillStyle='rgba(0,0,0,.35)';bx.fillRect(Math.round(x-16),Math.round(y+2),32,4);
-  // dust ring at its foot, the huge funnel, debris whirling round it
-  for(let i=0;i<20;i++){const a=i/20*TAU+t*9;bx.fillStyle=i%2?'#c8a070':'#e8d0a0';P(x+Math.cos(a)*(14+Math.sin(t*5+i)*2),y+2+Math.sin(a)*4)}
-  stamp(F[(t*16|0)%F.length],x,y-F[0].height*sc/2+6,sc);
-  for(let i=0;i<14;i++){const ph=(t*1.2+hash(i,9))%1,a=t*7+i*.9,rr=10+ph*24;bx.globalAlpha=al*(1-ph*.6);bx.fillStyle=i%3===0?'#7cd05a':i%3===1?'#8a6a4a':'#ffffff';bx.fillRect(Math.round(x+Math.cos(a)*rr),Math.round(y-ph*F[0].height*sc+Math.sin(a)*4),2,i%3===1?2:1)}}],
- uquake:[1,(o,t,al)=>{const age=o.max-o.t;
+ uwind:[1,(o,t,al)=>{const age=o.max-o.t,g=Math.min(1,age/.45),dir=-G.dir;
+  bx.globalAlpha=al*.1;bx.fillStyle='#5ad8b0';bx.fillRect(0,0,BW,BW);uVig('#0a3a30',al*.6);
+  // ribbons of wind racing round the whole track against the march, weaving in and out of it
+  for(let b=0;b<8;b++){const sp=2.4+hash(b,1)*1.4,a0=dir*t*sp+b/8*TAU,len=(1.2+hash(b,2)*.8)*g,ph=hash(b,3)*TAU,amp=9+hash(b,4)*9,pts=[];
+   for(let k=0;k<=44;k++){const u=k/44,a=a0-dir*u*len,rr=BR+Math.sin(a*3+ph+t*2.5)*amp;pts.push([BC+Math.cos(a)*rr,BC+Math.sin(a)*rr,(1-u)*2.8+.5,u])}
+   for(const[x,y,w,u]of pts){bx.globalAlpha=al*Math.min(1,(1-u)*2.5);bx.fillStyle='#0a3a30';const r=Math.round(w)+1;bx.fillRect(Math.round(x)-r,Math.round(y)-r,r*2+1,r*2+1)}
+   for(const[x,y,w,u]of pts){bx.globalAlpha=al*Math.min(1,(1-u)*2.5);bx.fillStyle=u<.25?'#ffffff':u<.55?'#bfffe8':'#5ad8b0';const r=Math.round(w);bx.fillRect(Math.round(x)-r,Math.round(y)-r,r*2+1,r*2+1)}}
+  // thin fast streaks, then the things it carries: leaves, dust, pebbles, sparkles
+  for(let i=0;i<44;i++){const rr=BR+(hash(i,1)-.5)*70,a0=hash(i,2)*TAU+dir*t*(3.2+hash(i,3)*2),len=.12+hash(i,4)*.18;bx.globalAlpha=al*g*(.4+.4*hash(i,5));bx.fillStyle=i%3?'#bfffe8':'#ffffff';
+   for(let k=0;k<8;k++){const a=a0-dir*k*len/8;P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}}
+  for(let i=0;i<34;i++){const a=hash(i,6)*TAU+dir*t*(3+hash(i,7)*1.6),rr=BR+Math.sin(t*4+i)*16,x=BC+Math.cos(a)*rr,y=BC+Math.sin(a)*rr-Math.abs(Math.sin(t*6+i))*4;bx.globalAlpha=al*g;
+   bx.fillStyle=i%4===0?'#7cd05a':i%4===1?'#3f8a2e':i%4===2?'#a87040':'#ffffff';bx.fillRect(Math.round(x),Math.round(y),i%4===2?2:2,i%4===2?2:1)}
+  bgGlow(BC,BC,22,'#5ad8b0',.2*al)}], uquake:[1,(o,t,al)=>{const age=o.max-o.t;
   // boulders fall from the sky first, then the track splits: magma glows in two rings, rock spires burst up and sink
   if(age<.6)for(const a of o.pts){const k=age/.55,[tx,ty]=ptA(a),gx=tx/PS,gy=ty/PS,x=gx+30*(1-k),y=gy-130*(1-k);if(k>1)continue;
-   bx.globalAlpha=.5;ellRing(gx,gy,8*(1-k)+3,['#2a1608','#d08040','#ffd090']);bx.globalAlpha=1;for(let i=6;i>=1;i--){bx.globalAlpha=(1-i/7)*.7;disc(x+i*2.2,y-i*9,3.5-i*.3,['#c8a070','#e8d0a0'],i)}bx.globalAlpha=1;stamp(ROCK,x,y,1.6,t*9)}
+   bx.globalAlpha=.5;ellRing(gx,gy,8*(1-k)+3,['#2a1608','#d08040','#ffd090']);bx.globalAlpha=1;for(let i=6;i>=1;i--){bx.globalAlpha=(1-i/7)*.7;disc(x+i*2.2,y-i*9,3.5-i*.3,['#c8a070','#e8d0a0'],i)}bx.globalAlpha=1;stamp(ROCKB,x,y,1,t*6)}
   if(age>=.55){const k=Math.min(1,(age-.55)/.2),fade=Math.min(1,o.t/.5);bx.globalAlpha=fade*.14;bx.fillStyle='#d08040';bx.fillRect(0,0,BW,BW);uVig('#2a1608',fade*.8);
    for(const rr of[BR-13,BR+13])for(let a=0;a<TAU;a+=.025){const h=hash(a*40|0,o.seed);if(h<.25)continue;bx.globalAlpha=fade*(.6+.4*Math.sin(t*10+a*9));bx.fillStyle=h>.8?'#ffd040':h>.5?'#ff6a10':'#b02a08';const w=Math.sin(a*17)*2;P(BC+Math.cos(a)*(rr+w),BC+Math.sin(a)*(rr+w))}
-   for(const[x,y,a,i]of uTrackPts(26,.1)){const up=Math.min(k,o.t/.6),sc=Math.max(.2,up*(1.7+hash(i,3)*1.3)),io=(hash(i,4)-.5)*22;bx.globalAlpha=1;stamp(STAKE_S,x+Math.cos(a)*io,y+Math.sin(a)*io-STAKE_S.height*sc/2+2,sc)}
+   for(const[x,y,a,i]of uTrackPts(26,.1)){const up=Math.min(k,o.t/.6),sc=Math.max(.15,up*(.7+hash(i,3)*.55)),io=(hash(i,4)-.5)*22;bx.globalAlpha=1;stamp(ROCKP,x+Math.cos(a)*io,y+Math.sin(a)*io-ROCKP.height*sc/2+3,sc,(hash(i,5)-.5)*.2)}
    for(let i=0;i<40;i++){const ph=((age-.55)*1.3+hash(i,6)*.3);if(ph>1)continue;const a=hash(i,7)*TAU,x=BC+Math.cos(a)*(BR+(hash(i,8)-.5)*30),y=BC+Math.sin(a)*(BR+(hash(i,8)-.5)*30)-ph*40+ph*ph*50;bx.globalAlpha=1-ph;bx.fillStyle=i%3?'#8a5a2e':'#c8a070';bx.fillRect(Math.round(x),Math.round(y),2,2)}}}],
  utree:[0,(o,t,al)=>{const age=o.max-o.t,gr=Math.min(1,age/.7),s=1.75*Math.max(.15,gr<1?gr*1.08:1+Math.sin(t*1.5)*.015),x=BC,y=BC+14;
   bx.globalAlpha=al*.12;bx.fillStyle='#7cd05a';bx.fillRect(0,0,BW,BW);uVig('#0e2a10',al*.7);
@@ -3260,19 +3296,24 @@ Object.assign(BDRAW,{
   bgGlow(x,y-30*s,24*s,'#9aff7a',(.3+.1*Math.sin(t*3))*al);stamp(WTREE,x+(gr<1?Math.sin(t*60)*1:0),y-WTREE.height*s/2,s,0,al);
   // the pulse each second: a green wave racing to the track and vines bursting up along it
   const k=(G.t-o.pk)/.7;if(k<1){bx.globalAlpha=al*(1-k);for(const rr of[20+k*(BR-20),24+k*(BR-20)])for(let a=0;a<TAU;a+=.04){bx.fillStyle=(a*20|0)%2?'#7ccf5a':'#c4f08a';P(BC+Math.cos(a)*rr,BC+Math.sin(a)*rr)}}
-  for(const[px,py,a,i]of uTrackPts(18,.17)){const v=Math.max(.2,Math.min(1,age*2-i*.04)*(1+.08*Math.sin(t*3+i)));stamp(i%2?VINE:VINE_S,px+(hash(i,2)-.5)*14,py-VINE.height*v,v*2.2,Math.sin(t*2+i)*.1,al)}
+  for(const[px,py,a,i]of uTrackPts(18,.17)){const v=Math.max(.2,Math.min(1,age*2-i*.04)*(1+.08*Math.sin(t*3+i)));const vs=v*(.75+hash(i,3)*.4);stamp(VINEB,px+(hash(i,2)-.5)*14,py-VINEB.height*vs/2+2,vs,Math.sin(t*2+i)*.08,al)}
   // petals and leaves drifting, fireflies round the crown
   for(let i=0;i<30;i++){const ph=(t*.22+hash(i,6))%1,px=hash(i,7)*BW+Math.sin(t*1.6+i)*8;bx.globalAlpha=al*(1-ph*.5);bx.fillStyle=i%3===0?'#ffb0d8':i%3===1?'#7ccf5a':'#3f8a2e';bx.fillRect(Math.round(px),Math.round(ph*BW),2,2)}
   for(let i=0;i<10;i++){const a=t*(.6+hash(i,8)*.5)+i,px=x+Math.cos(a)*(18+hash(i,9)*14)*s,py=y-34*s+Math.sin(a*1.3)*16*s;bx.globalAlpha=al*(.5+.5*Math.sin(t*6+i));bx.fillStyle='#fff6b0';bx.fillRect(Math.round(px),Math.round(py),1,1);bx.globalAlpha*=.4;bx.fillRect(Math.round(px)-1,Math.round(py),3,1)}}],
- ujudge:[1,(o,t,al)=>{const age=o.max-o.t,op=Math.min(1,age/.5),x=BC,y=34;bx.globalAlpha=al*.16*op;bx.fillStyle='#ffe066';bx.fillRect(0,0,BW,BW);uVig('#fff6c8',al*.7*op);
-  // god rays fanning down from the sky
-  for(let i=0;i<9;i++){const a=Math.PI/2+(i-4)*.17+Math.sin(t*.8+i)*.02;bx.globalAlpha=al*op*(.1+.06*Math.sin(t*3+i));bx.fillStyle='#fff6c8';for(let w=-3;w<=3;w++)seg(x+w,y,x+Math.cos(a)*260+w,y+Math.sin(a)*260)}
-  // the ring of judgement: a halo with turning runes, a blazing cross in the middle
-  bgGlow(x,y,36*op,'#ffe066',.5*al*op);bx.globalAlpha=al*op;for(const[rr,sp]of[[30,.5],[24,-.8]])for(let i=0;i<60;i++){const a=i/60*TAU+t*sp;bx.fillStyle=i%5===0?'#ffffff':'#ffd84a';P(x+Math.cos(a)*rr*op,y+Math.sin(a)*rr*.42*op)}
-  for(let i=0;i<8;i++){const a=i/8*TAU+t*.5;stamp(CROSS,x+Math.cos(a)*27*op,y+Math.sin(a)*11*op,1,0,al*op)}
-  const cl=22*op;for(const[w,c]of[[3,'#ffd84a'],[1,'#ffffff']]){bx.fillStyle=c;bx.fillRect(Math.round(x-w/2),Math.round(y-cl),w,cl*2);bx.fillRect(Math.round(x-cl*.6),Math.round(y-cl*.35-w/2),Math.round(cl*1.2),w)}
-  spark4(x,y,6+Math.sin(t*12)*2,LIGHT4);
-  for(let i=0;i<16;i++){const ph=(t*.4+hash(i,3))%1;stamp(FEATHER,hash(i,4)*BW+Math.sin(t*2+i)*6,ph*BW*.9,1,Math.sin(t*2+i)*.5,al*op*(1-ph))}}]
+ ujudge:[1,(o,t,al)=>{const age=o.max-o.t,op=Math.min(1,age/.6),x=BC,cy=BC-28,fire=age>.8&&o.t>.35;
+  bx.globalAlpha=al*(.1+(fire?.05*Math.sin(t*20):0))*op;bx.fillStyle='#ffe066';bx.fillRect(0,0,BW,BW);uVig('#fff6c8',al*.6*op);
+  // god rays fanning down from above the cross
+  for(let i=0;i<11;i++){const a=Math.PI/2+(i-5)*.16+Math.sin(t*.8+i)*.02;bx.globalAlpha=al*op*(.07+.05*Math.sin(t*3+i));bx.fillStyle='#fff6c8';for(let w=-3;w<=3;w++)seg(x+w,cy-60,x+Math.cos(a)*300+w,cy-60+Math.sin(a)*300)}
+  // the cross: see-through bars with a bright core and gold edges, growing in from the centre
+  const vt=58*op,vb=96*op,hh=56*op,hw=8,bar=(x0,y0,w,h)=>{x0=Math.round(x0);y0=Math.round(y0);w=Math.round(w);h=Math.round(h);
+   bx.globalAlpha=al*.26;bx.fillStyle='#fff6c8';bx.fillRect(x0,y0,w,h);bx.globalAlpha=al*.35;bx.fillStyle='#ffffff';
+   if(w>h)bx.fillRect(x0,y0+(h>>1)-2,w,4);else bx.fillRect(x0+(w>>1)-2,y0,4,h);bx.globalAlpha=al*.75;bx.fillStyle='#ffd84a';bx.fillRect(x0,y0,w,1);bx.fillRect(x0,y0+h-1,w,1);bx.fillRect(x0,y0,1,h);bx.fillRect(x0+w-1,y0,1,h)};
+  bar(x-hw,cy-vt,hw*2,vt+vb);bar(x-hh,cy-hw,hh*2,hw*2);
+  // the blazing heart: a soft glow, turning rays, a halo and a white star
+  bgGlow(x,cy,40*op,'#ffe066',.55*al*op);bx.globalAlpha=al*op;for(let i=0;i<20;i++){const a=i/20*TAU+t*.7,l=(16+hash(i,(t*8|0))*14+(i%2?8:0))*op;bx.fillStyle=i%2?'#ffd84a':'#ffffff';seg(x+Math.cos(a)*8,cy+Math.sin(a)*8,x+Math.cos(a)*l,cy+Math.sin(a)*l)}
+  for(const[rr,sp]of[[22,.6],[16,-.9]])for(let i=0;i<48;i++){const a=i/48*TAU+t*sp;if(i%4===3)continue;bx.fillStyle=i%6===0?'#ffffff':'#ffd84a';P(x+Math.cos(a)*rr*op,cy+Math.sin(a)*rr*op)}
+  disc(x,cy,7*op,['#ffe066','#fff6c8','#ffffff'],t*10|0,1);spark4(x,cy,9+Math.sin(t*14)*3,LIGHT4);
+  for(let i=0;i<14;i++){const ph=(t*.4+hash(i,3))%1;stamp(FEATHER,hash(i,4)*BW+Math.sin(t*2+i)*6,ph*BW*.9,1,Math.sin(t*2+i)*.5,al*op*(1-ph))}}]
 });
 // ---- one-shot pieces ----
 Object.assign(BFX,{
@@ -3999,7 +4040,11 @@ $('#bBntX').onclick=closeBnt;
 const DOTN={fire:'화상',nature:'독',dark:'역병·저주',frost:'냉기',bolt:'번개',wind:'바람',earth:'대지',light:'빛'};
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'m':v>=1e4?(v/1e3).toFixed(1)+'k':Math.round(v)+'';
 let dpsOn=false,dpsNext=0;
-function renderDps(){const el=$('#dps');if(!dpsOn||!G||G.over){el.style.display='none';return}el.style.display='block';
+// PC (2026-12-17): the damage panel always sits in its own column between the spellbook and the field
+const isPC=()=>matchMedia('(min-width:901px)').matches,dpsHome=$('#dps').parentNode;
+function placeDps(){const el=$('#dps'),app=$('#app');if(isPC()){if(el.parentNode!==app)app.appendChild(el)}else if(el.parentNode!==dpsHome)dpsHome.appendChild(el);renderDps()}
+addEventListener('resize',placeDps);matchMedia('(min-width:901px)').addEventListener('change',placeDps);setTimeout(placeDps);
+function renderDps(){const el=$('#dps');if(!(dpsOn||isPC())||!G||G.over){el.style.display='none';return}el.style.display='block';
  const H=G.dmgH,h0=H.length?H[0]:{t:G.t,d:{}},span=Math.max(1,G.t-h0.t),keys=Object.keys(G.dmg).sort((a,b)=>G.dmg[b]-G.dmg[a]),tot=keys.reduce((s,k)=>s+G.dmg[k],0)||1;
  const rec=k=>(G.dmg[k]-(h0.d[k]||0))/span,recAll=keys.reduce((s,k)=>s+rec(k),0);
  let h=`<div class="dh"><b>주문별 피해</b><span>최근 10초 ${fmtN(recAll)}/초</span></div>`;if(!keys.length)h+='<div class="dn">아직 피해가 없어요</div>';
@@ -4039,7 +4084,7 @@ function frame(now){
    else for(let i=0;i<spd&&!G.over;i++)step(dt);
   }
   uiT-=dt;if(uiT<=0){uiT=.1;renderHud();renderSide()}
-  if(dpsOn&&now>dpsNext){dpsNext=now+500;renderDps()}
+  if((dpsOn||isPC())&&now>dpsNext){dpsNext=now+500;renderDps()}
   renderCd();
  }
  if(!scr.classList.contains('show'))draw(t);
